@@ -42,7 +42,7 @@ export default function ProgramContent() {
                   </linearGradient>
                   <filter id="glowTradingEffect" x="-20%" y="-20%" width="140%" height="140%">
                     <feGaussianBlur stdDeviation="4" result="blur" />
-                    <fecomposite in="SourceGraphic" in2="blur" operator="over" />
+                    <feComposite in="SourceGraphic" in2="blur" operator="over" />
                   </filter>
                 </defs>
                 <path d="M-120 180 C 260 20, 500 360, 880 140 C 1180 -30, 1360 220, 1600 110 L 1600 500 C 1360 480, 1140 260, 840 420 C 480 600, 200 320, -120 460 Z" fill="url(#tradingWaveFill1)" />

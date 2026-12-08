@@ -2,6 +2,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "./stitch.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -2117,12 +2118,16 @@
   --font-body: var(--font-inter);
 }
 
-body {
-  font-family: var(--font-body), sans-serif;
+@layer base {
+  body {
+    font-family: var(--font-body), sans-serif;
+  }
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-heading), sans-serif;
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading), sans-serif;
+  }
 }
 
 
@@ -2153,12 +2158,16 @@ h1, h2, h3, h4, h5, h6 {
   box-sizing: border-box;
 }
 
-.original-site a {
-  text-decoration: none;
+@layer base {
+  .original-site a {
+    text-decoration: none;
+  }
 }
 
-.original-site button {
-  font: inherit;
+@layer base {
+  .original-site button {
+    font: inherit;
+  }
 }
 
 .original-header {

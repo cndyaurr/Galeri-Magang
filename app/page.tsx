@@ -5,15 +5,15 @@ import { useState } from "react";
 import {
   ArrowRight,
   BriefcaseBusiness,
-  Moon,
-  Sun,
   TrendingUp,
   Award,
   Stars,
   Verified,
-  Menu,
-  X,
 } from "lucide-react";
+import HomeSections from "@/components/public/home-sections";
+import SiteFooter from "@/components/public/site-footer";
+import { SiteNavbar } from "@/components/public/site-navbar";
+import { StitchBehavior } from "@/components/public/stitch-behavior";
 
 const photos = [
   {
@@ -283,64 +283,6 @@ function EditorialShowcase() {
   );
 }
 
-function Navbar({
-  dark,
-  setDark,
-}: {
-  dark: boolean;
-  setDark: (value: boolean) => void;
-}) {
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  return (
-    <header className="original-header">
-      <div className="original-navbar">
-        <a href="#beranda" className="original-brand">
-          <img
-            src="https://lh3.googleusercontent.com/aida/ALJJyrD1qLo0_NVFjoMTmAsuN8_aWKO2ZzeHruUILzC87J8ouociFiTOp9rrlplKXE2aT19FzvnwjppR7pDB-sPDDrNbC7HY4ySDAKAQpPzWbzsSbD9P-Kc7Af8ERKjvkwUCKln4pLoTKAJZhWmdLKKRi7oP1-Vg9nZqW_A_UoZPFhfpE-UV9oJ63E4BLxxUsOnuIEqBffOzk6tQSHXXAhYuoQEnJgg_Ert9LUubCwmnJlQHLxtjiBuspsbb53j2"
-            alt="Logo Galeri Magang"
-          />
-          <span>
-            <strong>GALERI MAGANG</strong>
-            <small>PT EQUITYWORLD FUTURES</small>
-          </span>
-        </a>
-
-        <nav className={`original-menu ${menuOpen ? "menu-open" : ""}`}>
-          <a className="menu-active" href="#beranda" onClick={() => setMenuOpen(false)}>Beranda</a>
-          <a href="#tentang-kami" onClick={() => setMenuOpen(false)}>Tentang</a>
-          <a href="#program-magang" onClick={() => setMenuOpen(false)}>Program</a>
-          <a href="#galeri" onClick={() => setMenuOpen(false)}>Event</a>
-          <a href="#faq" onClick={() => setMenuOpen(false)}>FAQ</a>
-        </nav>
-
-        <div className="original-account">
-          <button
-            type="button"
-            className="original-theme-button"
-            onClick={() => setDark(!dark)}
-            aria-label="Toggle dark mode"
-          >
-            {dark ? <Sun size={19} /> : <Moon size={19} />}
-          </button>
-
-          <a href="/login" className="original-login">Masuk</a>
-          <a href="/register" className="original-register">Daftar</a>
-
-          <button
-            type="button"
-            className="mobile-menu-button"
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Buka menu"
-          >
-            {menuOpen ? <X /> : <Menu />}
-          </button>
-        </div>
-      </div>
-    </header>
-  );
-}
-
 function Hero() {
   return (
     <main id="beranda" className="original-main">
@@ -605,10 +547,10 @@ function Hero() {
             </p>
 
             <div className="program-card-actions">
-              <a href="#daftar" className="program-primary-button">
+              <a href="/register" className="program-primary-button">
                 Daftar Magang Mandiri
               </a>
-              <a href="#daftar" className="program-secondary-button">
+              <a href="/program" className="program-secondary-button">
                 Detail Magang
               </a>
             </div>
@@ -638,10 +580,10 @@ function Hero() {
             </p>
 
             <div className="program-card-actions">
-              <a href="#lowongan-kerja" className="program-primary-button">
+              <a href="/lowongan" className="program-primary-button">
                 Lihat Lowongan Kerja
               </a>
-              <a href="#lowongan-kerja" className="program-secondary-button">
+              <a href="/lowongan" className="program-secondary-button">
                 Panduan Karier
               </a>
             </div>
@@ -649,15 +591,9 @@ function Hero() {
         </div>
       </section>
 
-      <section id="galeri" className="next-section">
-        <span>OUR STORIES</span>
-        <h2>Experiences worth sharing.</h2>
-      </section>
-
-      <section id="faq" className="next-section">
-        <span>FAQ</span>
-        <h2>Frequently asked questions.</h2>
-      </section>
+      <StitchBehavior>
+        <HomeSections />
+      </StitchBehavior>
     </main>
   );
 }
@@ -667,8 +603,9 @@ export default function Home() {
 
   return (
     <div className={`original-site ${dark ? "original-dark" : ""}`}>
-      <Navbar dark={dark} setDark={setDark} />
+      <SiteNavbar dark={dark} setDark={setDark} />
       <Hero />
+      <SiteFooter />
     </div>
   );
 }

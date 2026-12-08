@@ -1,0 +1,394 @@
+/* Dibuat dari design-reference (token Tailwind + animasi Stitch). */
+@theme {
+  --color-outline-variant: #d9c2bb;
+  --color-surface-dim: #e1d9d2;
+  --color-on-surface-variant: #53433e;
+  --color-surface-container-high: #efe7e0;
+  --color-primary-fixed: #ffdbd0;
+  --color-on-secondary-fixed-variant: #404b27;
+  --color-on-surface: #1e1b17;
+  --color-primary-fixed-dim: #ffb59d;
+  --color-surface-bright: #fff8f4;
+  --color-on-primary-fixed-variant: #72351f;
+  --color-tertiary: #70570c;
+  --color-on-secondary-container: #5c6741;
+  --color-surface-container-highest: #e9e1db;
+  --color-surface: #fff8f4;
+  --color-on-primary: #ffffff;
+  --color-tertiary-fixed: #ffdf96;
+  --color-on-secondary-fixed: #151f02;
+  --color-on-tertiary-fixed: #251a00;
+  --color-secondary-fixed-dim: #bfcc9e;
+  --color-error-container: #ffdad6;
+  --color-inverse-primary: #ffb59d;
+  --color-surface-variant: #e9e1db;
+  --color-inverse-surface: #34302c;
+  --color-secondary-container: #d8e5b5;
+  --color-on-background: #1e1b17;
+  --color-on-secondary: #ffffff;
+  --color-on-primary-fixed: #390c00;
+  --color-surface-container: #f5ece6;
+  --color-inverse-on-surface: #f8efe9;
+  --color-tertiary-container: #8b6f25;
+  --color-surface-container-lowest: #ffffff;
+  --color-on-tertiary-container: #fff8f2;
+  --color-outline: #86736d;
+  --color-on-error: #ffffff;
+  --color-error: #ba1a1a;
+  --color-surface-container-low: #fbf2ec;
+  --color-surface-tint: #904c34;
+  --color-on-primary-container: #fff8f6;
+  --color-primary-container: #a85f46;
+  --color-on-tertiary-fixed-variant: #5a4400;
+  --color-on-error-container: #93000a;
+  --color-secondary-fixed: #dbe8b8;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-fixed-dim: #e5c370;
+  --spacing-gutter: 1.5rem;
+  --spacing-margin: 3rem;
+  --spacing-space-lg: 1.75rem;
+  --spacing-space-md: 1rem;
+  --spacing-space-xl: 3rem;
+  --spacing-margin-mobile: 1.25rem;
+  --spacing-gutter-mobile: 1rem;
+  --spacing-space-xs: 0.25rem;
+  --spacing-space-sm: 0.5rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --font-headline-lg-mobile: var(--font-plus-jakarta);
+  --font-body-sm: var(--font-inter);
+  --font-body-md: var(--font-inter);
+  --font-body-lg: var(--font-inter);
+  --font-headline-sm: var(--font-plus-jakarta);
+  --font-label-md: var(--font-plus-jakarta);
+  --font-headline-md: var(--font-plus-jakarta);
+  --font-title-md: var(--font-plus-jakarta);
+  --font-label-sm: var(--font-plus-jakarta);
+  --font-display-xl: var(--font-plus-jakarta);
+  --font-display-xl-mobile: var(--font-plus-jakarta);
+  --font-headline-lg: var(--font-plus-jakarta);
+  --text-headline-lg-mobile: 28px;
+  --text-headline-lg-mobile--line-height: 36px;
+  --text-headline-lg-mobile--letter-spacing: -0.015em;
+  --text-headline-lg-mobile--font-weight: 700;
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 20px;
+  --text-body-sm--font-weight: 400;
+  --text-body-md: 15px;
+  --text-body-md--line-height: 24px;
+  --text-body-md--font-weight: 400;
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 28px;
+  --text-body-lg--font-weight: 400;
+  --text-headline-sm: 22px;
+  --text-headline-sm--line-height: 30px;
+  --text-headline-sm--font-weight: 600;
+  --text-label-md: 13px;
+  --text-label-md--line-height: 18px;
+  --text-label-md--letter-spacing: 0.04em;
+  --text-label-md--font-weight: 600;
+  --text-headline-md: 28px;
+  --text-headline-md--line-height: 36px;
+  --text-headline-md--letter-spacing: -0.01em;
+  --text-headline-md--font-weight: 600;
+  --text-title-md: 18px;
+  --text-title-md--line-height: 26px;
+  --text-title-md--font-weight: 600;
+  --text-label-sm: 11px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0.06em;
+  --text-label-sm--font-weight: 700;
+  --text-display-xl: 56px;
+  --text-display-xl--line-height: 64px;
+  --text-display-xl--letter-spacing: -0.03em;
+  --text-display-xl--font-weight: 800;
+  --text-display-xl-mobile: 38px;
+  --text-display-xl-mobile--line-height: 46px;
+  --text-display-xl-mobile--letter-spacing: -0.025em;
+  --text-display-xl-mobile--font-weight: 800;
+  --text-headline-lg: 40px;
+  --text-headline-lg--line-height: 48px;
+  --text-headline-lg--letter-spacing: -0.02em;
+  --text-headline-lg--font-weight: 700;
+  --color-light-primary: #A85F46;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-hover: #904C34;
+  --color-light-secondary: #78845B;
+  --color-light-on-secondary: #161616;
+  --color-light-tertiary: #DDBB69;
+  --color-light-on-tertiary: #251A00;
+  --color-light-neutral: #302C28;
+  --color-light-surface: #F6ECE0;
+  --color-light-on-surface: #302C28;
+  --color-light-surface-container: #FFFFFF;
+  --color-light-on-surface-container: #302C28;
+  --color-light-surface-container-low: #F2E8DC;
+  --color-light-on-surface-container-low: #302C28;
+  --color-light-surface-variant: #E9E1DB;
+  --color-light-on-surface-variant: #635D59;
+  --color-light-outline: #7C7671;
+  --color-light-outline-variant: #E3DAD3;
+  --color-dark-primary: #D97B5E;
+  --color-dark-on-primary: #1A1816;
+  --color-dark-primary-hover: #EB9679;
+  --color-dark-secondary: #E5C370;
+  --color-dark-on-secondary: #1A1816;
+  --color-dark-tertiary: #8B9A6D;
+  --color-dark-on-tertiary: #151F02;
+  --color-dark-neutral: #1A1816;
+  --color-dark-surface: #1A1816;
+  --color-dark-on-surface: #F5F0EB;
+  --color-dark-surface-container: #24211E;
+  --color-dark-on-surface-container: #F5F0EB;
+  --color-dark-surface-container-low: #2C2824;
+  --color-dark-on-surface-container-low: #F5F0EB;
+  --color-dark-surface-variant: #34302C;
+  --color-dark-on-surface-variant: #B1AAA4;
+  --color-dark-outline: #96908A;
+  --color-dark-outline-variant: #3D3833;
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 48px;
+  --spacing-page-margin: 24px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --font-display: var(--font-plus-jakarta), sans-serif;
+  --font-headline: var(--font-plus-jakarta), sans-serif;
+  --font-title: var(--font-plus-jakarta), sans-serif;
+  --font-body: var(--font-inter), sans-serif;
+  --font-label: var(--font-plus-jakarta), sans-serif;
+  --text-display-lg: 40px;
+  --text-display-lg--line-height: 48px;
+  --text-display-lg--letter-spacing: -0.5px;
+  --text-display-lg--font-weight: 700;
+  --text-display-lg-mobile: 28px;
+  --text-display-lg-mobile--line-height: 36px;
+  --text-display-lg-mobile--letter-spacing: -0.25px;
+  --text-display-lg-mobile--font-weight: 700;
+  --text-title-md--letter-spacing: 0px;
+  --text-body-lg--letter-spacing: 0px;
+  --text-body-md--letter-spacing: 0px;
+  --text-body-sm--letter-spacing: 0px;
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0px;
+  --text-label-lg--font-weight: 600;
+  --transition-duration-state-change: 150ms;
+  --transition-duration-surface-enter: 250ms;
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.gm {
+  --background: #fff8f4;
+  --primary: #8a4730;
+  --secondary: #57633d;
+}
+
+.gm button:not(:disabled), .gm [role="button"] { cursor: pointer; }
+.material-symbols-outlined { line-height: 1; }
+
+:root {
+  --scroll-y: 0px;
+  --scroll-progress: 0;
+  --mesh-x1: 15%;
+  --mesh-y1: 20%;
+  --mesh-x2: 85%;
+  --mesh-y2: 45%;
+  --mesh-x3: 35%;
+  --mesh-y3: 80%;
+  --mesh-x4: 75%;
+  --mesh-y4: 90%;
+}
+
+
+
+/* Elegant Ambient & Trading Wave Keyframe Animations */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-14px) rotate(3deg); }
+}
+@keyframes floatReverse {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(12px) rotate(-3deg); }
+}
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.35; transform: scale(1); }
+  50% { opacity: 0.65; transform: scale(1.08); }
+}
+@keyframes pulseNodeGlow {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.35); opacity: 1; filter: drop-shadow(0 0 8px rgba(229,195,112,0.9)); }
+}
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes rotateSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes shimmerFlow {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Dynamic Continuous Wave Dash Flow */
+@keyframes waveDashFlow {
+  0% { stroke-dashoffset: 800; }
+  100% { stroke-dashoffset: 0; }
+}
+@keyframes waveDashFlowReverse {
+  0% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 800; }
+}
+
+/* Oscillating Organic Floating Drift for SVG Wave Layers */
+@keyframes waveOscillatePrimary {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(18px, -18px, 0) scale(1.02); }
+}
+@keyframes waveOscillateSecondary {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-22px, 16px, 0) scale(1.015); }
+}
+
+/* Luxury Multi-Layer Ambient Fluid Mesh Keyframes */
+@keyframes fluidAmbientMesh {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    filter: hue-rotate(0deg);
+  }
+  33% {
+    transform: translate3d(24px, -35px, 0) scale(1.07) rotate(2deg);
+    filter: hue-rotate(6deg);
+  }
+  66% {
+    transform: translate3d(-20px, 20px, 0) scale(0.96) rotate(-2deg);
+    filter: hue-rotate(-5deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    filter: hue-rotate(0deg);
+  }
+}
+
+@keyframes driftSecondaryMesh {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(-30px, -25px, 0) scale(1.12);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.55;
+  }
+}
+
+.animate-float-slow { animation: floatSlow 7s ease-in-out infinite; }
+.animate-float-reverse { animation: floatReverse 8s ease-in-out infinite; }
+.animate-pulse-glow { animation: pulseGlow 5s ease-in-out infinite; }
+.animate-node-pulse { animation: pulseNodeGlow 3s ease-in-out infinite; }
+.animate-rotate-slow { animation: rotateSlow 24s linear infinite; }
+.animate-shimmer-flow { animation: shimmerFlow 3.5s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+.animate-ambient-mesh { animation: fluidAmbientMesh 26s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+.animate-ambient-mesh-secondary { animation: driftSecondaryMesh 32s ease-in-out infinite; }
+
+.animate-wave-flow {
+  stroke-dasharray: 400 200;
+  animation: waveDashFlow 28s linear infinite;
+}
+.animate-wave-flow-fast {
+  stroke-dasharray: 300 150;
+  animation: waveDashFlow 18s linear infinite;
+}
+.animate-wave-flow-reverse {
+  stroke-dasharray: 360 180;
+  animation: waveDashFlowReverse 24s linear infinite;
+}
+.animate-wave-drift-1 { animation: waveOscillatePrimary 14s ease-in-out infinite; }
+.animate-wave-drift-2 { animation: waveOscillateSecondary 16s ease-in-out infinite; }
+
+/* Subtle dot and geometric overlay patterns */
+.bg-grid-dots {
+  background-image: radial-gradient(rgba(138, 71, 48, 0.12) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.bg-grid-dots-dark {
+  background-image: radial-gradient(rgba(255, 219, 208, 0.08) 1.2px, transparent 1.2px);
+  background-size: 28px 28px;
+}
+.bg-mesh-amber {
+  background: radial-gradient(circle at 10% 20%, rgba(229, 195, 112, 0.18) 0%, transparent 45%),
+              radial-gradient(circle at 90% 80%, rgba(168, 95, 70, 0.15) 0%, transparent 50%);
+}
+
+/* Master Responsive Dynamic Ambient Gradient Canvas */
+.interactive-ambient-backdrop {
+  background-color: #fff8f4;
+  background-image:
+    radial-gradient(ellipse 65vw 55vh at calc(var(--mesh-x1) + calc(var(--scroll-progress) * 8%)) calc(var(--mesh-y1) + calc(var(--scroll-progress) * 12%)), rgba(233, 216, 180, 0.38) 0%, transparent 70%),
+    radial-gradient(ellipse 55vw 50vh at calc(var(--mesh-x2) - calc(var(--scroll-progress) * 10%)) calc(var(--mesh-y2) + calc(var(--scroll-progress) * 15%)), rgba(157, 164, 123, 0.18) 0%, transparent 68%),
+    radial-gradient(ellipse 70vw 60vh at calc(var(--mesh-x3) + calc(var(--scroll-progress) * 12%)) calc(var(--mesh-y3) - calc(var(--scroll-progress) * 10%)), rgba(168, 95, 70, 0.13) 0%, transparent 72%),
+    radial-gradient(ellipse 60vw 55vh at calc(var(--mesh-x4) - calc(var(--scroll-progress) * 6%)) calc(var(--mesh-y4) - calc(var(--scroll-progress) * 8%)), rgba(219, 232, 184, 0.22) 0%, transparent 70%),
+    linear-gradient(180deg, #fff8f4 0%, #faf3ed calc(25% + calc(var(--scroll-progress) * 10%)), #f7efe7 calc(60% + calc(var(--scroll-progress) * 8%)), #fff8f4 100%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  will-change: background-position, transform;
+}
+
+/* Accessibility: respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-float-reverse,
+  .animate-pulse-glow,
+  .animate-node-pulse,
+  .animate-rotate-slow,
+  .animate-shimmer-flow,
+  .animate-ambient-mesh,
+  .animate-ambient-mesh-secondary,
+  .animate-wave-flow,
+  .animate-wave-flow-fast,
+  .animate-wave-flow-reverse,
+  .animate-wave-drift-1,
+  .animate-wave-drift-2 {
+    animation: none !important;
+  }
+  .interactive-ambient-backdrop {
+    transition: none !important;
+  }
+}
+
+@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } }
+
+/* Ukuran khusus halaman Masuk/Daftar */
+.gm.gm-auth {
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --text-headline-lg: 28px;
+  --text-headline-lg--line-height: 36px;
+  --text-headline-lg--letter-spacing: -0.25px;
+  --text-headline-md: 22px;
+  --text-headline-md--line-height: 30px;
+  --text-headline-md--letter-spacing: -0.15px;
+  --text-title-md: 16px;
+  --text-title-md--line-height: 24px;
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-md: 14px;
+  --text-body-md--line-height: 20px;
+  --text-body-sm: 12px;
+  --text-body-sm--line-height: 18px;
+  --text-label-md--letter-spacing: 0px;
+  --text-label-md--font-weight: 500;
+  --text-label-sm: 12px;
+  --text-label-sm--letter-spacing: 0.25px;
+  --text-label-sm--font-weight: 500;
+}

@@ -2,7 +2,7 @@
 export default function SiteFooter() {
   return (
     <div className="gm font-body-md text-body-md">
-      <footer className="w-full bg-inverse-surface text-inverse-on-surface pt-16 pb-12 border-t border-white/5">
+      <footer className="gm-keep w-full bg-inverse-surface text-inverse-on-surface pt-16 pb-12 border-t border-white/5">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12">
             <div className="lg:col-span-4 flex flex-col gap-4">
@@ -40,17 +40,17 @@ export default function SiteFooter() {
                   </a>
                 </li>
                 <li className="hover:text-primary-fixed transition-colors">
-                  <a data-path="keunggulan" href="#tentang-kami">
+                  <a data-path="keunggulan" href="/tentang">
                     {"Keunggulan"}
                   </a>
                 </li>
                 <li className="hover:text-primary-fixed transition-colors">
-                  <a data-path="testimoni" href="#galeri">
+                  <a data-path="testimoni" href="/event">
                     {"Testimoni"}
                   </a>
                 </li>
                 <li className="hover:text-primary-fixed transition-colors">
-                  <a data-path="alumni" href="#galeri">
+                  <a data-path="alumni" href="/event">
                     {"Alumni"}
                   </a>
                 </li>

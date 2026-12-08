@@ -83,7 +83,7 @@ export default function LowonganContent() {
                   {" di industri keuangan berjangka PT Equityworld Futures."}
                 </p>
                 <div className="w-full sm:w-auto p-1.5 bg-surface-container-high rounded-full shadow-xs flex items-center justify-center gap-2 mb-6">
-                  <a className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all group font-label-md text-label-md" href="#">
+                  <a className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all group font-label-md text-label-md" href="/program">
                     <span className="material-symbols-outlined text-[20px] text-on-surface-variant group-hover:text-primary transition-colors">
                       {"school"}
                     </span>
@@ -796,10 +796,10 @@ export default function LowonganContent() {
                     </p>
                   </div>
                   <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0">
-                    <a className="px-8 py-3.5 rounded-full bg-surface-container-lowest text-on-surface font-label-md text-label-md hover:bg-surface-container transition-all shadow-md font-semibold" href="#">
+                    <a className="px-8 py-3.5 rounded-full bg-surface-container-lowest text-on-surface font-label-md text-label-md hover:bg-surface-container transition-all shadow-md font-semibold" href="https://wa.me/6289673014646">
                       {" Kirim CV Langsung "}
                     </a>
-                    <a className="px-6 py-3.5 rounded-full border border-on-primary-container/30 text-on-primary-container font-label-md text-label-md hover:bg-on-primary-container/10 transition-all flex items-center gap-2" href="#">
+                    <a className="px-6 py-3.5 rounded-full border border-on-primary-container/30 text-on-primary-container font-label-md text-label-md hover:bg-on-primary-container/10 transition-all flex items-center gap-2" href="https://wa.me/6289673014646">
                       <span className="material-symbols-outlined text-[18px]">
                         {"chat"}
                       </span>
@@ -1064,7 +1064,7 @@ export default function LowonganContent() {
                   {"Konsultasi HR"}
                 </span>
               </a>
-              <a className="px-7 py-3 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-primary hover:text-on-primary transition-all flex items-center gap-2 shadow-md" data-path="pendaftaran" href="#" id="btnModalApply">
+              <a className="px-7 py-3 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-primary hover:text-on-primary transition-all flex items-center gap-2 shadow-md" data-path="pendaftaran" href="/register" id="btnModalApply">
                 <span>
                   {"Lamar Posisi Ini Sekarang"}
                 </span>

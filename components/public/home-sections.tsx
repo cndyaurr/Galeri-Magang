@@ -423,7 +423,7 @@ export default function HomeSections() {
             </div>
           </div>
         </section>
-        <section className="relative w-full px-6 lg:px-12 max-w-7xl mx-auto overflow-hidden py-16 lg:py-24 my-6 rounded-3xl bg-gradient-to-b from-[#181614] via-[#141210] to-[#181614] border border-white/10 shadow-2xl" id="program-magang">
+        <section className="gm-keep relative w-full px-6 lg:px-12 max-w-7xl mx-auto overflow-hidden py-16 lg:py-24 my-6 rounded-3xl bg-gradient-to-b from-[#181614] via-[#141210] to-[#181614] border border-white/10 shadow-2xl" id="program-magang">
           <div aria-hidden="true" className="absolute inset-0 pointer-events-none -z-10 overflow-hidden select-none">
             <svg className="w-full h-full min-w-[1200px]" fill="none" preserveAspectRatio="none" viewBox="0 0 1440 700" xmlns="http://www.w3.org/2000/svg">
               <defs>
@@ -1132,7 +1132,7 @@ export default function HomeSections() {
             </div>
           </div>
         </section>
-        <section className="relative w-full py-24 lg:py-32 bg-gradient-to-b from-[#2a2622] via-[#211e1b] to-[#1c1916] text-surface px-6 lg:px-12 overflow-hidden" id="galeri">
+        <section className="gm-keep relative w-full py-24 lg:py-32 bg-gradient-to-b from-[#2a2622] via-[#211e1b] to-[#1c1916] text-surface px-6 lg:px-12 overflow-hidden" id="galeri">
           <div aria-hidden="true" className="absolute inset-0 pointer-events-none overflow-hidden select-none opacity-20">
             <svg className="w-full h-full min-w-[1200px]" fill="none" preserveAspectRatio="none" viewBox="0 0 1440 800" xmlns="http://www.w3.org/2000/svg">
               <path className="animate-wave-flow" d="M -80 340 C 220 180, 480 490, 800 280 C 1120 70, 1320 440, 1560 260" opacity="0.6" stroke="#FFDBD0" strokeLinecap="round" strokeLinejoin="round" strokeWidth="5" />
@@ -1180,7 +1180,7 @@ export default function HomeSections() {
               </div>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
-              <div className="md:col-span-7 rounded-3xl overflow-hidden shadow-2xl group relative aspect-[16/10] bg-inverse-surface border border-white/10">
+              <div className="gm-keep md:col-span-7 rounded-3xl overflow-hidden shadow-2xl group relative aspect-[16/10] bg-inverse-surface border border-white/10">
                 <img className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 brightness-95 group-hover:brightness-100" data-alt="Interactive professional business mentoring workshop in a contemporary boardroom, diverse Indonesian university interns actively participating and listening to branch manager presentation, bright natural daylight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcF371j3GHGhLQrv4czKnuJSGqAx9V7MckUMeAaxJlb46CgNC8PZyQ0kifKLFKtwwh92Il_wR4hiP9rEZs39e9Ba1ct7-t3dbJom0EVJ6mhe-puO238KAbZ-xQ7d_1Xrfqc4c4eYSua468r8DdoU55RUehGO9ZmqsLCERLFbjj-Z974aVON53NiY5wcBMIcsypsEeFAvDCRHu3zYKVc_hjXdEwGPww-Mr9kVrqtGCK" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent flex flex-col justify-end p-6 lg:p-8">
                   <span className="font-label-sm text-label-sm uppercase tracking-wider text-primary-fixed font-bold mb-1">
@@ -1191,7 +1191,7 @@ export default function HomeSections() {
                   </h4>
                 </div>
               </div>
-              <div className="md:col-span-5 rounded-3xl overflow-hidden shadow-2xl group relative aspect-[4/5] bg-inverse-surface border border-white/10">
+              <div className="gm-keep md:col-span-5 rounded-3xl overflow-hidden shadow-2xl group relative aspect-[4/5] bg-inverse-surface border border-white/10">
                 <img className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 brightness-95 group-hover:brightness-100" data-alt="Confident young Indonesian female intern delivering a strategy pitch presentation in front of an analytical projection screen in a modern conference room, warm professional ambient light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDHlBQuFfsSyWF7XlfCdBcXWoOQh2F4LctvrM_kHT_kPHahBHIkX75CKHpOD-hlmLvqBtcfCNK0lTzSxMmgn3FtHAVSOrMKMSqYeJ8J4ajHLeMrrjlhROr7B5jsFleXF0Z6fL0JbUFowvC11ik7qW2pdTMLkTI-VSLUMEuMkVJ_dL8kxhDILnLf2iO4ZiRve6SHHU0FcNWR7BuRyi3lGIwKJmhM4RJcm7b0eSpPTXN" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent flex flex-col justify-end p-6 lg:p-8">
                   <span className="font-label-sm text-label-sm uppercase tracking-wider text-secondary-fixed font-bold mb-1">
@@ -1202,7 +1202,7 @@ export default function HomeSections() {
                   </h4>
                 </div>
               </div>
-              <div className="md:col-span-4 rounded-3xl overflow-hidden shadow-xl group relative aspect-[4/3] bg-inverse-surface border border-white/10">
+              <div className="gm-keep md:col-span-4 rounded-3xl overflow-hidden shadow-xl group relative aspect-[4/3] bg-inverse-surface border border-white/10">
                 <img className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 brightness-95 group-hover:brightness-100" data-alt="Small group of smiling creative interns brainstorming with sticky notes on glass wall in an open office studio, warm terracotta decor, dynamic collaborative energy" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDx4QXiS2elXJNt-7a9v4iis9qMnlKOOGLjOH8XwX9CEHqioJGS56BGVUbostQOwa1SMmyFPBXMuDR1bteTVPtn7FFE9hqBinSdWmB9AbfuwwRH2-Tz9mMOMNR7AS6HZ7QWkEHD7aK7Vt5O01r2BNs98Ntrl-PpsaT0XApNY77DwEyMMvpDCxCU8XTJ3KUC_q5bKr_uBcbs2yY8W0R2oVudRF4LGTzcycDyTeMyWLWX" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent flex flex-col justify-end p-5">
                   <h4 className="font-label-md text-label-md font-bold text-surface">
@@ -1210,7 +1210,7 @@ export default function HomeSections() {
                   </h4>
                 </div>
               </div>
-              <div className="md:col-span-4 rounded-3xl overflow-hidden shadow-xl group relative aspect-[4/3] bg-inverse-surface border border-white/10">
+              <div className="gm-keep md:col-span-4 rounded-3xl overflow-hidden shadow-xl group relative aspect-[4/3] bg-inverse-surface border border-white/10">
                 <img className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 brightness-95 group-hover:brightness-100" data-alt="Two Indonesian vocational SMK high school interns wearing badges discussing technical assignments on desktop monitors with mentor assistance, modern clean office setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9C5Dy01Y1j8PS0aZLGPfIIKpEO9B8mXKyXoQ7xgLWL2lxS_Sr8At6gsGTdAZoCaWiHfRu5ocEAlqQx17sJ-wVVqKhfI31ZsyAkiobZxjXISVCYqzbZwVcJKbxpo9e3oKYwn_WsIAgLht7tL7zP1bkrqx_MEGSNPs67-liVBERNjR56NwteivmMUDTSWCu1K-wIV_DIvoLcGkmKDIF3tGSInKLtJ53ofoSWP6yihG4" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent flex flex-col justify-end p-5">
                   <h4 className="font-label-md text-label-md font-bold text-surface">
@@ -1218,7 +1218,7 @@ export default function HomeSections() {
                   </h4>
                 </div>
               </div>
-              <div className="md:col-span-4 rounded-3xl overflow-hidden shadow-xl group relative aspect-[4/3] bg-inverse-surface border border-white/10">
+              <div className="gm-keep md:col-span-4 rounded-3xl overflow-hidden shadow-xl group relative aspect-[4/3] bg-inverse-surface border border-white/10">
                 <img className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 brightness-95 group-hover:brightness-100" data-alt="Joyful graduation ceremony moment for internship cohort holding official certified certificates together with branch directors in celebration, corporate banners in background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD23WYES85m9FR2BPYrCbWHA_D1eZn_--Ol5U_frrrm9t98Iqb9IYIh29nIbpLaEmda_zDfBpFK-2jEY_TXs3OoLWm_6eNZAXXGkjrIO3nO2FjKz0TI9oJVWlYkXL5TPeeY_raKeMgJoLkSDQupUY16u8mvKba44_LtZtSr58m3trKYdOrMfqwfK0YwgMdPw99Uk2yD1L-Q20OYlEW_jo13xIBspj8-BHGTNdjyjqdr" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent flex flex-col justify-end p-5">
                   <h4 className="font-label-md text-label-md font-bold text-surface">
@@ -1511,7 +1511,7 @@ export default function HomeSections() {
         </section>
         <section className="relative w-full pt-10 pb-16 lg:pt-12 lg:pb-20 bg-surface px-6 lg:px-12 overflow-hidden">
           <div className="max-w-6xl mx-auto relative">
-            <div className="relative w-full rounded-3xl bg-inverse-surface text-inverse-on-surface py-20 lg:py-24 px-6 lg:px-12 overflow-hidden shadow-2xl border border-white/10">
+            <div className="gm-keep relative w-full rounded-3xl bg-inverse-surface text-inverse-on-surface py-20 lg:py-24 px-6 lg:px-12 overflow-hidden shadow-2xl border border-white/10">
               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[650px] bg-gradient-to-tr from-primary-container/30 via-tertiary/20 to-secondary/20 rounded-full blur-3xl pointer-events-none animate-pulse-glow" />
               <div className="absolute bottom-12 right-1/4 text-secondary-fixed/20 pointer-events-none animate-float-reverse">
                 <span className="material-symbols-outlined text-4xl">
@@ -1554,7 +1554,7 @@ export default function HomeSections() {
             </div>
           </div>
         </section>
-        <div className="hidden fixed inset-0 z-50 bg-inverse-surface/60 backdrop-blur-xs flex items-center justify-center p-6" id="modal-mahasiswa">
+        <div className="gm-keep hidden fixed inset-0 z-50 bg-inverse-surface/60 backdrop-blur-xs flex items-center justify-center p-6" id="modal-mahasiswa">
           <div className="bg-surface rounded-3xl max-w-lg w-full p-8 shadow-2xl relative border border-outline-variant/30">
             <button className="absolute top-6 right-6 text-on-surface-variant hover:text-on-surface" data-modal-close="modal-mahasiswa">
               <span className="material-symbols-outlined text-2xl">
@@ -1575,7 +1575,7 @@ export default function HomeSections() {
             </a>
           </div>
         </div>
-        <div className="hidden fixed inset-0 z-50 bg-inverse-surface/60 backdrop-blur-xs flex items-center justify-center p-6" id="modal-smk">
+        <div className="gm-keep hidden fixed inset-0 z-50 bg-inverse-surface/60 backdrop-blur-xs flex items-center justify-center p-6" id="modal-smk">
           <div className="bg-surface rounded-3xl max-w-lg w-full p-8 shadow-2xl relative border border-outline-variant/30">
             <button className="absolute top-6 right-6 text-on-surface-variant hover:text-on-surface" data-modal-close="modal-smk">
               <span className="material-symbols-outlined text-2xl">
@@ -1596,7 +1596,7 @@ export default function HomeSections() {
             </a>
           </div>
         </div>
-        <div className="hidden fixed inset-0 z-50 bg-inverse-surface/60 backdrop-blur-xs flex items-center justify-center p-6" id="modal-mt">
+        <div className="gm-keep hidden fixed inset-0 z-50 bg-inverse-surface/60 backdrop-blur-xs flex items-center justify-center p-6" id="modal-mt">
           <div className="bg-surface rounded-3xl max-w-lg w-full p-8 shadow-2xl relative border border-outline-variant/30">
             <button className="absolute top-6 right-6 text-on-surface-variant hover:text-on-surface" data-modal-close="modal-mt">
               <span className="material-symbols-outlined text-2xl">

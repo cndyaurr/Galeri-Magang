@@ -397,7 +397,7 @@ export default function TentangContent() {
               </div>
             </div>
           </section>
-          <section className="relative w-full py-24 px-6 lg:px-12 overflow-hidden bg-[#141210] border-y border-[#2d2723]">
+          <section className="gm-keep relative w-full py-24 px-6 lg:px-12 overflow-hidden bg-[#141210] border-y border-[#2d2723]">
             <div className="absolute inset-0 pointer-events-none -z-0 overflow-hidden select-none">
               <div className="absolute -top-32 left-1/4 w-[500px] h-[500px] rounded-full bg-[radial-gradient(circle,rgba(217,123,94,0.18)_0%,transparent_70%)] blur-3xl" />
               <div className="absolute -bottom-24 right-1/4 w-[450px] h-[450px] rounded-full bg-[radial-gradient(circle,rgba(235,178,122,0.12)_0%,transparent_70%)] blur-3xl" />
@@ -801,7 +801,7 @@ export default function TentangContent() {
               </div>
             </div>
           </section>
-          <section className="relative w-full py-24 px-6 lg:px-12 overflow-hidden bg-[#141210] border-y border-[#2d2723]">
+          <section className="gm-keep relative w-full py-24 px-6 lg:px-12 overflow-hidden bg-[#141210] border-y border-[#2d2723]">
             <div className="absolute inset-0 pointer-events-none -z-0 overflow-hidden select-none">
               <div className="absolute -top-24 right-1/4 w-[480px] h-[480px] rounded-full bg-[radial-gradient(circle,rgba(217,123,94,0.16)_0%,transparent_70%)] blur-3xl" />
               <div className="absolute -bottom-24 left-1/4 w-[450px] h-[450px] rounded-full bg-[radial-gradient(circle,rgba(191,204,158,0.14)_0%,transparent_70%)] blur-3xl" />

@@ -23,7 +23,7 @@ export default function LoginContent() {
           <header className="flex items-center gap-gutter-sm">
             <a href="/" className="flex items-center gap-gutter-sm">
               <div className="w-10 h-10 flex items-center justify-center shrink-0">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBhbNxAFiTf2K0ehoEV26l2Ys6zwlefjWBKq91HEFzs2yHQdxWe-pXvNxtt2ZF-IhuzWxg1JJnLXG3D6Q9wmNTDBeQ-Hogk15__2z5KKUQWvDVZkstcYTsNVQfFvEtpJnVv5fdp8Wk6R0ZUYx8DM0N07uvuYInq0NV2i1hEV4OpcwyHDRBdlbmn0U7MvVXUS1nmii-bRzxHFBHd21StPaZdo6lKV0NEeYTtU_P9fml_ljvLRCjC1oTUUJY" alt="Logo Rumah Magang" className="w-full h-full object-contain" />
+                <img src="/images/logo-galeri-magang.png" alt="Logo Rumah Magang" className="w-full h-full object-contain" />
               </div>
               <span data-design-text-token="title-md" className="font-title text-title-md text-light-on-surface dark:text-dark-on-surface tracking-tight">
                 {"Rumah Magang"}

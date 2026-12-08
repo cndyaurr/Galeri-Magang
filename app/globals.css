@@ -3043,7 +3043,7 @@
 
 /* DARK MODE */
 
-.original-dark {
+.dark .original-site {
   --stitch-bg: #211e1b;
   --stitch-text: #fff8f4;
   --stitch-muted: #c4b8ad;
@@ -3055,51 +3055,51 @@
   background: #211e1b;
 }
 
-.original-dark .original-header {
+.dark .original-site .original-header {
   background: rgba(33,30,27,.9);
   border-color: #4b4038;
 }
 
-.original-dark .original-theme-button:hover {
+.dark .original-site .original-theme-button:hover {
   background: #39332e;
 }
 
-.original-dark .original-register {
+.dark .original-site .original-register {
   color: white;
 }
 
-.original-dark .original-secondary-cta {
+.dark .original-site .original-secondary-cta {
   color: #dbe8b8;
   background: #39332e;
   border-color: #4b4038;
 }
 
-.original-dark .original-secondary-cta:hover {
+.dark .original-site .original-secondary-cta:hover {
   background: #493a31;
 }
 
-.original-dark .original-stats {
+.dark .original-site .original-stats {
   background: rgba(48,41,35,.9);
   border-color: #4b4038;
 }
 
-.original-dark .original-stat strong {
+.dark .original-site .original-stat strong {
   color: #fff8f4;
 }
 
-.original-dark .original-stat:nth-child(2) strong {
+.dark .original-site .original-stat:nth-child(2) strong {
   color: #d28a6b;
 }
 
-.original-dark .original-stat:nth-child(3) strong {
+.dark .original-site .original-stat:nth-child(3) strong {
   color: #a0ad79;
 }
 
-.original-dark .original-stat:nth-child(4) strong {
+.dark .original-site .original-stat:nth-child(4) strong {
   color: #e5c370;
 }
 
-.original-dark .original-growth {
+.dark .original-site .original-growth {
   background-image: linear-gradient(
     90deg,
     #e5a184,
@@ -3108,16 +3108,16 @@
   );
 }
 
-.original-dark .next-section {
+.dark .original-site .next-section {
   background: #302923;
   border-color: #4b4038;
 }
 
-.original-dark .next-section h2 {
+.dark .original-site .next-section h2 {
   color: #fff8f4;
 }
 
-.original-dark .next-section p {
+.dark .original-site .next-section p {
   color: #c4b8ad;
 }
 
@@ -3543,24 +3543,24 @@
   line-height: 1.7;
 }
 
-.original-dark .about-section {
+.dark .original-site .about-section {
   background: #211e1b;
   border-color: #4b4038;
 }
 
-.original-dark .about-photo-card,
-.original-dark .about-feature {
+.dark .original-site .about-photo-card,
+.dark .original-site .about-feature {
   background: #302923;
   border-color: #4b4038;
 }
 
-.original-dark .about-photo-caption h3,
-.original-dark .about-content > h2,
-.original-dark .about-feature h3 {
+.dark .original-site .about-photo-caption h3,
+.dark .original-site .about-content > h2,
+.dark .original-site .about-feature h3 {
   color: #fff8f4;
 }
 
-.original-dark .about-feature p {
+.dark .original-site .about-feature p {
   color: #c4b8ad;
 }
 
@@ -3901,46 +3901,46 @@
   background: #e6e2d8;
 }
 
-.original-dark .program-section {
+.dark .original-site .program-section {
   background: #20221f;
   color: #f4f0e7;
 }
 
-.original-dark .program-heading h2,
-.original-dark .program-track-card {
+.dark .original-site .program-heading h2,
+.dark .original-site .program-track-card {
   border-color: rgba(255,255,255,.1);
   background: #292c27;
   color: #f4f0e7;
 }
 
-.original-dark .program-heading-main > p,
-.original-dark .program-status {
+.dark .original-site .program-heading-main > p,
+.dark .original-site .program-status {
   color: #c0c0b4;
 }
 
-.original-dark .program-track-card h3 {
+.dark .original-site .program-track-card h3 {
   color: #f4f0e7;
 }
 
-.original-dark .program-card-description {
+.dark .original-site .program-card-description {
   color: #c1c1b7;
 }
 
-.original-dark .program-track-number {
+.dark .original-site .program-track-number {
   color: #aaa99c;
 }
 
-.original-dark .program-card-actions {
+.dark .original-site .program-card-actions {
   border-color: rgba(255,255,255,.12);
 }
 
-.original-dark .program-secondary-button {
+.dark .original-site .program-secondary-button {
   border-color: rgba(255,255,255,.12);
   background: #383b34;
   color: #eeeade;
 }
 
-.original-dark .program-image-wrap > span {
+.dark .original-site .program-image-wrap > span {
   background: rgba(35,37,32,.9);
   color: #f4f0e7;
 }

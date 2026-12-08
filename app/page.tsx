@@ -599,11 +599,9 @@ function Hero() {
 }
 
 export default function Home() {
-  const [dark, setDark] = useState(false);
-
   return (
-    <div className={`original-site ${dark ? "original-dark" : ""}`}>
-      <SiteNavbar dark={dark} setDark={setDark} />
+    <div className="original-site">
+      <SiteNavbar />
       <Hero />
       <SiteFooter />
     </div>

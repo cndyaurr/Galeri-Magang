@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element, @next/next/no-html-link-for-pages */
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import { Moon, Sun, Menu, X } from "lucide-react";
 
@@ -14,13 +14,25 @@ const links = [
   ["/faq", "FAQ"],
 ];
 
-export function SiteNavbar({
-  dark = false,
-  setDark,
-}: {
-  dark?: boolean;
-  setDark?: (value: boolean) => void;
-}) {
+function subscribeTheme(onChange: () => void) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributeFilter: ["class"] });
+  return () => observer.disconnect();
+}
+
+function toggleTheme() {
+  const dark = document.documentElement.classList.toggle("dark");
+  try {
+    localStorage.setItem("gm-theme", dark ? "dark" : "light");
+  } catch {}
+}
+
+export function SiteNavbar() {
+  const dark = useSyncExternalStore(
+    subscribeTheme,
+    () => document.documentElement.classList.contains("dark"),
+    () => false,
+  );
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -29,7 +41,7 @@ export function SiteNavbar({
       <div className="original-navbar">
         <a href="/" className="original-brand">
           <img
-            src="https://lh3.googleusercontent.com/aida/ALJJyrD1qLo0_NVFjoMTmAsuN8_aWKO2ZzeHruUILzC87J8ouociFiTOp9rrlplKXE2aT19FzvnwjppR7pDB-sPDDrNbC7HY4ySDAKAQpPzWbzsSbD9P-Kc7Af8ERKjvkwUCKln4pLoTKAJZhWmdLKKRi7oP1-Vg9nZqW_A_UoZPFhfpE-UV9oJ63E4BLxxUsOnuIEqBffOzk6tQSHXXAhYuoQEnJgg_Ert9LUubCwmnJlQHLxtjiBuspsbb53j2"
+            src="/images/logo-galeri-magang.png"
             alt="Logo Galeri Magang"
           />
           <span>
@@ -47,16 +59,14 @@ export function SiteNavbar({
         </nav>
 
         <div className="original-account">
-          {setDark && (
           <button
             type="button"
             className="original-theme-button"
-            onClick={() => setDark(!dark)}
+            onClick={toggleTheme}
             aria-label="Toggle dark mode"
           >
             {dark ? <Sun size={19} /> : <Moon size={19} />}
           </button>
-          )}
 
           <a href="/login" className="original-login">Masuk</a>
           <a href="/register" className="original-register">Daftar</a>

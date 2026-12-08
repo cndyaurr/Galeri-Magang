@@ -93,7 +93,7 @@ export default function ProgramContent() {
                       {"Aktif"}
                     </span>
                   </div>
-                  <a className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-full text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-all group" href="#">
+                  <a className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-full text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-all group" href="/lowongan">
                     <span className="material-symbols-outlined text-[20px] text-on-surface-variant group-hover:text-primary transition-colors">
                       {"work_outline"}
                     </span>
@@ -981,10 +981,10 @@ export default function ProgramContent() {
                     </p>
                   </div>
                   <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0">
-                    <a className="px-8 py-3.5 rounded-full bg-surface-container-lowest text-on-surface font-label-md text-label-md hover:bg-surface-container transition-all shadow-md" href="#">
+                    <a className="px-8 py-3.5 rounded-full bg-surface-container-lowest text-on-surface font-label-md text-label-md hover:bg-surface-container transition-all shadow-md" href="/register">
                       {" Daftar Magang Sekarang "}
                     </a>
-                    <a className="px-6 py-3.5 rounded-full border border-on-primary-container/30 text-on-primary-container font-label-md text-label-md hover:bg-on-primary-container/10 transition-all flex items-center gap-2" href="#">
+                    <a className="px-6 py-3.5 rounded-full border border-on-primary-container/30 text-on-primary-container font-label-md text-label-md hover:bg-on-primary-container/10 transition-all flex items-center gap-2" href="https://wa.me/6289673014646">
                       <span className="material-symbols-outlined text-[18px]">
                         {"chat"}
                       </span>

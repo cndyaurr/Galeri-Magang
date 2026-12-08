@@ -585,7 +585,7 @@ export default function FaqContent() {
                       {"WhatsApp: 089673014646"}
                     </span>
                   </a>
-                  <a className="w-full sm:w-auto inline-flex items-center justify-center gap-space-xs px-space-lg py-3 rounded-lg bg-on-primary-container text-primary-container font-label-md text-label-md hover:bg-surface-bright transition-all shadow-md text-center" data-path="register" href="#">
+                  <a className="w-full sm:w-auto inline-flex items-center justify-center gap-space-xs px-space-lg py-3 rounded-lg bg-on-primary-container text-primary-container font-label-md text-label-md hover:bg-surface-bright transition-all shadow-md text-center" data-path="register" href="/register">
                     <span>
                       {"Daftar Magang Sekarang"}
                     </span>

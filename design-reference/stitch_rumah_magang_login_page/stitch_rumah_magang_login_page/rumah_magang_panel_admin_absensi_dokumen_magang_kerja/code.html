@@ -1,0 +1,408 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Admin Absensi &amp; Dokumen — Rumah Magang</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'light-primary': '#A85F46',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#904C34',
+        'light-secondary': '#78845B',
+        'light-on-secondary': '#161616',
+        'light-tertiary': '#DDBB69',
+        'light-on-tertiary': '#251A00',
+        'light-neutral': '#302C28',
+        'light-surface': '#F6ECE0',
+        'light-on-surface': '#302C28',
+        'light-surface-container': '#FFFFFF',
+        'light-on-surface-container': '#302C28',
+        'light-surface-container-low': '#F2E8DC',
+        'light-on-surface-container-low': '#302C28',
+        'light-surface-variant': '#E9E1DB',
+        'light-on-surface-variant': '#635D59',
+        'light-outline': '#7C7671',
+        'light-outline-variant': '#E3DAD3',
+        'dark-primary': '#D97B5E',
+        'dark-on-primary': '#1A1816',
+        'dark-primary-hover': '#EB9679',
+        'dark-secondary': '#E5C370',
+        'dark-on-secondary': '#1A1816',
+        'dark-tertiary': '#8B9A6D',
+        'dark-on-tertiary': '#151F02',
+        'dark-neutral': '#1A1816',
+        'dark-surface': '#1A1816',
+        'dark-on-surface': '#F5F0EB',
+        'dark-surface-container': '#24211E',
+        'dark-on-surface-container': '#F5F0EB',
+        'dark-surface-container-low': '#2C2824',
+        'dark-on-surface-container-low': '#F5F0EB',
+        'dark-surface-variant': '#34302C',
+        'dark-on-surface-variant': '#B1AAA4',
+        'dark-outline': '#96908A',
+        'dark-outline-variant': '#3D3833',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-light-surface text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface font-body antialiased transition-colors duration-state-change ease-state-change">
+
+  <!-- Top Navigation Header (Admin) -->
+  <header class="sticky top-0 z-40 bg-light-surface/95 dark:bg-dark-surface/95 border-b border-light-outline-variant dark:border-dark-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-section h-16 flex items-center justify-between gap-gutter-md">
+      <a href="../beranda/BerandaRumahMagang.html" class="flex items-center gap-gutter-sm shrink-0">
+        <div class="w-10 h-10 flex items-center justify-center shrink-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBhbNxAFiTf2K0ehoEV26l2Ys6zwlefjWBKq91HEFzs2yHQdxWe-pXvNxtt2ZF-IhuzWxg1JJnLXG3D6Q9wmNTDBeQ-Hogk15__2z5KKUQWvDVZkstcYTsNVQfFvEtpJnVv5fdp8Wk6R0ZUYx8DM0N07uvuYInq0NV2i1hEV4OpcwyHDRBdlbmn0U7MvVXUS1nmii-bRzxHFBHd21StPaZdo6lKV0NEeYTtU_P9fml_ljvLRCjC1oTUUJY" alt="Logo Rumah Magang" class="w-full h-full object-contain">
+        </div>
+        <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface tracking-tight">Rumah Magang</span>
+        <span data-design-text-token="label-sm" class="hidden sm:inline-flex px-2.5 py-0.5 rounded-full bg-light-secondary text-light-on-secondary dark:bg-dark-tertiary dark:text-dark-on-tertiary font-label text-label-sm">Admin</span>
+      </a>
+
+      <nav aria-label="Navigasi admin" class="hidden md:flex items-center gap-gutter-lg">
+        <a href="../admin-beranda/AdminBerandaRumahMagang.html" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface dark:text-dark-on-surface-variant dark:hover:text-dark-on-surface transition-colors duration-state-change">Dashboard</a>
+
+        <div class="relative" id="seleksi-dropdown">
+          <button id="seleksi-toggle" type="button" aria-expanded="false" aria-haspopup="true" data-design-text-token="label-md" class="inline-flex items-center gap-1 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface dark:text-dark-on-surface-variant dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span>Seleksi</span>
+            <svg class="w-3.5 h-3.5 transition-transform duration-state-change" id="seleksi-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+
+          <div id="seleksi-menu" role="menu" class="hidden absolute left-0 top-full mt-2 w-56 rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shadow-md py-1.5 z-50">
+            <a href="../admin-verifikasi/AdminVerifikasiRumahMagang.html" role="menuitem" data-design-text-token="label-md" class="block px-gutter-md py-2 font-label text-label-md text-light-on-surface hover:bg-light-surface-variant dark:text-dark-on-surface dark:hover:bg-dark-surface-variant transition-colors duration-state-change">
+              Verifikasi Berkas
+            </a>
+            <a href="../admin-interview/AdminInterviewRumahMagang.html" role="menuitem" data-design-text-token="label-md" class="block px-gutter-md py-2 font-label text-label-md text-light-on-surface hover:bg-light-surface-variant dark:text-dark-on-surface dark:hover:bg-dark-surface-variant transition-colors duration-state-change">
+              Interview &amp; Kelulusan
+            </a>
+          </div>
+        </div>
+
+        <div class="relative" id="pengelolaan-dropdown">
+          <button id="pengelolaan-toggle" type="button" aria-expanded="false" aria-haspopup="true" data-design-text-token="label-md" class="inline-flex items-center gap-1 font-label text-label-md text-light-primary-hover dark:text-dark-primary">
+            <span>Pengelolaan</span>
+            <svg class="w-3.5 h-3.5 transition-transform duration-state-change" id="pengelolaan-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+
+          <div id="pengelolaan-menu" role="menu" class="hidden absolute left-0 top-full mt-2 w-60 rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shadow-md py-1.5 z-50">
+            <a href="../admin-monitoring/AdminMonitoringRumahMagang.html" role="menuitem" data-design-text-token="label-md" class="block px-gutter-md py-2 font-label text-label-md text-light-on-surface hover:bg-light-surface-variant dark:text-dark-on-surface dark:hover:bg-dark-surface-variant transition-colors duration-state-change">
+              Absensi &amp; Dokumen
+            </a>
+            <a href="../loa-sertifikat/LoaSertifikatRumahMagang.html" role="menuitem" data-design-text-token="label-md" class="block px-gutter-md py-2 font-label text-label-md text-light-on-surface hover:bg-light-surface-variant dark:text-dark-on-surface dark:hover:bg-dark-surface-variant transition-colors duration-state-change">
+              Template LOA &amp; Sertifikat
+            </a>
+          </div>
+        </div>
+
+        <a href="../admin-lowongan/AdminLowonganRumahMagang.html" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface dark:text-dark-on-surface-variant dark:hover:text-dark-on-surface transition-colors duration-state-change">Lowongan</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Aktifkan mode gelap" aria-pressed="false" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container hover:bg-light-surface-container-low text-light-on-surface border border-light-outline-variant dark:bg-dark-surface-container dark:hover:bg-dark-surface-variant dark:text-dark-on-surface dark:border-dark-outline-variant transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+          <svg class="w-4 h-4 hidden dark:block text-dark-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden text-light-on-surface" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <div class="inline-flex items-center gap-gutter-xs px-2.5 py-1.5 rounded-full bg-light-surface-container border border-light-outline-variant dark:bg-dark-surface-container dark:border-dark-outline-variant">
+          <span data-design-text-token="label-sm" class="w-6 h-6 rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary flex items-center justify-center font-label text-label-sm">AD</span>
+          <span data-design-text-token="label-md" class="hidden sm:inline font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Admin HR</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-0 overflow-hidden">
+    <svg aria-hidden="true" class="pointer-events-none fixed inset-0 w-full h-full -z-10 text-light-outline-variant dark:text-dark-outline-variant opacity-40" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+      <path d="M-120 240 C 260 110, 620 400, 980 220 C 1220 100, 1380 180, 1560 120" stroke="currentColor" stroke-width="1.25"></path>
+      <path d="M-80 560 C 320 420, 680 680, 1080 500 C 1280 410, 1420 480, 1580 420" stroke="currentColor" stroke-width="1.25"></path>
+      <path d="M-100 820 C 340 700, 740 880, 1140 740 C 1320 680, 1440 720, 1560 680" stroke="currentColor" stroke-width="1"></path>
+    </svg>
+
+    <section id="panel-monitoring" class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-section py-section flex flex-col gap-gutter-xl">
+      <!-- Page Title & KPI Row -->
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+              Monitoring Absensi &amp; Dokumen Akhir
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Verifikasi foto absensi peserta Magang &amp; Karyawan Kerja, lalu konfirmasi penyelesaian serta TTD pimpinan untuk membuka Sertifikat / Paklaring.
+            </p>
+          </div>
+          <span data-design-text-token="label-sm" class="self-start sm:self-auto px-3 py-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface dark:text-dark-on-surface shrink-0">
+            24 Peserta Aktif
+          </span>
+        </div>
+      </div>
+
+      <!-- 2-Column Workspace -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <!-- LEFT: DAFTAR PESERTA MAGANG & KERJA -->
+        <aside class="lg:col-span-5 p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Peserta &amp; Karyawan</h2>
+            <div class="inline-flex items-center gap-1 p-1 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+              <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-sm">Semua</span>
+              <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Magang</span>
+              <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Kerja</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <button type="button" class="w-full text-left p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-primary dark:border-dark-primary flex items-center gap-gutter-md transition-colors duration-state-change">
+              <span class="w-11 h-12 rounded bg-error text-on-error flex items-center justify-center shrink-0 overflow-hidden" aria-hidden="true">
+                <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor">
+                  <circle cx="12" cy="8" r="4"></circle>
+                  <path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"></path>
+                </svg>
+              </span>
+              <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface truncate">Amara Zoeya Putri</span>
+                  <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-light-secondary text-light-on-secondary dark:bg-dark-tertiary dark:text-dark-on-tertiary font-label text-label-sm shrink-0">Magang</span>
+                </div>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">UI/UX Design • Pembimbing: Raka Pratama</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">Hadir 08:54 WIB • Sertifikat Terkunci</span>
+              </div>
+            </button>
+
+            <button type="button" class="w-full text-left p-gutter-md rounded-lg bg-light-surface-container-low hover:bg-light-surface-variant dark:bg-dark-surface-container-low dark:hover:bg-dark-surface-variant border border-light-outline-variant dark:border-dark-outline-variant flex items-center gap-gutter-md transition-colors duration-state-change">
+              <span class="w-11 h-12 rounded bg-error text-on-error flex items-center justify-center shrink-0 overflow-hidden" aria-hidden="true">
+                <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor">
+                  <circle cx="12" cy="8" r="4"></circle>
+                  <path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"></path>
+                </svg>
+              </span>
+              <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface truncate">Dimas Adi Nugroho</span>
+                  <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-sm shrink-0">Kerja</span>
+                </div>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">Backend Developer • Kontrak 12 Bln</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">Hadir 08:42 WIB • Paklaring Terkunci</span>
+              </div>
+            </button>
+          </div>
+        </aside>
+
+        <!-- RIGHT: DETAIL ABSENSI FOTO & KONFIRMASI SERTIFIKAT / PAKLARING -->
+        <div class="lg:col-span-7 flex flex-col gap-gutter-xl">
+          <!-- Card 1: Foto Absensi Hari Ini -->
+          <div class="p-gutter-lg sm:p-gutter-xl rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shadow-sm flex flex-col gap-gutter-lg">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm pb-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex flex-col gap-0.5">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Bukti Absensi Hari Ini</h2>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">Amara Zoeya Putri • Rabu, 2 Des 2026 • 08:54 WIB (WFO)</span>
+              </div>
+              <span id="absen-verif-badge" data-design-text-token="label-sm" class="self-start sm:self-auto px-3 py-1 rounded-full bg-light-secondary text-light-on-secondary dark:bg-dark-tertiary dark:text-dark-on-tertiary font-label text-label-sm shrink-0">Foto Valid</span>
+            </div>
+
+            <div class="p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <div class="w-16 h-16 rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center text-light-primary dark:text-dark-primary shrink-0">
+                  <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                    <circle cx="12" cy="13" r="4"></circle>
+                  </svg>
+                </div>
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">selfie_wfo_02122026.jpg</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Kantor Trillium Surabaya • 18 Hari Hadir</span>
+                </div>
+              </div>
+              <button type="button" data-design-text-token="label-md" class="self-start sm:self-auto px-gutter-md py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container font-label text-label-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-variant dark:hover:bg-dark-surface-variant shrink-0">
+                Lihat Foto
+              </button>
+            </div>
+          </div>
+
+          <!-- Card 2: Konfirmasi Penyelesaian, TTD & Buka Kunci Sertifikat / Paklaring -->
+          <div class="p-gutter-lg sm:p-gutter-xl rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shadow-sm flex flex-col gap-gutter-lg">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm pb-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex flex-col gap-0.5">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Konfirmasi Dokumen Akhir</h2>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Buka akses Sertifikat Magang / Paklaring setelah masa selesai &amp; TTD pimpinan dibubuhkan.</span>
+              </div>
+              <span id="sertif-lock-badge" data-design-text-token="label-sm" class="self-start sm:self-auto px-3 py-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">Terkunci di User</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <label class="p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex items-center gap-gutter-sm cursor-pointer">
+                <input type="checkbox" class="rounded border-light-outline text-light-primary focus:ring-light-primary dark:border-dark-outline dark:text-dark-primary dark:focus:ring-dark-primary">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Durasi magang / masa kontrak kerja telah selesai (14 Mar 2027)</span>
+              </label>
+              <label class="p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex items-center gap-gutter-sm cursor-pointer">
+                <input type="checkbox" class="rounded border-light-outline text-light-primary focus:ring-light-primary dark:border-dark-outline dark:text-dark-primary dark:focus:ring-dark-primary">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">TTD pimpinan, stempel perusahaan, dan nomor surat resmi telah dibubuhkan</span>
+              </label>
+            </div>
+
+            <div class="pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-end">
+              <button id="btn-buka-sertif" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="px-gutter-xl py-3 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary dark:bg-dark-primary dark:hover:bg-dark-primary-hover dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Konfirmasi &amp; Buka Akses Dokumen</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById('theme-toggle');
+      const lockBadge = document.getElementById('sertif-lock-badge');
+
+      function applyTheme(isDark) {
+        if (isDark) {
+          root.classList.add('dark');
+          themeToggle.setAttribute('aria-label', 'Aktifkan mode terang');
+          themeToggle.setAttribute('aria-pressed', 'true');
+        } else {
+          root.classList.remove('dark');
+          themeToggle.setAttribute('aria-label', 'Aktifkan mode gelap');
+          themeToggle.setAttribute('aria-pressed', 'false');
+        }
+      }
+
+      try {
+        if (localStorage.getItem('rumah-magang-theme') === 'dark') applyTheme(true);
+      } catch (e) {}
+
+      themeToggle.addEventListener('click', function () {
+        const isDark = !root.classList.contains('dark');
+        applyTheme(isDark);
+        try { localStorage.setItem('rumah-magang-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      });
+
+      document.getElementById('btn-buka-sertif').addEventListener('click', function () {
+        lockBadge.textContent = 'Terbuka & Siap Diunduh';
+        lockBadge.className = 'self-start sm:self-auto px-3 py-1 rounded-full bg-light-secondary text-light-on-secondary dark:bg-dark-tertiary dark:text-dark-on-tertiary font-label text-label-sm shrink-0';
+      });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      const dropdowns = [
+        {
+          wrap: document.getElementById('seleksi-dropdown'),
+          toggle: document.getElementById('seleksi-toggle'),
+          menu: document.getElementById('seleksi-menu'),
+          chevron: document.getElementById('seleksi-chevron')
+        },
+        {
+          wrap: document.getElementById('pengelolaan-dropdown'),
+          toggle: document.getElementById('pengelolaan-toggle'),
+          menu: document.getElementById('pengelolaan-menu'),
+          chevron: document.getElementById('pengelolaan-chevron')
+        }
+      ];
+
+      function closeAll(except) {
+        dropdowns.forEach(function (d) {
+          if (d !== except && d.menu && d.toggle) {
+            d.menu.classList.add('hidden');
+            d.toggle.setAttribute('aria-expanded', 'false');
+            if (d.chevron) d.chevron.classList.remove('rotate-180');
+          }
+        });
+      }
+
+      dropdowns.forEach(function (d) {
+        if (!d.toggle || !d.menu) return;
+        d.toggle.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const willOpen = d.menu.classList.contains('hidden');
+          closeAll(d);
+          d.menu.classList.toggle('hidden', !willOpen);
+          d.toggle.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+          if (d.chevron) d.chevron.classList.toggle('rotate-180', willOpen);
+        });
+      });
+
+      document.addEventListener('click', function (e) {
+        const inside = dropdowns.some(function (d) { return d.wrap && d.wrap.contains(e.target); });
+        if (!inside) closeAll(null);
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeAll(null);
+      });
+    })();
+  </script>
+
+
+</body></html>

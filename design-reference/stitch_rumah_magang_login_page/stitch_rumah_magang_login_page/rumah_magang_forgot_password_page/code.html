@@ -1,0 +1,301 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lupa Kata Sandi — Rumah Magang</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'light-primary': '#A85F46',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#904C34',
+        'light-secondary': '#78845B',
+        'light-on-secondary': '#161616',
+        'light-tertiary': '#DDBB69',
+        'light-on-tertiary': '#251A00',
+        'light-neutral': '#302C28',
+        'light-surface': '#F6ECE0',
+        'light-on-surface': '#302C28',
+        'light-surface-container': '#FFFFFF',
+        'light-on-surface-container': '#302C28',
+        'light-surface-container-low': '#F2E8DC',
+        'light-on-surface-container-low': '#302C28',
+        'light-surface-variant': '#E9E1DB',
+        'light-on-surface-variant': '#635D59',
+        'light-outline': '#7C7671',
+        'light-outline-variant': '#E3DAD3',
+        'dark-primary': '#D97B5E',
+        'dark-on-primary': '#1A1816',
+        'dark-primary-hover': '#EB9679',
+        'dark-secondary': '#E5C370',
+        'dark-on-secondary': '#1A1816',
+        'dark-tertiary': '#8B9A6D',
+        'dark-on-tertiary': '#151F02',
+        'dark-neutral': '#1A1816',
+        'dark-surface': '#1A1816',
+        'dark-on-surface': '#F5F0EB',
+        'dark-surface-container': '#24211E',
+        'dark-on-surface-container': '#F5F0EB',
+        'dark-surface-container-low': '#2C2824',
+        'dark-on-surface-container-low': '#F5F0EB',
+        'dark-surface-variant': '#34302C',
+        'dark-on-surface-variant': '#B1AAA4',
+        'dark-outline': '#96908A',
+        'dark-outline-variant': '#3D3833',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-light-surface text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface font-body antialiased transition-colors duration-state-change ease-state-change">
+
+  <!-- Floating Top-Right Theme Toggle -->
+  <div class="fixed top-gutter-md right-gutter-md sm:top-gutter-lg sm:right-gutter-lg z-30">
+    <button id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Aktifkan mode gelap" aria-pressed="false" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container hover:bg-light-surface-container-low text-light-on-surface border border-light-outline-variant shadow-sm dark:bg-dark-surface-container dark:hover:bg-dark-surface-variant dark:text-dark-on-surface dark:border-dark-outline-variant transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+      <svg id="icon-sun" class="w-5 h-5 hidden dark:block text-dark-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+      </svg>
+      <svg id="icon-moon" class="w-5 h-5 block dark:hidden text-light-on-surface" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Main Responsive Split-Screen Layout -->
+  <main class="relative z-0 overflow-hidden min-h-[1024px] grid grid-cols-1 lg:grid-cols-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Subtle Continuous Background Contour Lines -->
+    <svg aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full -z-10 text-light-outline-variant dark:text-dark-outline-variant opacity-50" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+      <path d="M-120 260 C 260 120, 620 420, 980 240 C 1220 120, 1380 200, 1560 140" stroke="currentColor" stroke-width="1.25"></path>
+      <path d="M-80 580 C 320 440, 680 700, 1080 520 C 1280 430, 1420 500, 1580 440" stroke="currentColor" stroke-width="1.25"></path>
+      <path d="M-100 820 C 340 700, 740 880, 1140 740 C 1320 680, 1440 720, 1560 680" stroke="currentColor" stroke-width="1"></path>
+    </svg>
+
+    <!-- LEFT SECTION: Brand, Editorial Visual & Career Context -->
+    <section class="lg:col-span-6 px-gutter-lg py-gutter-xl sm:px-gutter-xl lg:px-section lg:py-section flex flex-col justify-between gap-gutter-xl">
+
+      <!-- Top Brand Identity -->
+      <header class="flex items-center gap-gutter-sm">
+        <a href="../beranda/BerandaRumahMagang.html" class="flex items-center gap-gutter-sm">
+          <div class="w-10 h-10 flex items-center justify-center shrink-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBhbNxAFiTf2K0ehoEV26l2Ys6zwlefjWBKq91HEFzs2yHQdxWe-pXvNxtt2ZF-IhuzWxg1JJnLXG3D6Q9wmNTDBeQ-Hogk15__2z5KKUQWvDVZkstcYTsNVQfFvEtpJnVv5fdp8Wk6R0ZUYx8DM0N07uvuYInq0NV2i1hEV4OpcwyHDRBdlbmn0U7MvVXUS1nmii-bRzxHFBHd21StPaZdo6lKV0NEeYTtU_P9fml_ljvLRCjC1oTUUJY" alt="Logo Rumah Magang" class="w-full h-full object-contain">
+          </div>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface tracking-tight">Rumah Magang</span>
+        </a>
+      </header>
+
+      <!-- Center Visual & Welcoming Copy -->
+      <div class="flex flex-col gap-gutter-lg max-w-xl mx-auto lg:mx-0 w-full">
+        <div class="overflow-hidden rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container shadow-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCQNY9d0__vZ8IzvyMoRcNCeCRljXyM60Rp_spuCUm1vM6BBPgRbgMDCLm_7CWemwcIVtPUcL83fDxvZXZAkrkL6gTCt25GNVVkG_Qv7eID3olCVFuj5ZTX1vx4DX9pt8IY7IBEausZLXMjPOfds2uOkNvSN6gBgxnWy2n2NaAzSGY0nGq2_ZsnLKnfSqJ_m8ktdVD69jxEKapCfoO-FA9tOun4P7xkBWAd2KfO8b7vI9HQsp8jhzXMqbSKsfZj" alt="Mahasiswa dan mentor profesional berkolaborasi di ruang kerja modern" class="w-full h-52 sm:h-64 lg:h-72 object-cover">
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="inline-flex items-center gap-gutter-xs self-start px-3 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+            <span class="w-2 h-2 rounded-full bg-light-secondary dark:bg-dark-tertiary"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Pemulihan Akses Akun</span>
+          </div>
+
+          <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+            Kembali Terhubung dengan <span class="text-light-primary dark:text-dark-primary">Peluang</span> Kariermu
+          </h1>
+
+          <p data-design-text-token="body-lg" class="font-body text-body-md sm:text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty max-w-prose">
+            Atur ulang kata sandi akun Rumah Magang kamu dengan aman agar dapat melanjutkan pendaftaran dan memantau lamaran magangmu.
+          </p>
+        </div>
+      </div>
+
+      <!-- Subtle Academic Footer Note -->
+      <footer class="hidden sm:flex items-center gap-gutter-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <div class="flex items-center gap-gutter-xs">
+          <svg class="w-4 h-4 text-light-secondary dark:text-dark-tertiary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm">Tautan reset berlaku selama 30 menit demi keamanan akun</span>
+        </div>
+      </footer>
+
+    </section>
+
+    <!-- RIGHT SECTION: Forgot Password Card -->
+    <section class="lg:col-span-6 flex items-center justify-center px-gutter-md py-gutter-xl sm:px-gutter-xl lg:px-section">
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full max-w-md p-gutter-lg sm:p-gutter-xl rounded-lg bg-light-surface-container text-light-on-surface-container border border-light-outline-variant shadow-sm dark:bg-dark-surface-container dark:text-dark-on-surface-container dark:border-dark-outline-variant">
+        <!-- Back to Login Link -->
+        <div class="mb-gutter-lg">
+          <a href="../login/LoginRumahMagang.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface dark:text-dark-on-surface-variant dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m15 18-6-6 6-6"></path>
+            </svg>
+            <span data-design-text-token="label-md">Kembali ke halaman masuk</span>
+          </a>
+        </div>
+
+        <!-- Card Header -->
+        <header class="mb-gutter-lg">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+            Lupa kata sandi?
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-gutter-xs text-pretty">
+            Masukkan email yang terdaftar dan kami akan mengirimkan tautan untuk mengatur ulang kata sandi kamu.
+          </p>
+        </header>
+
+        <!-- Forgot Password Form -->
+        <form id="forgot-form" class="flex flex-col gap-gutter-md" novalidate>
+
+          <!-- Email Field -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-sm w-full">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Email</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="absolute left-3.5 text-light-on-surface-variant dark:text-dark-on-surface-variant pointer-events-none flex items-center">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+              </span>
+              <input id="reset-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Masukkan email kamu" required class="w-full pl-11 pr-4 py-3 rounded bg-light-surface-container-low text-light-on-surface placeholder:text-light-outline border border-light-outline-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none dark:bg-dark-surface-container-low dark:text-dark-on-surface dark:placeholder:text-dark-outline dark:border-dark-outline-variant dark:focus:border-dark-primary dark:focus:ring-dark-primary font-body text-body-md transition-colors duration-state-change">
+            </div>
+          </label>
+
+          <!-- Inline Status Feedback (hidden by default) -->
+          <div id="reset-feedback" role="status" class="hidden flex items-start gap-gutter-sm px-gutter-md py-3 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant">
+            <svg class="w-5 h-5 text-light-secondary dark:text-dark-tertiary shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="m9 12 2 2 4-4"></path>
+            </svg>
+            <p id="reset-feedback-text" data-design-text-token="body-sm" class="font-body text-body-sm"></p>
+          </div>
+
+          <!-- Primary Submit Button -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 mt-gutter-xs rounded bg-light-primary hover:bg-light-primary-hover active:scale-[0.99] text-light-on-primary dark:bg-dark-primary dark:hover:bg-dark-primary-hover dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary focus-visible:ring-offset-2">
+            <span data-design-text-token="label-lg">Kirim Tautan Reset</span>
+          </button>
+
+        </form>
+
+        <!-- Login Redirect Link -->
+        <footer class="mt-gutter-lg text-center">
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Ingat kata sandi kamu?
+            <a href="../login/LoginRumahMagang.html" data-design-text-token="label-md" class="font-label text-label-md text-light-primary hover:text-light-primary-hover dark:text-dark-primary dark:hover:text-dark-primary-hover hover:underline ml-1 transition-colors duration-state-change">Masuk di sini</a>
+          </p>
+        </footer>
+      </article>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById('theme-toggle');
+
+      function applyTheme(isDark) {
+        if (isDark) {
+          root.classList.add('dark');
+          themeToggle.setAttribute('aria-label', 'Aktifkan mode terang');
+          themeToggle.setAttribute('aria-pressed', 'true');
+        } else {
+          root.classList.remove('dark');
+          themeToggle.setAttribute('aria-label', 'Aktifkan mode gelap');
+          themeToggle.setAttribute('aria-pressed', 'false');
+        }
+      }
+
+      try {
+        const savedTheme = localStorage.getItem('rumah-magang-theme');
+        if (savedTheme === 'dark') {
+          applyTheme(true);
+        }
+      } catch (e) {}
+
+      themeToggle.addEventListener('click', function () {
+        const isDark = !root.classList.contains('dark');
+        applyTheme(isDark);
+        try {
+          localStorage.setItem('rumah-magang-theme', isDark ? 'dark' : 'light');
+        } catch (e) {}
+      });
+
+      const forgotForm = document.getElementById('forgot-form');
+      const emailInput = document.getElementById('reset-email');
+      const feedbackBox = document.getElementById('reset-feedback');
+      const feedbackText = document.getElementById('reset-feedback-text');
+
+      forgotForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        const emailVal = emailInput.value.trim();
+
+        feedbackBox.classList.remove('hidden');
+        if (!emailVal) {
+          feedbackText.textContent = 'Mohon masukkan alamat email yang terdaftar.';
+          return;
+        }
+        feedbackText.textContent = 'Tautan pengaturan ulang kata sandi telah dikirim ke ' + emailVal + '. Silakan periksa kotak masuk atau folder spam kamu.';
+      });
+    })();
+  </script>
+
+
+</body></html>

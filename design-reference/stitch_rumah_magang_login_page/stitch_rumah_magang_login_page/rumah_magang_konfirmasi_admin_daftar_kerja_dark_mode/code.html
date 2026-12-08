@@ -1,0 +1,555 @@
+<!DOCTYPE html><html lang="id" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Konfirmasi Admin (Daftar Kerja Dark Mode) — Rumah Magang</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'light-primary': '#A85F46',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#904C34',
+        'light-secondary': '#78845B',
+        'light-on-secondary': '#161616',
+        'light-tertiary': '#DDBB69',
+        'light-on-tertiary': '#251A00',
+        'light-neutral': '#302C28',
+        'light-surface': '#F6ECE0',
+        'light-on-surface': '#302C28',
+        'light-surface-container': '#FFFFFF',
+        'light-on-surface-container': '#302C28',
+        'light-surface-container-low': '#F2E8DC',
+        'light-on-surface-container-low': '#302C28',
+        'light-surface-variant': '#E9E1DB',
+        'light-on-surface-variant': '#635D59',
+        'light-outline': '#7C7671',
+        'light-outline-variant': '#E3DAD3',
+        'dark-primary': '#D97B5E',
+        'dark-on-primary': '#1A1816',
+        'dark-primary-hover': '#EB9679',
+        'dark-secondary': '#E5C370',
+        'dark-on-secondary': '#1A1816',
+        'dark-tertiary': '#8B9A6D',
+        'dark-on-tertiary': '#151F02',
+        'dark-neutral': '#1A1816',
+        'dark-surface': '#1A1816',
+        'dark-on-surface': '#F5F0EB',
+        'dark-surface-container': '#24211E',
+        'dark-on-surface-container': '#F5F0EB',
+        'dark-surface-container-low': '#2C2824',
+        'dark-on-surface-container-low': '#F5F0EB',
+        'dark-surface-variant': '#34302C',
+        'dark-on-surface-variant': '#B1AAA4',
+        'dark-outline': '#96908A',
+        'dark-outline-variant': '#3D3833',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-light-surface text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface font-body antialiased transition-colors duration-state-change ease-state-change">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 bg-light-surface/95 dark:bg-dark-surface/95 border-b border-light-outline-variant dark:border-dark-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-section h-16 flex items-center justify-between gap-gutter-md">
+      <!-- Brand -->
+      <a href="../beranda-dark/BerandaRumahMagangDark.html" class="flex items-center gap-gutter-sm shrink-0">
+        <div class="w-10 h-10 flex items-center justify-center shrink-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBhbNxAFiTf2K0ehoEV26l2Ys6zwlefjWBKq91HEFzs2yHQdxWe-pXvNxtt2ZF-IhuzWxg1JJnLXG3D6Q9wmNTDBeQ-Hogk15__2z5KKUQWvDVZkstcYTsNVQfFvEtpJnVv5fdp8Wk6R0ZUYx8DM0N07uvuYInq0NV2i1hEV4OpcwyHDRBdlbmn0U7MvVXUS1nmii-bRzxHFBHd21StPaZdo6lKV0NEeYTtU_P9fml_ljvLRCjC1oTUUJY" alt="Logo Rumah Magang" class="w-full h-full object-contain">
+        </div>
+        <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface tracking-tight">Rumah Magang</span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-gutter-lg">
+        <a href="../beranda-dark/BerandaRumahMagangDark.html" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface dark:text-dark-on-surface-variant dark:hover:text-dark-on-surface transition-colors duration-state-change">Dashboard</a>
+
+        <div class="relative" id="pendaftaran-dropdown">
+          <button id="pendaftaran-toggle" type="button" aria-expanded="false" aria-haspopup="true" data-design-text-token="label-md" class="inline-flex items-center gap-1 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface dark:text-dark-on-surface-variant dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span>Pendaftaran</span>
+            <svg class="w-3.5 h-3.5 transition-transform duration-state-change" id="pendaftaran-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+
+          <div id="pendaftaran-menu" role="menu" class="hidden absolute left-0 top-full mt-2 w-48 rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shadow-md py-1.5 z-50">
+            <a href="../daftar-kerja-dark/DaftarKerjaRumahMagangDark.html" role="menuitem" data-design-text-token="label-md" class="block px-gutter-md py-2 font-label text-label-md text-light-on-surface hover:bg-light-surface-variant dark:text-dark-on-surface dark:hover:bg-dark-surface-variant transition-colors duration-state-change">
+              Daftar Magang
+            </a>
+            <a href="../daftar-loker-dark/DaftarLokerRumahMagangDark.html" role="menuitem" data-design-text-token="label-md" class="block px-gutter-md py-2 font-label text-label-md text-light-on-surface hover:bg-light-surface-variant dark:text-dark-on-surface dark:hover:bg-dark-surface-variant transition-colors duration-state-change">
+              Daftar Kerja
+            </a>
+          </div>
+        </div>
+
+        <a href="../kerja-status-pendaftaran-dark/KerjaStatusPendaftaranRumahMagangDark.html" data-design-text-token="label-md" class="font-label text-label-md text-light-primary-hover dark:text-dark-primary">Status Seleksi</a>
+        <a href="../absensi-dark/AbsensiRumahMagangDark.html" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface dark:text-dark-on-surface-variant dark:hover:text-dark-on-surface transition-colors duration-state-change">Absensi</a>
+      </nav>
+
+      <!-- Header Actions -->
+      <div class="flex items-center gap-gutter-sm">
+        <button id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Aktifkan mode terang" aria-pressed="true" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container hover:bg-light-surface-container-low text-light-on-surface border border-light-outline-variant dark:bg-dark-surface-container dark:hover:bg-dark-surface-variant dark:text-dark-on-surface dark:border-dark-outline-variant transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+          <svg class="w-4 h-4 hidden dark:block text-dark-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden text-light-on-surface" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <a href="../login-dark/LoginRumahMagangDark.html" class="inline-flex items-center gap-gutter-xs px-2.5 py-1.5 rounded-full bg-light-surface-container hover:bg-light-surface-container-low border border-light-outline-variant dark:bg-dark-surface-container dark:hover:bg-dark-surface-variant dark:border-dark-outline-variant transition-colors duration-state-change">
+          <span class="w-6 h-6 rounded-full bg-error text-on-error flex items-center justify-center shrink-0 overflow-hidden" aria-hidden="true">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="12" cy="8" r="4"></circle>
+              <path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"></path>
+            </svg>
+          </span>
+          <span data-design-text-token="label-md" class="hidden sm:inline font-label text-label-md text-light-on-surface dark:text-dark-on-surface">amarazoeya</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-0 overflow-hidden">
+    <!-- Subtle Continuous Background Contour Lines -->
+    <svg aria-hidden="true" class="pointer-events-none fixed inset-0 w-full h-full -z-10 text-light-outline-variant dark:text-dark-outline-variant opacity-40" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+      <path d="M-120 240 C 260 110, 620 400, 980 220 C 1220 100, 1380 180, 1560 120" stroke="currentColor" stroke-width="1.25"></path>
+      <path d="M-80 560 C 320 420, 680 680, 1080 500 C 1280 410, 1420 480, 1580 420" stroke="currentColor" stroke-width="1.25"></path>
+      <path d="M-100 820 C 340 700, 740 880, 1140 740 C 1320 680, 1440 720, 1560 680" stroke="currentColor" stroke-width="1"></path>
+    </svg>
+
+    <section id="konfirmasi-admin" class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-section py-section">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <!-- LEFT SIDEBAR: TAHAPAN PENDAFTARAN & BANTUAN -->
+        <aside class="lg:col-span-4 flex flex-col gap-gutter-lg">
+          <div class="p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shadow-sm flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Tahapan Pendaftaran</h2>
+
+            <ol class="flex flex-col gap-gutter-md">
+              <li class="flex items-start gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="w-7 h-7 rounded-full bg-light-secondary text-light-on-secondary dark:bg-dark-tertiary dark:text-dark-on-tertiary flex items-center justify-center font-label text-label-sm shrink-0">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </span>
+                <div>
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Login</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Masuk atau buat akun</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="w-7 h-7 rounded-full bg-light-secondary text-light-on-secondary dark:bg-dark-tertiary dark:text-dark-on-tertiary flex items-center justify-center font-label text-label-sm shrink-0">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </span>
+                <div>
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Daftar Kerja</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Lowongan kerja dipilih</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="w-7 h-7 rounded-full bg-light-secondary text-light-on-secondary dark:bg-dark-tertiary dark:text-dark-on-tertiary flex items-center justify-center font-label text-label-sm shrink-0">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </span>
+                <div>
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Pengisian Data</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Data diri dan dokumen terkirim</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-gutter-sm p-gutter-sm -mx-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-primary/30 dark:border-dark-primary/40">
+                <span data-design-text-token="label-sm" class="w-7 h-7 rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary flex items-center justify-center font-label text-label-sm shrink-0">4</span>
+                <div>
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary-hover dark:text-dark-primary">Konfirmasi Admin</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Admin sedang memverifikasi data</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="w-7 h-7 rounded-full bg-light-surface-variant text-light-on-surface-variant dark:bg-dark-surface-variant dark:text-dark-on-surface-variant flex items-center justify-center font-label text-label-sm shrink-0">5</span>
+                <div>
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Menunggu Status</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Pantau hasil konfirmasi admin</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="w-7 h-7 rounded-full bg-light-surface-variant text-light-on-surface-variant dark:bg-dark-surface-variant dark:text-dark-on-surface-variant flex items-center justify-center font-label text-label-sm shrink-0">6</span>
+                <div>
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Selesai</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Pendaftaran siap diproses</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <!-- Butuh Bantuan Card -->
+          <div class="p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shadow-sm flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Butuh Bantuan?</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+              Jika ada data yang perlu diperbaiki saat verifikasi, hubungi admin via WhatsApp.
+            </p>
+            <a href="#kontak" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="mt-gutter-xs inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-light-surface-container-low hover:bg-light-surface-variant text-light-on-surface border border-light-outline-variant dark:bg-dark-surface-container-low dark:hover:bg-dark-surface-variant dark:text-dark-on-surface dark:border-dark-outline-variant font-label text-label-md transition-colors duration-state-change">
+              <svg class="w-4 h-4 shrink-0 text-light-secondary dark:text-dark-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+              <span data-design-text-token="label-md">Hubungi Kami</span>
+            </a>
+          </div>
+        </aside>
+
+        <!-- RIGHT MAIN CONTENT: KONFIRMASI ADMIN (USER VIEW) -->
+        <div class="lg:col-span-8">
+          <div class="p-gutter-lg sm:p-gutter-xl rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shadow-sm flex flex-col gap-gutter-xl">
+            <!-- Page Header -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm pb-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex flex-col gap-1">
+                <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+                  Konfirmasi Admin
+                </h1>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  Data dan dokumenmu sudah terkirim dan sedang diperiksa oleh tim admin.
+                </p>
+              </div>
+              <span data-design-text-token="label-sm" class="self-start sm:self-auto px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-sm shrink-0">
+                Langkah 4 dari 6
+              </span>
+            </div>
+
+            <!-- Status Banner -->
+            <div class="p-gutter-md sm:p-gutter-lg rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-primary/40 dark:border-dark-primary/40 flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+              <div class="flex items-start gap-gutter-md">
+                <div class="w-11 h-11 rounded-full bg-light-primary/15 text-light-primary-hover dark:bg-dark-primary/20 dark:text-dark-primary flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                  </svg>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <div class="flex flex-wrap items-center gap-gutter-xs">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Menunggu Konfirmasi Admin</span>
+                    <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-light-secondary text-light-on-secondary dark:bg-dark-tertiary dark:text-dark-on-tertiary font-label text-label-sm">Sedang Diverifikasi</span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    ID Pendaftaran <span class="font-label text-light-on-surface dark:text-dark-on-surface tabular-nums">#RK-2026-0418</span> • Dikirim 02 Des 2026, 06:25 WIB
+                  </p>
+                </div>
+              </div>
+
+              <div class="sm:text-right shrink-0">
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Estimasi Proses</p>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">1–3 Hari Kerja</p>
+              </div>
+            </div>
+
+            <!-- Section 1: Ringkasan Data Diri & Foto Formal -->
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Ringkasan Data Diri</h2>
+                <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  Mode Baca-Saja
+                </span>
+              </div>
+
+              <!-- Foto Formal Tersimpan -->
+              <div class="p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col sm:flex-row sm:items-center gap-gutter-md">
+                <div class="w-20 h-24 rounded bg-error text-on-error flex items-center justify-center shrink-0 overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant">
+                  <svg class="w-12 h-12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <circle cx="12" cy="8" r="4"></circle>
+                    <path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"></path>
+                  </svg>
+                </div>
+                <div class="flex-1 flex flex-col gap-1">
+                  <div class="flex flex-wrap items-center gap-gutter-xs">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Foto Formal 4x6 (Background Merah)</span>
+                    <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-light-secondary text-light-on-secondary dark:bg-dark-tertiary dark:text-dark-on-tertiary font-label text-label-sm">Foto Profil Aktif</span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    pas_foto_amarazoeya.jpg • Otomatis menjadi foto profil akun dan dapat dibuka oleh admin.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Read-only Data Grid -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Nama Lengkap</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Amara Zoeya Putri</span>
+                </div>
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">No. Identitas / NIK</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface tabular-nums">3578095408030002</span>
+                </div>
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Jalur Pendaftaran</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Daftar Kerja • UI/UX Designer</span>
+                </div>
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Pendidikan Terakhir</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">D4 / S1</span>
+                </div>
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Tanggal Lahir &amp; Usia</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface tabular-nums">14 Agu 2003 (23 Tahun)</span>
+                </div>
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Jenis Kelamin</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Perempuan</span>
+                </div>
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Domisili</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Kota Surabaya</span>
+                </div>
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">No. Telepon / WhatsApp</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface tabular-nums">085707210207</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Section 2: Status Dokumen Terkirim -->
+            <div class="pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-1">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Status Dokumen Terkirim</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  Semua berkas sudah masuk ke antrean verifikasi admin.
+                </p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div class="p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-sm">
+                  <div class="flex flex-col gap-0.5 min-w-0">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">CV / Daftar Riwayat Hidup</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">CV_AmaraZoeya.pdf • 1.2 MB</span>
+                  </div>
+                  <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant dark:bg-dark-surface-container dark:text-dark-on-surface dark:border-dark-outline-variant font-label text-label-sm shrink-0">Menunggu Cek</span>
+                </div>
+
+                <div class="p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-sm">
+                  <div class="flex flex-col gap-0.5 min-w-0">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">KTP</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">KTP_Amara.pdf • 480 KB</span>
+                  </div>
+                  <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant dark:bg-dark-surface-container dark:text-dark-on-surface dark:border-dark-outline-variant font-label text-label-sm shrink-0">Menunggu Cek</span>
+                </div>
+
+                <div class="p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-sm">
+                  <div class="flex flex-col gap-0.5 min-w-0">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">KK</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">KK_Keluarga.pdf • 620 KB</span>
+                  </div>
+                  <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant dark:bg-dark-surface-container dark:text-dark-on-surface dark:border-dark-outline-variant font-label text-label-sm shrink-0">Menunggu Cek</span>
+                </div>
+
+                <div class="p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-sm">
+                  <div class="flex flex-col gap-0.5 min-w-0">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Ijazah Terakhir</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">Ijazah_S1_Amara.pdf • 890 KB</span>
+                  </div>
+                  <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant dark:bg-dark-surface-container dark:text-dark-on-surface dark:border-dark-outline-variant font-label text-label-sm shrink-0">Menunggu Cek</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Section 3: Catatan Admin -->
+            <div class="p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Catatan dari Admin</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                Belum ada catatan tambahan. Jika ada dokumen yang perlu diperbaiki atau jadwal wawancara, pesan dari admin akan muncul di sini.
+              </p>
+            </div>
+
+            <!-- Footer Actions -->
+            <div class="pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <a href="../beranda-dark/BerandaRumahMagangDark.html" data-design-text-token="label-lg" class="px-gutter-lg py-3 rounded border border-light-outline-variant bg-light-surface-container-low hover:bg-light-surface-variant text-light-on-surface dark:border-dark-outline-variant dark:bg-dark-surface-container-low dark:hover:bg-dark-surface-variant dark:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">Kembali ke Beranda</a>
+                <a href="../daftar-loker-dark/DaftarLokerRumahMagangDark.html" data-design-text-token="label-lg" class="px-gutter-lg py-3 rounded border border-light-outline-variant bg-light-surface-container-low hover:bg-light-surface-variant text-light-on-surface dark:border-dark-outline-variant dark:bg-dark-surface-container-low dark:hover:bg-dark-surface-variant dark:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">Ubah Data</a>
+              </div>
+
+              <a href="#kontak" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="px-gutter-xl py-3 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary dark:bg-dark-primary dark:hover:bg-dark-primary-hover dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Hubungi Admin</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="kontak" class="border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+    <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-section py-section">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="md:col-span-4 flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-9 h-9 flex items-center justify-center shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBhbNxAFiTf2K0ehoEV26l2Ys6zwlefjWBKq91HEFzs2yHQdxWe-pXvNxtt2ZF-IhuzWxg1JJnLXG3D6Q9wmNTDBeQ-Hogk15__2z5KKUQWvDVZkstcYTsNVQfFvEtpJnVv5fdp8Wk6R0ZUYx8DM0N07uvuYInq0NV2i1hEV4OpcwyHDRBdlbmn0U7MvVXUS1nmii-bRzxHFBHd21StPaZdo6lKV0NEeYTtU_P9fml_ljvLRCjC1oTUUJY" alt="Logo Rumah Magang" class="w-full h-full object-contain">
+            </div>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Rumah Magang</span>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+            Menghubungkanmu dengan program magang berkualitas, lowongan kerja terkurasi, mentor berpengalaman, dan komunitas yang mendukung pertumbuhanmu.
+          </p>
+        </div>
+
+        <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+          <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Tautan</h3>
+          <ul class="flex flex-col gap-gutter-xs">
+            <li><a href="../beranda-dark/BerandaRumahMagangDark.html" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface dark:text-dark-on-surface-variant dark:hover:text-dark-on-surface">Beranda</a></li>
+            <li><a href="../beranda-dark/BerandaRumahMagangDark.html#tahapan" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface dark:text-dark-on-surface-variant dark:hover:text-dark-on-surface">Tentang</a></li>
+            <li><a href="../beranda-dark/BerandaRumahMagangDark.html#program" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface dark:text-dark-on-surface-variant dark:hover:text-dark-on-surface">Program</a></li>
+            <li><a href="#kontak" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface dark:text-dark-on-surface-variant dark:hover:text-dark-on-surface">Event</a></li>
+            <li><a href="#kontak" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface dark:text-dark-on-surface-variant dark:hover:text-dark-on-surface">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+          <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Layanan</h3>
+          <ul class="flex flex-col gap-gutter-xs">
+            <li><a href="../daftar-loker-dark/DaftarLokerRumahMagangDark.html" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface dark:text-dark-on-surface-variant dark:hover:text-dark-on-surface">Daftar Magang</a></li>
+            <li><a href="../daftar-loker-dark/DaftarLokerRumahMagangDark.html" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface dark:text-dark-on-surface-variant dark:hover:text-dark-on-surface">Daftar Kerja</a></li>
+            <li><a href="../beranda-dark/BerandaRumahMagangDark.html#tahapan" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface dark:text-dark-on-surface-variant dark:hover:text-dark-on-surface">Keunggulan</a></li>
+            <li><a href="../beranda-dark/BerandaRumahMagangDark.html#program" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface dark:text-dark-on-surface-variant dark:hover:text-dark-on-surface">Testimoni</a></li>
+            <li><a href="../beranda-dark/BerandaRumahMagangDark.html#program" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface dark:text-dark-on-surface-variant dark:hover:text-dark-on-surface">Alumni</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4 flex flex-col gap-gutter-sm">
+          <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Kontak</h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">+62 857-0721-0207</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">rumahmagangcorp@gmail.com</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Trillium Office &amp; Residence, Lantai 2, Jl. Pemuda No. 108–116, Kecamatan Genteng, Surabaya, Jawa Timur 60271
+          </p>
+          <a href="#kontak" data-design-text-token="label-md" class="font-label text-label-md text-light-primary-hover dark:text-dark-primary hover:underline self-start">Lokasi Kami →</a>
+        </div>
+      </div>
+
+      <div class="pt-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">© 2026 Rumah Magang. Semua hak dilindungi.</span>
+        <div class="flex items-center gap-gutter-lg">
+          <a href="#kontak" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface dark:text-dark-on-surface-variant dark:hover:text-dark-on-surface">Kebijakan Privasi</a>
+          <a href="#kontak" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface dark:text-dark-on-surface-variant dark:hover:text-dark-on-surface">Syarat &amp; Ketentuan</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById('theme-toggle');
+
+      function applyTheme(isDark) {
+        if (isDark) {
+          root.classList.add('dark');
+          themeToggle.setAttribute('aria-label', 'Aktifkan mode terang');
+          themeToggle.setAttribute('aria-pressed', 'true');
+        } else {
+          root.classList.remove('dark');
+          themeToggle.setAttribute('aria-label', 'Aktifkan mode gelap');
+          themeToggle.setAttribute('aria-pressed', 'false');
+        }
+      }
+
+      themeToggle.addEventListener('click', function () {
+        const isDark = !root.classList.contains('dark');
+        applyTheme(isDark);
+      });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      const pendaftaranDropdown = document.getElementById('pendaftaran-dropdown');
+      const pendaftaranToggle = document.getElementById('pendaftaran-toggle');
+      const pendaftaranMenu = document.getElementById('pendaftaran-menu');
+      const pendaftaranChevron = document.getElementById('pendaftaran-chevron');
+
+      if (pendaftaranToggle && pendaftaranMenu) {
+        function setDropdownOpen(open) {
+          pendaftaranMenu.classList.toggle('hidden', !open);
+          pendaftaranToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+          if (pendaftaranChevron) {
+            pendaftaranChevron.classList.toggle('rotate-180', open);
+          }
+        }
+
+        pendaftaranToggle.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const isOpen = !pendaftaranMenu.classList.contains('hidden');
+          setDropdownOpen(!isOpen);
+        });
+
+        document.addEventListener('click', function (e) {
+          if (pendaftaranDropdown && !pendaftaranDropdown.contains(e.target)) {
+            setDropdownOpen(false);
+          }
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            setDropdownOpen(false);
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

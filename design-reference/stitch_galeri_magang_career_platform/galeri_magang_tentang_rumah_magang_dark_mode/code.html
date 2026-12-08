@@ -1,0 +1,1058 @@
+<!DOCTYPE html><html class="dark scroll-smooth" lang="id" style="--scroll-progress: 0.0000; --scroll-y: 0.0px;"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<meta content="web_standard" name="shell-type">
+<title>Tentang Kami – GALERI MAGANG PT Equityworld Futures</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400;1,700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+    :root {
+      --scroll-y: 0px;
+      --scroll-progress: 0;
+      --mesh-x1: 15%;
+      --mesh-y1: 20%;
+      --mesh-x2: 85%;
+      --mesh-y2: 45%;
+      --mesh-x3: 35%;
+      --mesh-y3: 80%;
+      --mesh-x4: 75%;
+      --mesh-y4: 90%;
+    }
+    @layer base {
+      html, body { margin: 0; padding: 0; }
+      body { overscroll-behavior: none; }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    ::-webkit-scrollbar { display: none; }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(2deg); }
+    }
+    @keyframes floatReverse {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(12px) rotate(-2deg); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.25; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(1.08); }
+    }
+    @keyframes rotateSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes shimmerFlow {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    @keyframes waveDashFlow {
+      0% { stroke-dashoffset: 800; }
+      100% { stroke-dashoffset: 0; }
+    }
+    @keyframes waveDashFlowReverse {
+      0% { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: 800; }
+    }
+
+    @keyframes waveOscillatePrimary {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(18px, -18px, 0) scale(1.02); }
+    }
+    @keyframes waveOscillateSecondary {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-20px, 16px, 0) scale(1.015); }
+    }
+
+    @keyframes fluidAmbientMesh {
+      0% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+      33% { transform: translate3d(24px, -35px, 0) scale(1.06) rotate(2deg); }
+      66% { transform: translate3d(-20px, 20px, 0) scale(0.96) rotate(-2deg); }
+      100% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+    }
+
+    @keyframes driftSecondaryMesh {
+      0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.35; }
+      50% { transform: translate3d(-30px, -25px, 0) scale(1.1); opacity: 0.65; }
+      100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.35; }
+    }
+
+    .animate-float-slow { animation: floatSlow 7s ease-in-out infinite; }
+    .animate-float-reverse { animation: floatReverse 8s ease-in-out infinite; }
+    .animate-pulse-glow { animation: pulseGlow 5s ease-in-out infinite; }
+    .animate-rotate-slow { animation: rotateSlow 26s linear infinite; }
+    .animate-shimmer-flow { animation: shimmerFlow 3.5s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+    .animate-ambient-mesh { animation: fluidAmbientMesh 26s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+    .animate-ambient-mesh-secondary { animation: driftSecondaryMesh 32s ease-in-out infinite; }
+
+    .animate-wave-flow {
+      stroke-dasharray: 400 200;
+      animation: waveDashFlow 28s linear infinite;
+    }
+    .animate-wave-flow-reverse {
+      stroke-dasharray: 360 180;
+      animation: waveDashFlowReverse 24s linear infinite;
+    }
+    .animate-wave-drift-1 { animation: waveOscillatePrimary 14s ease-in-out infinite; }
+    .animate-wave-drift-2 { animation: waveOscillateSecondary 16s ease-in-out infinite; }
+
+    .interactive-ambient-backdrop {
+      background-color: #121110;
+      background-image:
+        radial-gradient(ellipse 70vw 60vh at calc(var(--mesh-x1) + calc(var(--scroll-progress) * 8%)) calc(var(--mesh-y1) + calc(var(--scroll-progress) * 12%)), rgba(217, 123, 94, 0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 60vw 55vh at calc(var(--mesh-x2) - calc(var(--scroll-progress) * 10%)) calc(var(--mesh-y2) + calc(var(--scroll-progress) * 15%)), rgba(229, 195, 112, 0.06) 0%, transparent 68%),
+        radial-gradient(ellipse 65vw 60vh at calc(var(--mesh-x3) + calc(var(--scroll-progress) * 12%)) calc(var(--mesh-y3) - calc(var(--scroll-progress) * 10%)), rgba(189, 205, 156, 0.05) 0%, transparent 72%),
+        linear-gradient(180deg, #121110 0%, #151311 35%, #181614 70%, #100e0c 100%);
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+      will-change: background-position, transform;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-float-slow,
+      .animate-float-reverse,
+      .animate-pulse-glow,
+      .animate-rotate-slow,
+      .animate-shimmer-flow,
+      .animate-ambient-mesh,
+      .animate-ambient-mesh-secondary,
+      .animate-wave-flow,
+      .animate-wave-flow-reverse,
+      .animate-wave-drift-1,
+      .animate-wave-drift-2 {
+        animation: none !important;
+      }
+    }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "text-chalk": "#F5F0EB",
+          "primary-fixed-dim": "#ffb59f",
+          "text-sand": "#DDD6CE",
+          "surface": "#151311",
+          "outline": "#a28c85",
+          "tertiary": "#bdcd9c",
+          "primary-fixed": "#ffdbd0",
+          "surface-container-high": "#2c2927",
+          "secondary-container": "#654d00",
+          "on-primary": "#5b1b05",
+          "on-tertiary-fixed-variant": "#3e4b26",
+          "on-error": "#690005",
+          "primary-container": "#d97b5e",
+          "inverse-surface": "#e7e1de",
+          "tertiary-container": "#8b9a6d",
+          "surface-charcoal": "#1A1816",
+          "on-secondary-fixed-variant": "#594400",
+          "border-subtle": "rgba(221, 214, 206, 0.12)",
+          "on-error-container": "#ffdad6",
+          "on-tertiary-fixed": "#141f01",
+          "secondary-fixed-dim": "#e5c370",
+          "primary": "#ffb59f",
+          "surface-dim": "#151311",
+          "error": "#ffb4ab",
+          "surface-bright": "#3b3936",
+          "on-primary-container": "#561703",
+          "on-surface": "#e7e1de",
+          "on-tertiary": "#283411",
+          "on-primary-fixed-variant": "#783019",
+          "on-secondary": "#3e2e00",
+          "tertiary-fixed-dim": "#bdcd9c",
+          "accent-terracotta-bright": "#E28C72",
+          "surface-variant": "#373432",
+          "error-container": "#93000a",
+          "on-background": "#e7e1de",
+          "background": "#151311",
+          "surface-container-highest": "#373432",
+          "on-surface-variant": "#dbc1ba",
+          "on-tertiary-container": "#25310e",
+          "bg-obsidian": "#121110",
+          "surface-tint": "#ffb59f",
+          "inverse-on-surface": "#32302e",
+          "surface-overlay": "rgba(36, 33, 30, 0.72)",
+          "secondary": "#e5c370",
+          "surface-container": "#211f1d",
+          "surface-container-lowest": "#100e0c",
+          "inverse-primary": "#97472e",
+          "text-ash": "#9C9288",
+          "secondary-fixed": "#ffdf95",
+          "surface-elevated": "#24211E",
+          "on-secondary-fixed": "#251a00",
+          "tertiary-fixed": "#d9e9b6",
+          "outline-variant": "#55433e",
+          "on-secondary-container": "#e1bf6c",
+          "border-prominent": "rgba(217, 123, 94, 0.35)",
+          "on-primary-fixed": "#3a0a00",
+          "accent-gold-muted": "#E5C370",
+          "surface-container-low": "#1d1b19"
+        },
+        borderRadius: {
+          DEFAULT: "0.25rem",
+          lg: "0.5rem",
+          xl: "0.75rem",
+          full: "9999px"
+        },
+        spacing: {
+          "space-xs": "0.25rem",
+          "gutter": "1.5rem",
+          "gutter-mobile": "1rem",
+          "space-sm": "0.5rem",
+          "space-lg": "1.75rem",
+          "margin-mobile": "1.25rem",
+          "space-xl": "3rem",
+          "space-md": "1rem",
+          "margin": "3rem"
+        },
+        fontFamily: {
+          "headline-lg": ["Plus Jakarta Sans"],
+          "label-md": ["Plus Jakarta Sans"],
+          "headline-sm": ["Plus Jakarta Sans"],
+          "headline-md": ["Plus Jakarta Sans"],
+          "display-xl-mobile": ["Plus Jakarta Sans"],
+          "body-md": ["Inter"],
+          "display-xl": ["Plus Jakarta Sans"],
+          "body-lg": ["Inter"],
+          "label-sm": ["Plus Jakarta Sans"],
+          "headline-lg-mobile": ["Plus Jakarta Sans"],
+          "title-md": ["Plus Jakarta Sans"],
+          "body-sm": ["Inter"]
+        },
+        fontSize: {
+          "headline-lg": ["40px", { lineHeight: "48px", letterSpacing: "-0.02em", fontWeight: "700" }],
+          "label-md": ["13px", { lineHeight: "18px", letterSpacing: "0.04em", fontWeight: "600" }],
+          "headline-sm": ["22px", { lineHeight: "30px", letterSpacing: "-0.005em", fontWeight: "600" }],
+          "headline-md": ["28px", { lineHeight: "36px", letterSpacing: "-0.01em", fontWeight: "600" }],
+          "display-xl-mobile": ["38px", { lineHeight: "46px", letterSpacing: "-0.025em", fontWeight: "800" }],
+          "body-md": ["15px", { lineHeight: "24px", fontWeight: "400" }],
+          "display-xl": ["56px", { lineHeight: "64px", letterSpacing: "-0.03em", fontWeight: "800" }],
+          "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+          "label-sm": ["11px", { lineHeight: "16px", letterSpacing: "0.08em", fontWeight: "700" }],
+          "headline-lg-mobile": ["28px", { lineHeight: "36px", letterSpacing: "-0.015em", fontWeight: "700" }],
+          "title-md": ["18px", { lineHeight: "26px", fontWeight: "600" }],
+          "body-sm": ["13px", { lineHeight: "20px", fontWeight: "400" }]
+        }
+      }
+    }
+  }
+  </script>
+</head>
+<body class="bg-[#121110] font-body-md text-body-md text-on-surface min-h-screen antialiased selection:bg-primary-container selection:text-white relative">
+<svg aria-hidden="true" class="inline-defs-container" style="position:absolute;width:0;height:0;overflow:hidden"></svg>
+<!-- MASTER DARK MODE AMBIENT BACKDROP -->
+<div aria-hidden="true" class="fixed inset-0 pointer-events-none -z-20 overflow-hidden interactive-ambient-backdrop" id="ambient-canvas">
+<div class="absolute -inset-[30%] opacity-40 mix-blend-screen filter blur-3xl animate-ambient-mesh will-change-transform" id="ambient-orb-1" style="background: radial-gradient(circle at 30% 25%, rgba(217, 123, 94, 0.22) 0%, transparent 50%), radial-gradient(circle at 75% 35%, rgba(229, 195, 112, 0.16) 0%, transparent 45%), radial-gradient(circle at 65% 75%, rgba(189, 205, 156, 0.14) 0%, transparent 50%), radial-gradient(circle at 20% 80%, rgba(217, 123, 94, 0.18) 0%, transparent 50%); transform: translate3d(0px, 0px, 0px) scale(1);"></div>
+<div class="absolute -inset-[20%] opacity-30 mix-blend-screen filter blur-2xl animate-ambient-mesh-secondary will-change-transform" id="ambient-orb-2" style="background: radial-gradient(at 80% 20%, rgba(217, 123, 94, 0.18) 0%, transparent 50%), radial-gradient(at 15% 65%, rgba(229, 195, 112, 0.15) 0%, transparent 55%), radial-gradient(at 50% 90%, rgba(255, 181, 159, 0.12) 0%, transparent 60%); transform: translate3d(0px, 0px, 0px);"></div>
+</div>
+<!-- =========================================================================
+     HEADER - Obsidian Dark Glassmorphism
+     ========================================================================= -->
+<header class="fixed top-0 inset-x-0 z-50 bg-[#151311]/85 backdrop-blur-xl border-b border-white/10 shadow-[0_4px_24px_rgba(0,0,0,0.4)]">
+<div class="h-20 max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<img alt="logo-galerimagang.jpeg" class="h-8 w-auto object-contain transition-transform duration-300 hover:scale-105 brightness-110" src="https://lh3.googleusercontent.com/aida/ALJJyrD1qLo0_NVFjoMTmAsuN8_aWKO2ZzeHruUILzC87J8ouociFiTOp9rrlplKXE2aT19FzvnwjppR7pDB-sPDDrNbC7HY4ySDAKAQpPzWbzsSbD9P-Kc7Af8ERKjvkwUCKln4pLoTKAJZhWmdLKKRi7oP1-Vg9nZqW_A_UoZPFhfpE-UV9oJ63E4BLxxUsOnuIEqBffOzk6tQSHXXAhYuoQEnJgg_Ert9LUubCwmnJlQHLxtjiBuspsbb53j2">
+<div class="flex flex-col">
+<span class="font-headline-sm text-title-md font-bold tracking-tight text-text-chalk leading-tight">GALERI MAGANG</span>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-text-ash font-semibold">PT Equityworld Futures</span>
+</div>
+</div>
+<nav class="hidden xl:flex items-center gap-7">
+<a class="font-label-md text-label-md text-text-ash hover:text-primary transition-colors" data-path="beranda" href="#">Beranda</a>
+<a aria-current="page" class="transition-colors text-primary font-bold relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-full after:h-0.5 after:bg-primary after:rounded-full" data-path="tentang-kami" href="#tentang-kami">Tentang</a>
+<a class="font-label-md text-label-md text-text-ash hover:text-primary transition-colors" data-path="program-magang" href="#program-magang">Program</a>
+<a class="font-label-md text-label-md text-text-ash hover:text-primary transition-colors" data-path="event" href="#galeri">Event</a>
+<a class="font-label-md text-label-md text-text-ash hover:text-primary transition-colors" data-path="faq" href="#faq">FAQ</a>
+</nav>
+<div class="flex items-center gap-4">
+<button aria-label="Toggle dark mode" class="w-9 h-9 rounded-lg flex items-center justify-center text-text-ash hover:text-text-chalk hover:bg-surface-container transition-colors" onclick="document.documentElement.classList.toggle('dark')" type="button">
+<span class="material-symbols-outlined text-[20px] text-secondary">light_mode</span>
+</button>
+<a class="font-label-md text-label-md text-text-ash hover:text-text-chalk transition-colors px-2 py-2" data-path="masuk" href="#">Masuk</a>
+<a class="inline-flex items-center justify-center bg-primary-container text-white font-label-md text-label-md px-5 py-2.5 rounded-lg shadow-[0_4px_20px_rgba(217,123,94,0.35)] hover:bg-[#e28c72] hover:shadow-[0_6px_24px_rgba(217,123,94,0.45)] hover:-translate-y-0.5 transition-all duration-200" data-path="daftar" href="#daftar">Daftar</a>
+</div>
+</div>
+</header>
+<main class="w-full pt-20 bg-transparent">
+<div class="flex flex-col w-full text-on-surface">
+<!-- ==========================================
+         SECTION 1: HERO SECTION (Dark Obsidian)
+         ========================================== -->
+<section class="relative w-full overflow-hidden px-6 lg:px-12 pt-8 pb-20 bg-[#121110]"><div class="absolute inset-0 pointer-events-none overflow-hidden -z-0 select-none"><div class="absolute right-0 top-0 bottom-0 w-full overflow-hidden"><img alt="Two Indonesian young female interns working warmly together at a modern wooden table in a creative sunlit office, one pointing at laptop screen showing charts while the other takes notes with a bright friendly smile, terracotta tones, natural ambient light, indoor green potted plants, warm editorial aesthetic" class="w-full h-full object-cover object-center filter contrast-105 brightness-95 opacity-55" data-alt="Two Indonesian young female interns working warmly together at a modern wooden table in a creative sunlit office, one pointing at laptop screen showing charts while the other takes notes with a bright friendly smile, terracotta tones, natural ambient light, indoor green potted plants, warm editorial aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZmG2knSpbIPPjiveBszOukWFE_JK7OApEKj-CamwZ4BfXKiM4QNw4Jw441PlXCt4U5bN7DuyT802MyraOkw4djxDMqGVWiWbWilOrnjimTz3a5HYfI036o6dRZklwbTlp9tPlYethqBIeFTeh6dKi8GO_zveL9JlSHGBeamUE5MhwtVUaA1ncxyj2YJY9kWQX62bYjKmBnwOFnfjGEV72s11bF25A8qKSTgCP9fgM"><div class="absolute inset-0 bg-gradient-to-r from-[#121110] via-[#121110]/80 to-transparent"></div><div class="absolute bottom-8 right-12 hidden lg:flex items-center gap-3 p-3 bg-surface-container-low/90 backdrop-blur-md rounded-xl border border-white/10 shadow-xl"><div class="flex items-center gap-2.5"><div class="w-2.5 h-2.5 rounded-full bg-secondary animate-pulse"></div><span class="font-label-sm text-label-sm font-bold text-text-chalk tracking-wider uppercase">Sesi Mentoring Harian</span></div><span class="font-body-sm text-body-sm text-text-ash">Trillium Office Lantai 2</span></div></div><div class="absolute inset-y-0 left-0 w-full lg:w-1/2 bg-gradient-to-r from-[#121110] via-[#121110] to-transparent"></div></div><div class="max-w-7xl mx-auto relative z-10"><div class="max-w-3xl flex flex-col items-start gap-6"><div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface-container-high/90 border border-white/10 shadow-sm backdrop-blur-md"><div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div><span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-bold">Tentang Rumah Magang</span></div><h1 class="font-display-xl text-display-xl-mobile lg:text-display-xl text-text-chalk font-extrabold uppercase tracking-tight leading-[1.08] flex flex-col"><span>RUANG BERTUMBUH</span><span>TEMPAT MENEMUKAN</span><span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary-container">MASA DEPAN</span></h1><p class="font-body-lg text-body-lg text-text-ash max-w-xl leading-relaxed">Wadah informasi dan pengembangan diri bagi yang ingin mengenal dunia kerja, mendapatkan pengalaman profesional, serta mengembangkan potensi melalui program magang dan peluang karier bersama PT Equityworld Futures.</p><div class="flex flex-wrap items-center gap-4 pt-2"><a class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-primary-container to-primary text-on-primary font-label-md text-label-md px-7 py-3.5 rounded-lg shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300" href="#daftar"><span>Daftar Sekarang</span><span class="material-symbols-outlined text-[18px]">arrow_forward</span></a><a class="inline-flex items-center justify-center gap-2 bg-surface-container-low text-text-chalk font-label-md text-label-md px-6 py-3.5 rounded-lg shadow-sm hover:bg-surface-container border border-white/10 transition-all" href="#cerita"><span>Baca ceritanya</span><span class="material-symbols-outlined text-[18px] text-text-ash">arrow_downward</span></a></div><div class="flex items-center gap-8 pt-6"><div class="flex flex-col"><span class="font-headline-md text-headline-md text-primary font-bold leading-none">100%</span><span class="font-label-sm text-label-sm text-text-ash uppercase mt-1">Lingkungan Suportif</span></div><div class="w-1.5 h-1.5 rounded-full bg-white/20"></div><div class="flex flex-col"><span class="font-headline-md text-headline-md text-secondary font-bold leading-none">Terbuka</span><span class="font-label-sm text-label-sm text-text-ash uppercase mt-1">Siswa &amp; Mahasiswa</span></div></div></div></div></section>
+<!-- ==========================================
+         SECTION 2: CERITA BERDIRINYA (Dark Obsidian)
+         ========================================== -->
+<section class="w-full py-20 px-6 lg:px-12 bg-surface-container-lowest/60 border-y border-white/10 relative overflow-hidden" id="cerita">
+<div class="max-w-7xl mx-auto relative z-10">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center mb-16">
+<div class="lg:col-span-5 relative">
+<div class="absolute -inset-4 bg-gradient-to-tr from-primary-container/25 via-secondary/15 to-transparent rounded-3xl blur-2xl -z-10 opacity-70 transform -rotate-1"></div>
+<div class="relative p-2.5 rounded-3xl bg-surface-container-low border border-white/10 shadow-2xl">
+<div class="relative overflow-hidden rounded-2xl aspect-[4/3] group">
+<img alt="Dokumentasi Suasana Pengenalan &amp; Orientasi Magang PT Equityworld Futures" class="w-full h-full object-cover object-center transform duration-700 group-hover:scale-105 transition-transform brightness-95 contrast-105" src="https://lh3.googleusercontent.com/aida/ALJJyrAiCY_9TZIGiZFYHuO-CrcILA8JkoCSvEBrn22Wwex3Oui0vYCkcnN32L-n5YOilJV3VNidRAgwnPM4DR0bJkFF4Id3MQb47WiAmINjdpAaFmpyiXVjdfwM_LANZWA3ESDlL6fUYbYfz75a9EwShZoWjSuotQUvXNIWgY9bkoQtM6L2k1Lsus0hh0Ao8tRT7luXtA_-_NST6nm7hfaLE6qBrlHBj4KG5LISpQxMqQ590w">
+<div class="absolute inset-0 bg-gradient-to-t from-[#100e0c]/80 via-transparent to-transparent pointer-events-none"></div>
+<div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-text-chalk">
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#100e0c]/60 backdrop-blur-md border border-white/10">
+<span class="material-symbols-outlined text-[16px] text-secondary">photo_camera</span>
+<span class="font-label-sm text-label-sm font-semibold tracking-wide">Suasana Orientasi</span>
+</div>
+<span class="font-body-sm text-body-sm text-text-sand backdrop-blur-sm px-2.5 py-1 rounded-lg bg-[#100e0c]/50 border border-white/5">Galeri Magang</span>
+</div>
+</div>
+</div>
+</div>
+<div class="lg:col-span-7 flex flex-col items-start gap-4">
+<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface-container-high/90 border border-white/10 shadow-sm backdrop-blur-md">
+<span class="material-symbols-outlined text-[16px] text-primary">auto_stories</span>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-bold">Cerita berdirinya</span>
+</div>
+<div class="inline-flex items-center gap-3 sm:gap-4 px-6 py-3 rounded-full bg-surface-container-low/95 backdrop-blur-md border border-white/10 shadow-xl my-1">
+<div class="w-10 h-10 rounded-full bg-gradient-to-tr from-primary-container to-[#e28c72] flex items-center justify-center text-white shadow-sm shrink-0">
+<span class="material-symbols-outlined text-[22px]">foundation</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg-mobile lg:text-headline-lg text-text-chalk tracking-tight">Mengenal Galeri Magang</h2>
+</div>
+<p class="font-body-lg text-body-lg text-text-ash mt-2 leading-relaxed">
+              Galeri Magang berawal dari keinginan untuk menjadi wadah bagi mahasiswa dan siswa SMK dalam menemukan kesempatan magang dan mengenal dunia kerja. Bersama PT Equityworld Futures, Galeri Magang hadir untuk menghubungkan dunia pendidikan dengan dunia profesional melalui kesempatan magang dan informasi lowongan kerja.
+            </p>
+</div>
+</div>
+<!-- 3 Pilar Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="relative group bg-surface-container-low p-8 rounded-2xl shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between border border-white/10">
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-primary-container/20 border border-primary/30 flex items-center justify-center text-primary shrink-0 shadow-inner">
+<span class="material-symbols-outlined text-[26px]">groups</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-bold">Pilar Pertama</span>
+<h3 class="font-headline-sm text-headline-sm text-text-chalk">Wadah</h3>
+</div>
+</div>
+<p class="font-body-md text-body-md text-text-ash leading-relaxed">Tempat menemukan informasi program magang dan peluang kerja bagi mahasiswa, siswa SMK, serta pencari kerja.</p>
+</div>
+</div>
+<div class="relative group bg-surface-container-low p-8 rounded-2xl shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between border border-white/10">
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-secondary/20 border border-secondary/30 flex items-center justify-center text-secondary shrink-0 shadow-inner">
+<span class="material-symbols-outlined text-[26px]">hub</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-bold">Pilar Kedua</span>
+<h3 class="font-headline-sm text-headline-sm text-text-chalk">Penghubung</h3>
+</div>
+</div>
+<p class="font-body-md text-body-md text-text-ash leading-relaxed">Menjadi jembatan antara dunia pendidikan dan dunia profesional melalui kesempatan belajar dan pengalaman kerja.</p>
+</div>
+</div>
+<div class="relative group bg-surface-container-low p-8 rounded-2xl shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between border border-white/10">
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-tertiary/20 border border-tertiary/30 flex items-center justify-center text-tertiary shrink-0 shadow-inner">
+<span class="material-symbols-outlined text-[26px]">handshake</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-tertiary font-bold">Pilar Ketiga</span>
+<h3 class="font-headline-sm text-headline-sm text-text-chalk">Pengembangan</h3>
+</div>
+</div>
+<p class="font-body-md text-body-md text-text-ash leading-relaxed">Mendorong setiap peserta untuk mengembangkan potensi, meningkatkan keterampilan, dan mempersiapkan diri menghadapi dunia kerja.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ==========================================
+         SECTION 3: PERJALANAN KAMI (Dark Obsidian)
+         ========================================== -->
+<section class="w-full py-24 px-6 lg:px-12 bg-[#151311] relative overflow-hidden border-b border-white/10">
+<div class="absolute inset-0 pointer-events-none -z-0 overflow-hidden select-none">
+<div class="absolute -top-24 right-1/4 w-[480px] h-[480px] rounded-full bg-[radial-gradient(circle,rgba(217,123,94,0.16)_0%,transparent_70%)] blur-3xl"></div>
+<div class="absolute -bottom-24 left-1/4 w-[450px] h-[450px] rounded-full bg-[radial-gradient(circle,rgba(229,195,112,0.12)_0%,transparent_70%)] blur-3xl"></div>
+<svg class="absolute inset-0 w-full h-full opacity-40" fill="none" preserveAspectRatio="none" viewBox="0 0 1440 600" xmlns="http://www.w3.org/2000/svg">
+<path class="animate-wave-flow animate-wave-drift-1" d="M -60 320 C 240 170, 500 440, 820 260 C 1100 130, 1320 370, 1540 200" stroke="#d97b5e" stroke-linecap="round" stroke-width="3"></path>
+<path class="animate-wave-flow-reverse animate-wave-drift-2" d="M -60 360 C 260 220, 520 480, 850 310 C 1120 180, 1350 410, 1560 260" opacity="0.6" stroke="#e5c370" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+</div>
+<div class="max-w-7xl mx-auto relative z-10">
+<!-- Section Header -->
+<div class="flex flex-col items-center text-center max-w-3xl mx-auto mb-16">
+<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface-container-high/90 backdrop-blur-md border border-white/10 shadow-sm mb-4">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-bold">perjalanan dan tujuan kami</span>
+</div>
+<div class="inline-flex items-center gap-3 sm:gap-4 px-6 py-3.5 sm:px-8 sm:py-4 rounded-full bg-surface-container-low/95 backdrop-blur-md border border-white/10 shadow-xl my-2">
+<div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-tr from-primary-container to-[#e28c72] flex items-center justify-center text-white shadow-sm shrink-0">
+<span class="material-symbols-outlined text-[22px] sm:text-[26px]">route</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg-mobile lg:text-headline-lg text-text-chalk tracking-tight text-left sm:text-center">
+              Menghubungkan Potensi dengan <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent-terracotta-bright">Kesempatan</span>
+</h2>
+</div>
+</div>
+<!-- 4-Step Illustrated Timeline Grid in Dark Mode -->
+<div class="relative">
+<div class="hidden lg:block absolute top-[52px] left-[10%] right-[10%] h-[2px] bg-gradient-to-r from-primary/30 via-primary-container/40 to-primary/30 -z-0 pointer-events-none border-t-2 border-dashed border-primary/30"></div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative z-10">
+<!-- Step 1 -->
+<div class="relative group bg-surface-container-low p-6 rounded-2xl flex flex-col justify-between shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all border border-white/10">
+<div>
+<div class="flex items-center justify-between mb-6">
+<div class="flex items-center gap-2.5">
+<div class="w-10 h-10 rounded-full bg-primary-container text-white flex items-center justify-center font-headline-sm text-title-md font-bold shadow-md ring-4 ring-[#151311]">
+                      1
+                    </div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-bold">Langkah 01</span>
+</div>
+<div class="hidden lg:flex items-center justify-center w-7 h-7 rounded-full bg-surface-container-high text-primary shadow-xs">
+<span class="material-symbols-outlined text-[16px]">east</span>
+</div>
+</div>
+<h3 class="font-title-md text-title-md text-text-chalk mb-3"><strong>Mengenal Potensi</strong></h3>
+<div class="font-body-sm text-body-sm text-text-ash leading-relaxed">
+<p>Setiap individu memiliki kemampuan dan potensi yang dapat terus dikembangkan melalui pengalaman dan pembelajaran.</p>
+</div>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="relative group bg-surface-container-low p-6 rounded-2xl flex flex-col justify-between shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all border border-white/10">
+<div>
+<div class="flex items-center justify-between mb-6">
+<div class="flex items-center gap-2.5">
+<div class="w-10 h-10 rounded-full bg-primary-container text-white flex items-center justify-center font-headline-sm text-title-md font-bold shadow-md ring-4 ring-[#151311]">
+                      2
+                    </div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-bold">Langkah 02</span>
+</div>
+<div class="hidden lg:flex items-center justify-center w-7 h-7 rounded-full bg-surface-container-high text-primary shadow-xs">
+<span class="material-symbols-outlined text-[16px]">east</span>
+</div>
+</div>
+<h3 class="font-title-md text-title-md text-text-chalk mb-3"><strong>Menemukan Kesempatan</strong></h3>
+<div class="font-body-sm text-body-sm text-text-ash leading-relaxed">
+<p>Menghadirkan informasi program magang bagi mahasiswa dan siswa SMK, serta peluang lowongan kerja yang dapat dijelajahi.</p>
+</div>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="relative group bg-surface-container-low p-6 rounded-2xl flex flex-col justify-between shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all border border-white/10">
+<div>
+<div class="flex items-center justify-between mb-6">
+<div class="flex items-center gap-2.5">
+<div class="w-10 h-10 rounded-full bg-primary-container text-white flex items-center justify-center font-headline-sm text-title-md font-bold shadow-md ring-4 ring-[#151311]">
+                      3
+                    </div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-bold">Langkah 03</span>
+</div>
+<div class="hidden lg:flex items-center justify-center w-7 h-7 rounded-full bg-surface-container-high text-primary shadow-xs">
+<span class="material-symbols-outlined text-[16px]">east</span>
+</div>
+</div>
+<h3 class="font-title-md text-title-md text-text-chalk mb-3"><strong>Mendapatkan Pengalaman</strong></h3>
+<div class="font-body-sm text-body-sm text-text-ash leading-relaxed">
+<p>Memberikan kesempatan untuk mengenal lingkungan kerja, berkolaborasi, dan memahami aktivitas profesional.</p>
+</div>
+</div>
+</div>
+<!-- Step 4 -->
+<div class="relative group bg-surface-container-low p-6 rounded-2xl flex flex-col justify-between shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all border border-white/10">
+<div>
+<div class="flex items-center justify-between mb-6">
+<div class="flex items-center gap-2.5">
+<div class="w-10 h-10 rounded-full bg-secondary text-[#121110] flex items-center justify-center font-headline-sm text-title-md font-bold shadow-md ring-4 ring-[#151311]">
+                      4
+                    </div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-bold">Langkah 04</span>
+</div>
+<div class="flex items-center justify-center w-7 h-7 rounded-full bg-secondary/20 text-secondary shadow-xs">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+</div>
+<h3 class="font-title-md text-title-md text-text-chalk mb-3"><strong>Mempersiapkan Masa Depan</strong></h3>
+<div class="font-body-sm text-body-sm text-text-ash leading-relaxed">
+<p>Mendorong peserta untuk terus belajar, meningkatkan kemampuan, dan mempersiapkan langkah menuju dunia kerja.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ==========================================
+         SECTION 4: ARAH KAMI (VISI, MISI, TUJUAN)
+         ========================================== -->
+<section class="relative w-full py-24 px-6 lg:px-12 overflow-hidden bg-[#100e0c] border-b border-white/10">
+<div class="absolute inset-0 pointer-events-none -z-0 overflow-hidden select-none">
+<div class="absolute -top-32 left-1/4 w-[500px] h-[500px] rounded-full bg-[radial-gradient(circle,rgba(217,123,94,0.18)_0%,transparent_70%)] blur-3xl"></div>
+<div class="absolute -bottom-24 right-1/4 w-[450px] h-[450px] rounded-full bg-[radial-gradient(circle,rgba(229,195,112,0.12)_0%,transparent_70%)] blur-3xl"></div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] rounded-full bg-[radial-gradient(ellipse,rgba(168,95,70,0.15)_0%,transparent_75%)] blur-3xl"></div>
+<div class="absolute inset-0 opacity-20 bg-[radial-gradient(#ffdbd0_1px,transparent_1px)] [background-size:24px_24px]"></div>
+<svg class="absolute inset-0 w-full h-full opacity-55" fill="none" preserveAspectRatio="none" viewBox="0 0 1440 600" xmlns="http://www.w3.org/2000/svg">
+<path d="M-50 330 C 220 200, 480 430, 800 290 C 1080 170, 1320 370, 1550 240" stroke="#d97b5e" stroke-linecap="round" stroke-width="3"></path>
+<path d="M-50 370 C 250 240, 510 470, 830 330 C 1110 210, 1350 410, 1580 280" stroke="rgba(217, 123, 94, 0.45)" stroke-width="1.5"></path>
+<path d="M-50 410 C 200 300, 450 510, 780 390 C 1040 290, 1300 450, 1530 340" stroke="rgba(229, 195, 112, 0.28)" stroke-width="1.8"></path>
+</svg>
+</div>
+<div class="max-w-7xl mx-auto relative z-10">
+<!-- Section Header -->
+<div class="flex flex-col items-center text-center max-w-2xl mx-auto mb-16">
+<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface-container-high/90 backdrop-blur-md border border-white/10 shadow-sm mb-4">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-bold">Arah dan Komitmen Kami</span>
+</div>
+<div class="inline-flex items-center gap-3 sm:gap-4 px-6 py-3.5 sm:px-8 sm:py-4 rounded-full bg-surface-container-low/95 border border-white/10 shadow-xl my-2">
+<div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-tr from-primary-container to-[#e28c72] flex items-center justify-center text-white shadow-sm shrink-0">
+<span class="material-symbols-outlined text-[22px] sm:text-[26px]">explore</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg-mobile lg:text-headline-lg text-text-chalk tracking-tight text-left sm:text-center font-bold">
+              Visi, Misi, dan <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent-terracotta-bright">Tujuan</span>
+</h2>
+</div>
+</div>
+<!-- 3 Elegant Obsidian Cards -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<div class="group bg-surface-container-low border border-white/10 p-8 rounded-2xl shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between relative overflow-hidden">
+<div>
+<div class="flex items-center justify-between mb-6">
+<span class="font-headline-sm text-headline-sm text-primary font-bold tracking-tight">Visi</span>
+<div class="w-11 h-11 rounded-xl bg-primary-container/20 border border-primary/30 flex items-center justify-center text-primary shadow-inner">
+<span class="material-symbols-outlined text-[26px]">lightbulb</span>
+</div>
+</div>
+<p class="font-body-lg text-body-lg text-text-chalk leading-relaxed font-medium">“Menciptakan tempat magang yang menyenangkan dan tidak monoton.”</p>
+</div>
+<div class="mt-8 pt-4 border-t border-white/10 flex items-center gap-2">
+<div class="w-1.5 h-1.5 rounded-full bg-primary"></div>
+<span class="font-label-sm text-label-sm text-text-ash uppercase tracking-wider font-semibold">Prinsip Lingkungan Belajar</span>
+</div>
+</div>
+<div class="group bg-surface-container-low border border-white/10 p-8 rounded-2xl shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between relative overflow-hidden">
+<div>
+<div class="flex items-center justify-between mb-6">
+<span class="font-headline-sm text-headline-sm text-secondary font-bold tracking-tight">Misi</span>
+<div class="w-11 h-11 rounded-xl bg-secondary/20 border border-secondary/30 flex items-center justify-center text-secondary shadow-inner">
+<span class="material-symbols-outlined text-[26px]">flag</span>
+</div>
+</div>
+<p class="font-body-lg text-body-lg text-text-chalk leading-relaxed font-medium">“Menghadirkan suasana magang yang santai dan tidak banyak tuntutan, tetapi tetap memiliki aturan.”</p>
+</div>
+<div class="mt-8 pt-4 border-t border-white/10 flex items-center gap-2">
+<div class="w-1.5 h-1.5 rounded-full bg-secondary"></div>
+<span class="font-label-sm text-label-sm text-text-ash uppercase tracking-wider font-semibold">Keseimbangan Disiplin &amp; Fleksibilitas</span>
+</div>
+</div>
+<div class="group bg-surface-container-low border border-white/10 p-8 rounded-2xl shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between relative overflow-hidden">
+<div>
+<div class="flex items-center justify-between mb-6">
+<span class="font-headline-sm text-headline-sm text-tertiary font-bold tracking-tight">Tujuan</span>
+<div class="w-11 h-11 rounded-xl bg-tertiary/20 border border-tertiary/30 flex items-center justify-center text-tertiary shadow-inner">
+<span class="material-symbols-outlined text-[26px]">track_changes</span>
+</div>
+</div>
+<p class="font-body-lg text-body-lg text-text-chalk leading-relaxed font-medium">“Memberi arah yang jelas untuk masuk ke divisi di perusahaan, serta memudahkan orang yang sedang mencari tempat magang.”</p>
+</div>
+<div class="mt-8 pt-4 border-t border-white/10 flex items-center gap-2">
+<div class="w-1.5 h-1.5 rounded-full bg-tertiary"></div>
+<span class="font-label-sm text-label-sm text-text-ash uppercase tracking-wider font-semibold">Hasil Nyata Karir Peserta</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ==========================================
+         SECTION 5: RASANYA SEPERTI PULANG (Dark Obsidian)
+         ========================================== -->
+<section class="w-full py-24 px-6 lg:px-12 bg-[#151311] relative overflow-hidden border-b border-white/10">
+<div class="absolute inset-0 pointer-events-none -z-0 overflow-hidden select-none">
+<div class="absolute -top-28 left-1/3 w-[460px] h-[460px] rounded-full bg-[radial-gradient(circle,rgba(217,123,94,0.12)_0%,transparent_70%)] blur-3xl"></div>
+<div class="absolute -bottom-20 right-1/4 w-[420px] h-[420px] rounded-full bg-[radial-gradient(circle,rgba(229,195,112,0.14)_0%,transparent_70%)] blur-3xl"></div>
+<svg class="absolute inset-0 w-full h-full opacity-40" fill="none" preserveAspectRatio="none" viewBox="0 0 1440 600" xmlns="http://www.w3.org/2000/svg">
+<path class="animate-wave-flow" d="M-60 260 C 260 420, 560 160, 880 340 C 1160 480, 1380 230, 1560 380" stroke="#d97b5e" stroke-linecap="round" stroke-width="3"></path>
+<path class="animate-wave-flow-reverse" d="M-60 300 C 240 460, 540 200, 860 380 C 1140 510, 1360 270, 1540 410" stroke="#e5c370" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+</div>
+<div class="max-w-7xl mx-auto relative z-10">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<!-- Left Side: Editorial Image & Highlight -->
+<div class="lg:col-span-5 flex flex-col gap-6">
+<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface-container-high/90 border border-white/10 shadow-sm backdrop-blur-md self-start mb-1">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-bold">Nilai &amp; Komitmen</span>
+</div>
+<div class="inline-flex items-center gap-3 sm:gap-4 px-6 py-3 rounded-full bg-surface-container-low/95 backdrop-blur-md border border-white/10 shadow-xl my-2 self-start">
+<div class="w-10 h-10 rounded-full bg-gradient-to-tr from-primary-container to-[#e28c72] flex items-center justify-center text-white shadow-sm shrink-0">
+<span class="material-symbols-outlined text-[22px]">trending_up</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg-mobile lg:text-headline-lg text-text-chalk tracking-tight font-extrabold leading-tight">
+                Setiap Kesempatan adalah <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent-terracotta-bright">Awal Pertumbuhan</span>
+</h2>
+</div>
+<div class="rounded-3xl overflow-hidden shadow-2xl aspect-[4/3] relative border border-white/10">
+<img class="w-full h-full object-cover brightness-95 contrast-105" data-alt="Indonesian vocational high school student in bright blue work uniform standing proudly beside a smiling male mentor in navy apron in a bright workshop and design studio, warm natural illumination, friendly supportive atmosphere, tool boards and creative posters on wall" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDckRwJ61iUA17EHesv-Byjzp2y7hjFkp3UZkgGpz7rxCjUN2WoyqtQt1m1ZqCnkntlP-0Ypumch7OESnBDNtyFTgpe0XmOn6AN8e0JM6DwlmXPin2NAGRTEZwa7EFmYudFPkXwnMpqEz4rJz-dZu3uQAfEzOQhBLMTSjbmn7suIZejRjRC8GPHyYNsUtjJN15N5XBRfFGBasS4BTJVMgPhwTslQnbTE5dTrFxbQgKN">
+<div class="absolute inset-0 bg-gradient-to-t from-[#100e0c]/80 via-transparent to-transparent"></div>
+</div>
+</div>
+<!-- Right Side: 4 Warmth Values Cards -->
+<div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+<!-- Value 1 -->
+<div class="bg-surface-container-low p-6 rounded-2xl shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all border border-white/10">
+<div class="w-10 h-10 rounded-lg bg-primary-container/20 border border-primary/30 flex items-center justify-center text-primary mb-4">
+<span class="material-symbols-outlined text-[22px]">diversity_3</span>
+</div>
+<h3 class="font-title-md text-title-md text-text-chalk mb-2 font-bold">Belajar dari Pengalaman</h3>
+<p class="font-body-md text-body-md text-text-ash leading-relaxed">Pengalaman menjadi bagian penting dalam memahami dunia kerja dan mengembangkan kemampuan diri.</p>
+</div>
+<!-- Value 2 -->
+<div class="bg-surface-container-low p-6 rounded-2xl shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all border border-white/10">
+<div class="w-10 h-10 rounded-lg bg-secondary/20 border border-secondary/30 flex items-center justify-center text-secondary mb-4">
+<span class="material-symbols-outlined text-[22px]">family_restroom</span>
+</div>
+<h3 class="font-title-md text-title-md text-text-chalk mb-2 font-bold">Bertumbuh Bersama</h3>
+<p class="font-body-md text-body-md text-text-ash leading-relaxed">
+                Senior atau mentor kami sudah seperti orang tua sendiri, yang membimbing dengan tulus.
+              </p>
+</div>
+<!-- Value 3 -->
+<div class="bg-surface-container-low p-6 rounded-2xl shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all border border-white/10">
+<div class="w-10 h-10 rounded-lg bg-tertiary/20 border border-tertiary/30 flex items-center justify-center text-tertiary mb-4">
+<span class="material-symbols-outlined text-[22px]">chat_bubble</span>
+</div>
+<h3 class="font-title-md text-title-md text-text-chalk mb-2 font-bold">Kesempatan untuk Semua</h3>
+<p class="font-body-md text-body-md text-text-ash leading-relaxed">Menghadirkan informasi kesempatan magang bagi mahasiswa dan siswa SMK serta peluang kerja bagi pencari kerja.</p>
+</div>
+<!-- Value 4 -->
+<div class="bg-surface-container-low p-6 rounded-2xl shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all border border-white/10">
+<div class="w-10 h-10 rounded-lg bg-primary-container/20 border border-primary/30 flex items-center justify-center text-primary mb-4">
+<span class="material-symbols-outlined text-[22px]">spa</span>
+</div>
+<h3 class="font-title-md text-title-md text-text-chalk mb-2 font-bold">Melangkah Lebih Percaya Diri</h3>
+<p class="font-body-md text-body-md text-text-ash leading-relaxed">Membantu generasi muda mempersiapkan diri agar lebih percaya diri dalam memasuki dunia profesional.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ==========================================
+         SECTION 6: TIM MENTOR KAMI (Dark Obsidian)
+         ========================================== -->
+<section class="w-full py-20 px-6 lg:px-12 bg-surface-container-lowest/60 border-b border-white/10">
+<div class="max-w-7xl mx-auto">
+<!-- Section Header -->
+<div class="flex flex-col items-center text-center max-w-2xl mx-auto mb-16">
+<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface-container-high/90 backdrop-blur-md border border-white/10 shadow-sm mb-4">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-bold">Mentor</span>
+</div>
+<div class="inline-flex items-center gap-3 sm:gap-4 px-6 py-3.5 sm:px-8 sm:py-4 rounded-full bg-surface-container-low/95 backdrop-blur-md border border-white/10 shadow-xl my-2">
+<div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-tr from-primary-container to-[#e28c72] flex items-center justify-center text-white shadow-sm shrink-0">
+<span class="material-symbols-outlined text-[22px] sm:text-[26px]">groups</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg-mobile lg:text-headline-lg text-text-chalk tracking-tight text-left sm:text-center">
+              Tim <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent-terracotta-bright">Mentor Kami</span>
+</h2>
+</div>
+<p class="font-body-lg text-body-lg text-text-ash mt-3">Profesional berpengalaman dari perusahaan terkemuka yang siap membimbingmu.</p>
+</div>
+<!-- 3 Mentor Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Mentor 1: Fechy Everpongoh -->
+<div class="bg-surface-container-low rounded-3xl p-6 shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between border border-white/10 group">
+<div>
+<div class="w-full aspect-square rounded-2xl overflow-hidden mb-6 relative bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 brightness-95" data-alt="Professional portrait of Fechy Everpongoh, Indonesian male Head of Division in crisp linen shirt with gentle warm confident expression, studio softbox lighting, warm cream background, executive editorial photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCq6cBDQoM5O64UGkBRdKjGl7ASiYVv5-R_uofvqH2Yp1b3iQo2JhiAwEw4urVWdS27tRUH5xQ2NH4hbCF7X2Zz6b1bvMnZtH_UT3qtx7ck7TKEmr4Dp62tMsdKaVgwOrp0IBTX1WgPdBgGT5avnBv31UjFB5oxcp5Vvx5OkrKZEkMimZpAEvoMxg6zSGsgMDcHN5SrhpYssBtuzBUKZiulLmiAAWsLaw0ojkW-hcIV">
+<div class="absolute top-3 right-3 px-3 py-1 bg-[#100e0c]/85 backdrop-blur-sm rounded-full font-label-sm text-label-sm text-primary font-bold shadow-sm border border-white/10">
+                  Divisi Utama
+                </div>
+</div>
+<h3 class="font-headline-sm text-title-md lg:text-headline-sm text-text-chalk font-bold">Fechy Everpongoh</h3>
+<span class="font-label-md text-label-md text-primary font-semibold block mb-4">Head Of Division</span>
+<div class="p-4 rounded-xl bg-surface-container/60 border border-white/5">
+<p class="font-body-md text-body-md text-text-ash italic leading-snug">
+                  “Kepercayaan bisa dibangun pelan-pelan, tapi rusaknya bisa karena sekali kesalahan”
+                </p>
+</div>
+</div>
+<div class="mt-6 pt-4 flex items-center justify-between text-text-ash border-t border-white/10">
+<span class="font-label-sm text-label-sm uppercase tracking-wider">PT Equityworld Futures</span>
+<span class="material-symbols-outlined text-[20px] text-primary">verified</span>
+</div>
+</div>
+<!-- Mentor 2: Winni Rovica Wiharto Putri -->
+<div class="bg-surface-container-low rounded-3xl p-6 shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between border border-white/10 group">
+<div>
+<div class="w-full aspect-square rounded-2xl overflow-hidden mb-6 relative bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 brightness-95" data-alt="Professional portrait of Winni Rovica Wiharto Putri, elegant Indonesian female Head of Room with warm welcoming smile, minimalist business casual blazer, natural lighting, editorial publication photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjrH8JRCyrCZFcF_Xx7mPiYYeV241tKl0g_onxX2DiufmH99WIovZn3O-2Fw2ChcvCqSNkAzMYED3BPIvTEYrbhWJAJyttop6NWehCZlpY5CV4W7C0DvgW1p8PZpLwxa_2XHGmJffggNBH8tezNry3PYUiXBOlv-FrfHAYl74LWpQkcuniD9K4RY0og5MKAo8v4vJ8CjAE7uSEuMqL-IczFgO8UiFZg_9E_FUO5HVx">
+<div class="absolute top-3 right-3 px-3 py-1 bg-[#100e0c]/85 backdrop-blur-sm rounded-full font-label-sm text-label-sm text-secondary font-bold shadow-sm border border-white/10">
+                  Manajemen Ruang
+                </div>
+</div>
+<h3 class="font-headline-sm text-title-md lg:text-headline-sm text-text-chalk font-bold">Winni Rovica Wiharto Putri</h3>
+<span class="font-label-md text-label-md text-secondary font-semibold block mb-4">Head Of Room</span>
+<div class="p-4 rounded-xl bg-surface-container/60 border border-white/5">
+<p class="font-body-md text-body-md text-text-ash italic leading-snug">
+                  “Beri ruang untuk salah itu penting, karena dari situlah orang jadi berani mencoba hal baru.”
+                </p>
+</div>
+</div>
+<div class="mt-6 pt-4 flex items-center justify-between text-text-ash border-t border-white/10">
+<span class="font-label-sm text-label-sm uppercase tracking-wider">PT Equityworld Futures</span>
+<span class="material-symbols-outlined text-[20px] text-secondary">verified</span>
+</div>
+</div>
+<!-- Mentor 3: Albertho Putra Nathan Derozari -->
+<div class="bg-surface-container-low rounded-3xl p-6 shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between border border-white/10 group">
+<div>
+<div class="w-full aspect-square rounded-2xl overflow-hidden mb-6 relative bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 brightness-95" data-alt="Professional portrait of Albertho Putra Nathan Derozari, Indonesian male Human Resources manager, friendly welcoming demeanor, modern office setting background blur, warm tones, high-fashion corporate magazine portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtHTbExYxC4IDPsiNB_PRSkl4yBjHw5PiAre6uL1HQ-8wW2mSWVhKp7sEk6A4C5LsXJ2y-bGGHUXQoYTNfFGCDdvBiVognQPox-bmGijUwtw_oMa-SZ7ItLnFWcujym0_bSpcSrkxlFNsVTeO7Oas_PXldu9iscgIFAYF_JI8U5tyhN68hsIwOHDchhW13PQdJ8St_xKVWDtpP4k3f050UY8YnogYlNHIvwweXBW9Q">
+<div class="absolute top-3 right-3 px-3 py-1 bg-[#100e0c]/85 backdrop-blur-sm rounded-full font-label-sm text-label-sm text-tertiary font-bold shadow-sm border border-white/10">
+                  People &amp; Culture
+                </div>
+</div>
+<h3 class="font-headline-sm text-title-md lg:text-headline-sm text-text-chalk font-bold">Albertho Putra Nathan Derozari</h3>
+<span class="font-label-md text-label-md text-tertiary font-semibold block mb-4">Human Resources</span>
+<div class="p-4 rounded-xl bg-surface-container/60 border border-white/5">
+<p class="font-body-md text-body-md text-text-ash italic leading-snug">
+                  “Seni menolong diri sendiri belajar untuk selalu memudahkan hidup orang lain.”
+                </p>
+</div>
+</div>
+<div class="mt-6 pt-4 flex items-center justify-between text-text-ash border-t border-white/10">
+<span class="font-label-sm text-label-sm uppercase tracking-wider">PT Equityworld Futures</span>
+<span class="material-symbols-outlined text-[20px] text-tertiary">verified</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ==========================================
+         SECTION 7: KERJA SAMA KAMPUS (Dark Obsidian)
+         ========================================== -->
+<section class="relative w-full py-24 px-6 lg:px-12 overflow-hidden bg-[#100e0c] border-b border-white/10">
+<div class="absolute inset-0 pointer-events-none -z-0 overflow-hidden select-none">
+<div class="absolute -top-24 right-1/4 w-[480px] h-[480px] rounded-full bg-[radial-gradient(circle,rgba(217,123,94,0.16)_0%,transparent_70%)] blur-3xl"></div>
+<div class="absolute -bottom-24 left-1/4 w-[450px] h-[450px] rounded-full bg-[radial-gradient(circle,rgba(191,204,158,0.14)_0%,transparent_70%)] blur-3xl"></div>
+<div class="absolute inset-0 opacity-20 bg-[radial-gradient(#ffdbd0_1px,transparent_1px)] [background-size:24px_24px]"></div>
+</div>
+<div class="max-w-7xl mx-auto relative z-10">
+<div class="bg-surface-container-low/90 backdrop-blur-xl border border-white/10 p-8 lg:p-12 rounded-3xl shadow-2xl">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+<!-- Left side -->
+<div class="lg:col-span-5 flex flex-col items-start gap-4">
+<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface-container-high/90 border border-white/10 shadow-sm backdrop-blur-md">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-bold">Kemitraan Akademik</span>
+</div>
+<div class="inline-flex items-center gap-3 sm:gap-4 px-6 py-3 rounded-full bg-surface-container/90 backdrop-blur-md border border-white/10 shadow-lg my-1">
+<div class="w-10 h-10 rounded-full bg-gradient-to-tr from-primary-container to-[#e28c72] flex items-center justify-center text-white shadow-sm shrink-0">
+<span class="material-symbols-outlined text-[22px]">school</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg-mobile lg:text-headline-lg text-text-chalk tracking-tight leading-snug font-bold">
+                  Kerja Sama dengan <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent-terracotta-bright">Kampus</span>
+</h2>
+</div>
+<p class="font-body-md text-body-md text-text-ash leading-relaxed">
+                Membangun jembatan resmi antara ruang kelas akademik dan dinamika nyata industri keuangan berjangka komoditi.
+              </p>
+<a class="mt-2 inline-flex items-center gap-2 bg-gradient-to-r from-primary-container to-accent-terracotta-bright text-white font-label-md text-label-md px-6 py-3 rounded-lg shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300" href="#galeri">
+<span>Lihat di halaman Event</span>
+<span class="material-symbols-outlined text-[18px]">arrow_outward</span>
+</a>
+</div>
+<!-- Right side: 2 Dark QA Cards -->
+<div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+<!-- Card 1 -->
+<div class="bg-surface-container/90 border border-white/10 p-6 rounded-2xl shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+<div>
+<div class="w-10 h-10 rounded-xl bg-secondary/20 border border-secondary/30 flex items-center justify-center text-secondary mb-4 shadow-inner">
+<span class="material-symbols-outlined text-[22px]">help_outline</span>
+</div>
+<h3 class="font-title-md text-title-md text-text-chalk font-bold mb-3">Mengapa penting?</h3>
+<p class="font-body-md text-body-md text-text-ash leading-relaxed">
+                    Agar mahasiswa memiliki jalur magang yang jelas dan resmi.
+                  </p>
+</div>
+<div class="mt-6 pt-3 flex items-center gap-1.5 text-secondary font-label-sm text-label-sm font-semibold border-t border-white/5">
+<span class="material-symbols-outlined text-[16px]">verified_user</span>
+<span>Jalur magang terverifikasi</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container/90 border border-white/10 p-6 rounded-2xl shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+<div>
+<div class="w-10 h-10 rounded-xl bg-tertiary/20 border border-tertiary/30 flex items-center justify-center text-tertiary mb-4 shadow-inner">
+<span class="material-symbols-outlined text-[22px]">calendar_month</span>
+</div>
+<h3 class="font-title-md text-title-md text-text-chalk font-bold mb-3">Di mana melihatnya?</h3>
+<p class="font-body-md text-body-md text-text-ash leading-relaxed">
+                    Daftar kampus dan kegiatannya ada di halaman Event.
+                  </p>
+</div>
+<div class="mt-6 pt-3 flex items-center gap-1.5 text-tertiary font-label-sm text-label-sm font-semibold border-t border-white/5">
+<span class="material-symbols-outlined text-[16px]">event</span>
+<span>Terhubung berkala</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ==========================================
+         SECTION 8: GALERI ALUMNI (Dark Obsidian)
+         ========================================== -->
+<section class="w-full py-24 px-6 lg:px-12 bg-surface-container-lowest/60 border-b border-white/10" id="galeri">
+<div class="max-w-7xl mx-auto">
+<!-- Section Header -->
+<div class="flex flex-col items-center text-center max-w-2xl mx-auto mb-16">
+<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface-container-high/90 backdrop-blur-md border border-white/10 shadow-sm mb-4">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-bold">Galeri Alumni</span>
+</div>
+<div class="inline-flex items-center gap-3 sm:gap-4 px-6 py-3.5 sm:px-8 sm:py-4 rounded-full bg-surface-container-low/95 backdrop-blur-md border border-white/10 shadow-xl my-2">
+<div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-tr from-primary-container to-[#e28c72] flex items-center justify-center text-white shadow-sm shrink-0">
+<span class="material-symbols-outlined text-[22px] sm:text-[26px]">workspace_premium</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg-mobile lg:text-headline-lg text-text-chalk tracking-tight text-left sm:text-center">
+              Mereka Sudah <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent-terracotta-bright">Merasakan Magang di Sini</span>
+</h2>
+</div>
+<p class="font-body-lg text-body-lg text-text-ash mt-3">Peserta dari berbagai kampus dan sekolah yang pernah magang bersama Rumah Magang.</p>
+</div>
+<!-- Hero Visual Activity Documentation -->
+<div class="mb-12 rounded-3xl overflow-hidden shadow-2xl relative bg-surface-container border border-white/10">
+<div class="aspect-[21/9] w-full">
+<img class="w-full h-full object-cover brightness-95 contrast-105" data-alt="A group of diverse Indonesian college and vocational interns collaborating over large architectural floor plans and trading strategy sheets on a long wooden studio table, laughing together, warm morning lighting, high-end editorial workplace documentation" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKX1_XE2szoc0Y6vSSYMHQVoQF6QoKNdhairPeTuYbP8pGSTTXo-iynYKcbBKM3VDZpx3xZK7LDSaQDtqDVsGdzv7lwsiVddIh1iWUtf-7Gbeufg_d1VNTYdDxy66k52fUirwc0Nc-4IsDgJ-riakhLaYOFOEgYNlTQ0pumBAbpWSnVjq3KsiT1deoZEYAxtoHqKDYOWkQVulz2THE2nhfPI2eOppGBx7rEYc2g1fi">
+</div>
+<div class="absolute bottom-0 inset-x-0 p-6 bg-gradient-to-t from-[#100e0c]/90 via-[#100e0c]/50 to-transparent flex flex-wrap items-center justify-between text-text-chalk">
+<div>
+<span class="font-headline-sm text-title-md font-bold block">Kolaborasi Nyata Setiap Hari</span>
+<span class="font-body-sm text-body-sm text-text-ash">Trillium Office &amp; Residence Lantai 2, Surabaya</span>
+</div>
+<div class="flex items-center gap-2 mt-2 sm:mt-0 px-3 py-1.5 rounded-full bg-[#100e0c]/60 backdrop-blur-md border border-white/10">
+<span class="material-symbols-outlined text-[16px] text-secondary">photo_camera</span>
+<span class="font-label-sm text-label-sm">Dokumentasi Batch 2025 - 2026</span>
+</div>
+</div>
+</div>
+<!-- Alumni Batch Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Alumni 1 -->
+<div class="bg-surface-container-low p-6 rounded-2xl shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all flex flex-col justify-between border border-white/10">
+<div>
+<div class="flex items-center justify-between mb-4">
+<span class="material-symbols-outlined text-primary text-[28px]">account_balance</span>
+<span class="font-label-sm text-label-sm px-2.5 py-1 rounded-full bg-primary-container/20 text-primary font-bold border border-primary/30">Selesai</span>
+</div>
+<h3 class="font-title-md text-title-md text-text-chalk font-bold mb-2">Universitas Muhammadiyah Surabaya</h3>
+<p class="font-body-md text-body-md text-text-ash mb-4">Jurusan Akuntansi</p>
+</div>
+<div class="pt-4 flex items-center gap-2 text-text-ash font-label-sm text-label-sm border-t border-white/5">
+<span class="material-symbols-outlined text-[16px] text-primary">schedule</span>
+<span>Januari – Maret 2026</span>
+</div>
+</div>
+<!-- Alumni 2 -->
+<div class="bg-surface-container-low p-6 rounded-2xl shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all flex flex-col justify-between border border-white/10">
+<div>
+<div class="flex items-center justify-between mb-4">
+<span class="material-symbols-outlined text-secondary text-[28px]">school</span>
+<span class="font-label-sm text-label-sm px-2.5 py-1 rounded-full bg-secondary/20 text-secondary font-bold border border-secondary/30">Selesai</span>
+</div>
+<h3 class="font-title-md text-title-md text-text-chalk font-bold mb-2">SMA YPPI 2</h3>
+<p class="font-body-md text-body-md text-text-ash mb-4">Jurusan Ilmu Pengetahuan Alam</p>
+</div>
+<div class="pt-4 flex items-center gap-2 text-text-ash font-label-sm text-label-sm border-t border-white/5">
+<span class="material-symbols-outlined text-[16px] text-secondary">schedule</span>
+<span>Juli 2026</span>
+</div>
+</div>
+<!-- Alumni 3 -->
+<div class="bg-surface-container-low p-6 rounded-2xl shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all flex flex-col justify-between border border-white/10">
+<div>
+<div class="flex items-center justify-between mb-4">
+<span class="material-symbols-outlined text-tertiary text-[28px]">apartment</span>
+<span class="font-label-sm text-label-sm px-2.5 py-1 rounded-full bg-tertiary/20 text-tertiary font-bold border border-tertiary/30">Selesai</span>
+</div>
+<h3 class="font-title-md text-title-md text-text-chalk font-bold mb-2">Universitas 17 Agustus</h3>
+<p class="font-body-md text-body-md text-text-ash mb-4">Jurusan Teknik Informatika</p>
+</div>
+<div class="pt-4 flex items-center gap-2 text-text-ash font-label-sm text-label-sm border-t border-white/5">
+<span class="material-symbols-outlined text-[16px] text-tertiary">schedule</span>
+<span>September – Desember 2025</span>
+</div>
+</div>
+<!-- Alumni 4 -->
+<div class="bg-surface-container-low p-6 rounded-2xl shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all flex flex-col justify-between border border-white/10">
+<div>
+<div class="flex items-center justify-between mb-4">
+<span class="material-symbols-outlined text-primary text-[28px]">hub</span>
+<span class="font-label-sm text-label-sm px-2.5 py-1 rounded-full bg-primary-container/20 text-primary font-bold border border-primary/30">Selesai</span>
+</div>
+<h3 class="font-title-md text-title-md text-text-chalk font-bold mb-2">Politeknik Negeri Malang</h3>
+<p class="font-body-md text-body-md text-text-ash mb-4">Jurusan Administrasi Bisnis</p>
+</div>
+<div class="pt-4 flex items-center gap-2 text-text-ash font-label-sm text-label-sm border-t border-white/5">
+<span class="material-symbols-outlined text-[16px] text-primary">schedule</span>
+<span>Juli – Oktober 2025</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ==========================================
+         SECTION 9: BOTTOM CALL TO ACTION (CTA)
+         ========================================== -->
+<section class="w-full py-24 px-6 lg:px-12 bg-[#121110] relative overflow-hidden" id="daftar">
+<div class="absolute inset-0 pointer-events-none -z-0 overflow-hidden select-none">
+<div class="absolute -top-24 right-1/4 w-[480px] h-[480px] rounded-full bg-[radial-gradient(circle,rgba(217,123,94,0.16)_0%,transparent_70%)] blur-3xl"></div>
+<div class="absolute -bottom-24 left-1/4 w-[450px] h-[450px] rounded-full bg-[radial-gradient(circle,rgba(229,195,112,0.14)_0%,transparent_70%)] blur-3xl"></div>
+<svg class="absolute inset-0 w-full h-full opacity-35" fill="none" preserveAspectRatio="none" viewBox="0 0 1440 600" xmlns="http://www.w3.org/2000/svg">
+<path class="animate-wave-flow animate-wave-drift-1" d="M-60 320 C 240 170, 500 440, 820 260 C 1100 130, 1320 370, 1540 200" stroke="#d97b5e" stroke-linecap="round" stroke-width="3"></path>
+<path class="animate-wave-flow-reverse animate-wave-drift-2" d="M-60 360 C 260 220, 520 480, 850 310 C 1120 180, 1350 410, 1560 260" stroke="#e5c370" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+</div>
+<div class="max-w-7xl mx-auto relative z-10">
+<div class="relative overflow-hidden rounded-3xl bg-gradient-to-tr from-primary-container via-[#b5583b] to-[#783019] text-white p-10 lg:p-16 shadow-2xl border border-white/15">
+<!-- Background Ambient Shapes -->
+<div class="absolute -right-20 -top-20 w-80 h-80 rounded-full bg-secondary/20 blur-3xl pointer-events-none"></div>
+<div class="absolute -left-20 -bottom-20 w-80 h-80 rounded-full bg-tertiary/20 blur-3xl pointer-events-none"></div>
+<div class="relative z-10 max-w-3xl flex flex-col items-start gap-6">
+<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/25 backdrop-blur-md border border-white/10">
+<span class="material-symbols-outlined text-[18px] text-secondary">verified</span>
+<span class="font-label-sm text-label-sm uppercase tracking-widest font-bold">Pintu Selalu Terbuka</span>
+</div>
+<h2 class="font-display-xl text-display-xl-mobile lg:text-display-xl tracking-tight leading-tight">
+              Siap memulai perjalanan magangmu?
+            </h2>
+<p class="font-body-lg text-body-lg text-text-sand leading-relaxed max-w-2xl">
+              Bergabunglah dengan Rumah Magang dan rasakan magang yang menyenangkan, nyaman, dan tetap terarah.
+            </p>
+<div class="flex flex-wrap items-center gap-4 pt-4">
+<a class="inline-flex items-center justify-center gap-2 bg-white text-[#121110] font-label-md text-label-md px-8 py-4 rounded-xl shadow-lg hover:bg-text-sand hover:-translate-y-0.5 transition-all duration-200 font-bold" href="https://wa.me/6289673014646" rel="noopener noreferrer" target="_blank">
+<span>Daftar Sekarang</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+<a class="inline-flex items-center justify-center gap-2 bg-black/30 backdrop-blur-md text-white border border-white/20 font-label-md text-label-md px-7 py-4 rounded-xl hover:bg-black/50 transition-all" href="#program-magang">
+<span>Jelajahi Program</span>
+<span class="material-symbols-outlined text-[18px]">explore</span>
+</a>
+</div>
+<div class="flex flex-wrap items-center gap-6 pt-6 font-body-sm text-body-sm text-text-sand">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-secondary">check_circle</span>
+<span>Tanpa seleksi berbelit</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-secondary">check_circle</span>
+<span>Mentor bersahabat</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-secondary">check_circle</span>
+<span>Sertifikat resmi industri</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- =========================================================================
+     FOOTER – Deep Obsidian Matching Beranda Dark Mode
+     ========================================================================= -->
+<footer class="w-full bg-[#100e0c] text-text-chalk pt-16 pb-12 border-t border-white/10">
+<div class="max-w-7xl mx-auto px-6 lg:px-12">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12">
+<div class="lg:col-span-4 flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<img alt="logo-galerimagang.jpeg" class="h-8 w-auto object-contain brightness-110" src="https://lh3.googleusercontent.com/aida/ALJJyrD1qLo0_NVFjoMTmAsuN8_aWKO2ZzeHruUILzC87J8ouociFiTOp9rrlplKXE2aT19FzvnwjppR7pDB-sPDDrNbC7HY4ySDAKAQpPzWbzsSbD9P-Kc7Af8ERKjvkwUCKln4pLoTKAJZhWmdLKKRi7oP1-Vg9nZqW_A_UoZPFhfpE-UV9oJ63E4BLxxUsOnuIEqBffOzk6tQSHXXAhYuoQEnJgg_Ert9LUubCwmnJlQHLxtjiBuspsbb53j2">
+<div class="flex flex-col">
+<span class="font-headline-sm text-title-md font-bold tracking-tight text-text-chalk leading-tight">GALERI MAGANG</span>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-text-ash font-semibold">PT Equityworld Futures</span>
+</div>
+</div>
+<p class="font-label-md text-label-md tracking-widest text-primary uppercase font-bold mt-2">GROW YOUR POTENTIAL. DISCOVER YOUR FUTURE.</p>
+<p class="font-body-sm text-body-sm text-text-ash max-w-sm leading-relaxed">Platform eksklusif pengembangan talenta, magang terstruktur, dan akselerasi karir profesional industri keuangan berjangka komoditi.</p>
+</div>
+<div class="lg:col-span-3 flex flex-col gap-3">
+<span class="font-label-md text-label-md uppercase tracking-wider text-text-chalk font-bold">Program &amp; Karir</span>
+<ul class="flex flex-col gap-2.5 font-body-sm text-body-sm text-text-ash">
+<li class="hover:text-primary transition-colors"><a data-path="program-magang" href="#program-magang">Magang mandiri</a></li>
+<li class="hover:text-primary transition-colors"><a data-path="lowongan-kerja" href="#lowongan-kerja">Lowongan kerja</a></li>
+<li class="hover:text-primary transition-colors"><a data-path="keunggulan" href="#tentang-kami">Keunggulan</a></li>
+<li class="hover:text-primary transition-colors"><a data-path="testimoni" href="#galeri">Testimoni</a></li>
+<li class="hover:text-primary transition-colors"><a data-path="alumni" href="#galeri">Alumni</a></li>
+</ul>
+</div>
+<div class="lg:col-span-2 flex flex-col gap-3">
+<span class="font-label-md text-label-md uppercase tracking-wider text-text-chalk font-bold">Eksplorasi</span>
+<ul class="flex flex-col gap-2.5 font-body-sm text-body-sm text-text-ash">
+<li class="hover:text-primary transition-colors"><a data-path="beranda" href="#">Beranda</a></li>
+<li class="hover:text-primary transition-colors"><a data-path="tentang-kami" href="#tentang-kami">Tentang</a></li>
+<li class="hover:text-primary transition-colors"><a data-path="program-magang" href="#program-magang">Program</a></li>
+<li class="hover:text-primary transition-colors"><a data-path="event" href="#galeri">Event</a></li>
+<li class="hover:text-primary transition-colors"><a data-path="faq" href="#faq">FAQ</a></li>
+</ul>
+</div>
+<div class="lg:col-span-3 flex flex-col gap-3">
+<span class="font-label-md text-label-md uppercase tracking-wider text-text-chalk font-bold">Kontak Resmi</span>
+<div class="flex flex-col gap-3 font-body-sm text-body-sm text-text-ash">
+<div class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-primary">call</span><span>WhatsApp: 089673014646</span></div>
+<div class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-primary">mail</span><span>ptewfsurabaya317@gmail.com</span></div>
+<div class="flex items-start gap-2"><span class="material-symbols-outlined text-[18px] text-primary shrink-0">location_on</span><span>Trillium Office &amp; Residence, Lantai 2, Jl. Pemuda No. 108–116, Kecamatan Genteng, Surabaya, Jawa Timur 60271</span></div>
+</div>
+</div>
+</div>
+<div class="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 font-body-sm text-body-sm text-text-ash border-t border-white/10">
+<p>© 2026 GALERI MAGANG – PT Equityworld Futures. All Rights Reserved.</p>
+<div class="flex items-center gap-6">
+<a class="hover:text-primary transition-colors" href="#">Syarat &amp; Ketentuan</a>
+<a class="hover:text-primary transition-colors" href="#">Kebijakan Privasi</a>
+</div>
+</div>
+</div>
+</footer>
+<script>
+  (function initScrollAmbientEngine() {
+    let ticking = false;
+    const root = document.documentElement;
+    const orb1 = document.getElementById('ambient-orb-1');
+    const orb2 = document.getElementById('ambient-orb-2');
+
+    function updateParallax() {
+      const scrollY = window.pageYOffset || document.documentElement.scrollTop;
+      const maxScroll = (document.documentElement.scrollHeight - window.innerHeight) || 1;
+      const progress = Math.min(Math.max(scrollY / maxScroll, 0), 1);
+
+      root.style.setProperty('--scroll-progress', progress.toFixed(4));
+      root.style.setProperty('--scroll-y', `${scrollY.toFixed(1)}px`);
+
+      if (orb1) {
+        orb1.style.transform = `translate3d(${(progress * 25).toFixed(1)}px, ${(-progress * 60).toFixed(1)}px, 0) scale(${1 + progress * 0.05})`;
+      }
+      if (orb2) {
+        orb2.style.transform = `translate3d(${(-progress * 35).toFixed(1)}px, ${(progress * 45).toFixed(1)}px, 0)`;
+      }
+
+      ticking = false;
+    }
+
+    window.addEventListener('scroll', function() {
+      if (!ticking) {
+        window.requestAnimationFrame(updateParallax);
+        ticking = true;
+      }
+    }, { passive: true });
+
+    updateParallax();
+  })();
+</script>
+
+
+</body></html>

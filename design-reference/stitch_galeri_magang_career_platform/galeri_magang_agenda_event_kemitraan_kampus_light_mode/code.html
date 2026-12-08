@@ -1,0 +1,707 @@
+<!DOCTYPE html><html lang="id"><svg class="inline-defs-container" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"></svg><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "primary-container": "#a85f46", "on-primary-container": "#fff8f6", "surface-container-low": "#fbf2ec", "surface-bright": "#fff8f4", "on-error": "#ffffff", "on-tertiary": "#ffffff", "secondary-fixed-dim": "#bfcc9e", "on-tertiary-fixed-variant": "#5a4400", "inverse-surface": "#34302c", "surface-container-high": "#efe7e0", "on-background": "#1e1b17", "outline-variant": "#d9c2bb", "surface-dim": "#e1d9d2", "secondary-fixed": "#dbe8b8", "surface-tint": "#904c34", "surface": "#fff8f4", "on-surface": "#1e1b17", "tertiary-container": "#8b6f25", "surface-variant": "#e9e1db", "on-error-container": "#93000a", "on-secondary-fixed-variant": "#404b27", "on-secondary": "#ffffff", "primary-fixed": "#ffdbd0", "background": "#fff8f4", "secondary": "#57633d", "surface-container": "#f5ece6", "on-primary-fixed": "#390c00", "primary-fixed-dim": "#ffb59d", "on-tertiary-fixed": "#251a00", "error": "#ba1a1a", "tertiary": "#70570c", "error-container": "#ffdad6", "on-primary": "#ffffff", "on-primary-fixed-variant": "#72351f", "secondary-container": "#d8e5b5", "on-surface-variant": "#53433e", "on-secondary-fixed": "#151f02", "inverse-primary": "#ffb59d", "on-tertiary-container": "#fff8f2", "surface-container-lowest": "#ffffff", "tertiary-fixed-dim": "#e5c370", "primary": "#8a4730", "tertiary-fixed": "#ffdf96", "outline": "#86736d", "inverse-on-surface": "#f8efe9", "surface-container-highest": "#e9e1db", "on-secondary-container": "#5c6741" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "margin-mobile": "1.25rem", "space-xs": "0.25rem", "space-md": "1rem", "margin": "3rem", "gutter": "1.5rem", "space-lg": "1.75rem", "space-sm": "0.5rem", "gutter-mobile": "1rem", "space-xl": "3rem" }, "fontFamily": { "headline-sm": [ "Plus Jakarta Sans" ], "headline-lg": [ "Plus Jakarta Sans" ], "title-md": [ "Plus Jakarta Sans" ], "body-lg": [ "Inter" ], "headline-lg-mobile": [ "Plus Jakarta Sans" ], "display-xl-mobile": [ "Plus Jakarta Sans" ], "headline-md": [ "Plus Jakarta Sans" ], "body-sm": [ "Inter" ], "label-sm": [ "Plus Jakarta Sans" ], "label-md": [ "Plus Jakarta Sans" ], "display-xl": [ "Plus Jakarta Sans" ], "body-md": [ "Inter" ] }, "fontSize": { "headline-sm": [ "22px", { "lineHeight": "30px", "fontWeight": "600" } ], "headline-lg": [ "40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" } ], "title-md": [ "18px", { "lineHeight": "26px", "fontWeight": "600" } ], "body-lg": [ "18px", { "lineHeight": "28px", "fontWeight": "400" } ], "headline-lg-mobile": [ "28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700" } ], "display-xl-mobile": [ "38px", { "lineHeight": "46px", "letterSpacing": "-0.025em", "fontWeight": "800" } ], "headline-md": [ "28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600" } ], "body-sm": [ "13px", { "lineHeight": "20px", "fontWeight": "400" } ], "label-sm": [ "11px", { "lineHeight": "16px", "letterSpacing": "0.06em", "fontWeight": "700" } ], "label-md": [ "13px", { "lineHeight": "18px", "letterSpacing": "0.04em", "fontWeight": "600" } ], "display-xl": [ "56px", { "lineHeight": "64px", "letterSpacing": "-0.03em", "fontWeight": "800" } ], "body-md": [ "15px", { "lineHeight": "24px", "fontWeight": "400" } ] } } } };</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><svg class="inline-defs-container" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"></svg><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "primary-container": "#a85f46", "on-primary-container": "#fff8f6", "surface-container-low": "#fbf2ec", "surface-bright": "#fff8f4", "on-error": "#ffffff", "on-tertiary": "#ffffff", "secondary-fixed-dim": "#bfcc9e", "on-tertiary-fixed-variant": "#5a4400", "inverse-surface": "#34302c", "surface-container-high": "#efe7e0", "on-background": "#1e1b17", "outline-variant": "#d9c2bb", "surface-dim": "#e1d9d2", "secondary-fixed": "#dbe8b8", "surface-tint": "#904c34", "surface": "#fff8f4", "on-surface": "#1e1b17", "tertiary-container": "#8b6f25", "surface-variant": "#e9e1db", "on-error-container": "#93000a", "on-secondary-fixed-variant": "#404b27", "on-secondary": "#ffffff", "primary-fixed": "#ffdbd0", "background": "#fff8f4", "secondary": "#57633d", "surface-container": "#f5ece6", "on-primary-fixed": "#390c00", "primary-fixed-dim": "#ffb59d", "on-tertiary-fixed": "#251a00", "error": "#ba1a1a", "tertiary": "#70570c", "error-container": "#ffdad6", "on-primary": "#ffffff", "on-primary-fixed-variant": "#72351f", "secondary-container": "#d8e5b5", "on-surface-variant": "#53433e", "on-secondary-fixed": "#151f02", "inverse-primary": "#ffb59d", "on-tertiary-container": "#fff8f2", "surface-container-lowest": "#ffffff", "tertiary-fixed-dim": "#e5c370", "primary": "#8a4730", "tertiary-fixed": "#ffdf96", "outline": "#86736d", "inverse-on-surface": "#f8efe9", "surface-container-highest": "#e9e1db", "on-secondary-container": "#5c6741" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "margin-mobile": "1.25rem", "space-xs": "0.25rem", "space-md": "1rem", "margin": "3rem", "gutter": "1.5rem", "space-lg": "1.75rem", "space-sm": "0.5rem", "gutter-mobile": "1rem", "space-xl": "3rem" }, "fontFamily": { "headline-sm": [ "Plus Jakarta Sans" ], "headline-lg": [ "Plus Jakarta Sans" ], "title-md": [ "Plus Jakarta Sans" ], "body-lg": [ "Inter" ], "headline-lg-mobile": [ "Plus Jakarta Sans" ], "display-xl-mobile": [ "Plus Jakarta Sans" ], "headline-md": [ "Plus Jakarta Sans" ], "body-sm": [ "Inter" ], "label-sm": [ "Plus Jakarta Sans" ], "label-md": [ "Plus Jakarta Sans" ], "display-xl": [ "Plus Jakarta Sans" ], "body-md": [ "Inter" ] }, "fontSize": { "headline-sm": [ "22px", { "lineHeight": "30px", "fontWeight": "600" } ], "headline-lg": [ "40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" } ], "title-md": [ "18px", { "lineHeight": "26px", "fontWeight": "600" } ], "body-lg": [ "18px", { "lineHeight": "28px", "fontWeight": "400" } ], "headline-lg-mobile": [ "28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700" } ], "display-xl-mobile": [ "38px", { "lineHeight": "46px", "letterSpacing": "-0.025em", "fontWeight": "800" } ], "headline-md": [ "28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600" } ], "body-sm": [ "13px", { "lineHeight": "20px", "fontWeight": "400" } ], "label-sm": [ "11px", { "lineHeight": "16px", "letterSpacing": "0.06em", "fontWeight": "700" } ], "label-md": [ "13px", { "lineHeight": "18px", "letterSpacing": "0.04em", "fontWeight": "600" } ], "display-xl": [ "56px", { "lineHeight": "64px", "letterSpacing": "-0.03em", "fontWeight": "800" } ], "body-md": [ "15px", { "lineHeight": "24px", "fontWeight": "400" } ] } } } };</script><header class="fixed top-0 left-0 right-0 z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(48,44,40,0.04)]"><div class="h-20 max-w-7xl mx-auto px-margin flex items-center justify-between gap-gutter"><div class="flex items-center gap-space-md"><img alt="logo-galerimagang.jpeg" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrD1qLo0_NVFjoMTmAsuN8_aWKO2ZzeHruUILzC87J8ouociFiTOp9rrlplKXE2aT19FzvnwjppR7pDB-sPDDrNbC7HY4ySDAKAQpPzWbzsSbD9P-Kc7Af8ERKjvkwUCKln4pLoTKAJZhWmdLKKRi7oP1-Vg9nZqW_A_UoZPFhfpE-UV9oJ63E4BLxxUsOnuIEqBffOzk6tQSHXXAhYuoQEnJgg_Ert9LUubCwmnJlQHLxtjiBuspsbb53j2"><div class="flex flex-col"><span class="font-title-md text-title-md tracking-tight text-on-surface leading-none">GALERI MAGANG</span><span class="font-label-sm text-label-sm uppercase tracking-wider text-primary mt-1">PT Equityworld Futures</span></div></div><nav class="hidden lg:flex items-center gap-space-xs font-label-md text-label-md" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded-lg px-space-md py-space-xs shadow-sm"><a class="text-on-surface-variant hover:text-on-surface px-space-md py-space-xs rounded-lg transition-colors" data-path="beranda" href="#">Beranda</a><a class="text-on-surface-variant hover:text-on-surface px-space-md py-space-xs rounded-lg transition-colors" data-path="tentang" href="#">Tentang</a><a class="text-on-surface-variant hover:text-on-surface px-space-md py-space-xs rounded-lg transition-colors" data-path="program" href="#">Program</a><a aria-current="page" class="bg-primary-container text-on-primary-container font-semibold rounded-lg px-space-md py-space-xs shadow-sm" data-path="event" href="#">Event</a><a class="text-on-surface-variant hover:text-on-surface px-space-md py-space-xs rounded-lg transition-colors" data-path="faq" href="#">FAQ</a></nav><div class="flex items-center gap-space-sm"><button aria-label="Beralih mode tampilan" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">light_mode</span></button><a class="hidden sm:inline-flex items-center justify-center font-label-md text-label-md px-space-md py-2 rounded-lg text-primary hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="masuk" href="#">Masuk</a><a class="inline-flex items-center justify-center font-label-md text-label-md px-space-lg py-2.5 rounded-lg bg-primary text-on-primary hover:bg-primary-container transition-colors shadow-sm" data-path="daftar" href="#">Daftar</a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ml-1"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-20 bg-surface min-h-[calc(100vh-80px)]"><div class="flex flex-col w-full relative overflow-hidden">
+<!-- Ambient Atmospheric Backdrops & Fluid Wave Curves -->
+<div class="absolute -top-40 -left-40 w-96 h-96 rounded-full bg-secondary-fixed/30 blur-3xl pointer-events-none -z-10"></div>
+<div class="absolute top-80 -right-32 w-[520px] h-[520px] rounded-full bg-tertiary-fixed/35 blur-3xl pointer-events-none -z-10"></div>
+<div class="absolute top-[48%] -left-36 w-[460px] h-[460px] rounded-full bg-primary-fixed/25 blur-3xl pointer-events-none -z-10"></div>
+<div class="absolute bottom-40 right-10 w-96 h-96 rounded-full bg-secondary-container/30 blur-3xl pointer-events-none -z-10"></div>
+<!-- Decorative Trading Flow Waves Vector (Continuous Financial Resonance) -->
+<div class="absolute inset-x-0 top-16 h-[720px] pointer-events-none overflow-hidden -z-10 select-none opacity-85">
+<svg class="w-full h-full" fill="none" preserveAspectRatio="none" viewBox="0 0 1440 720" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="waveTerraAmber" x1="0%" x2="100%" y1="0%" y2="80%">
+<stop offset="0%" stop-color="#8a4730" stop-opacity="0.45"></stop>
+<stop offset="48%" stop-color="#e5c370" stop-opacity="0.5"></stop>
+<stop offset="100%" stop-color="#57633d" stop-opacity="0.38"></stop>
+</linearGradient>
+<linearGradient id="waveSageTerra" x1="100%" x2="0%" y1="20%" y2="100%">
+<stop offset="0%" stop-color="#57633d" stop-opacity="0.3"></stop>
+<stop offset="55%" stop-color="#8b6f25" stop-opacity="0.4"></stop>
+<stop offset="100%" stop-color="#a85f46" stop-opacity="0.25"></stop>
+</linearGradient>
+</defs>
+<!-- Flow Lines (4px to 4.5px thick) -->
+<path d="M-80,180 C260,70 420,380 720,240 C1020,100 1200,320 1520,190" stroke="url(#waveTerraAmber)" stroke-linecap="round" stroke-width="4.2"></path>
+<path d="M-60,340 C210,480 500,200 840,360 C1140,510 1340,240 1530,380" stroke="url(#waveSageTerra)" stroke-dasharray="8 12" stroke-linecap="round" stroke-width="4.5"></path>
+<!-- Market Pulse Nodes -->
+<circle class="fill-primary animate-pulse" cx="720" cy="240" r="7"></circle>
+<circle class="stroke-primary/40 stroke-2 fill-none" cx="720" cy="240" r="14"></circle>
+<circle class="fill-tertiary-container" cx="340" cy="180" r="5"></circle>
+<circle class="fill-secondary" cx="1140" cy="510" r="6"></circle>
+<circle class="stroke-secondary/35 stroke-2 fill-none" cx="1140" cy="510" r="12"></circle>
+</svg>
+</div>
+<!-- SECTION 1: HERO & AGENDA CONTROL ATELIER -->
+<section class="max-w-7xl mx-auto px-margin-mobile md:px-margin pt-10 pb-12 w-full flex flex-col items-center text-center">
+<!-- Pop-up Pill Badge -->
+<div class="inline-flex items-center gap-space-xs px-4 py-1.5 rounded-full bg-gradient-to-r from-primary/10 via-tertiary-fixed/30 to-secondary/10 shadow-sm mb-6">
+<span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-bold">Jejak Kolaborasi &amp; Agenda Resmi</span>
+</div>
+<!-- Editorial Main Headline -->
+<h1 class="font-display-xl text-display-xl text-on-surface tracking-tight uppercase max-w-4xl">
+      EVENT &amp; KEMITRAAN
+    </h1>
+<!-- Subtitle (Direct verbatim philosophy) -->
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl mt-4 leading-relaxed font-normal">
+      Menjembatani dunia pendidikan dan dunia kerja. Membangun kemitraan dari kampus ke kampus, dari sekolah ke industri. Inilah jejak Rumah Magang membuka jalan karir generasi muda.
+    </p>
+<!-- Interactive Filtering & Institution Search Desk -->
+<div class="w-full mt-10 max-w-5xl bg-surface-container-lowest/85 backdrop-blur-md rounded-2xl shadow-md p-4 sm:p-5 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+<!-- Filter Segmented Tabs -->
+<div class="flex flex-wrap items-center gap-2" id="eventFilterGroup">
+<button class="filter-btn active-filter px-4 py-2 rounded-xl font-label-md text-label-md transition-all shadow-sm bg-primary text-on-primary" data-filter="all" type="button">
+          Semua Agenda <span class="ml-1 opacity-80">(8)</span>
+</button>
+<button class="filter-btn px-4 py-2 rounded-xl font-label-md text-label-md transition-all bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface" data-filter="kampus" type="button">
+          Universitas &amp; Kampus <span class="ml-1 text-primary">(5)</span>
+</button>
+<button class="filter-btn px-4 py-2 rounded-xl font-label-md text-label-md transition-all bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface" data-filter="vokasi" type="button">
+          SMK &amp; Vokasi <span class="ml-1 text-primary">(2)</span>
+</button>
+<button class="filter-btn px-4 py-2 rounded-xl font-label-md text-label-md transition-all bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface" data-filter="sertifikasi" type="button">
+          Pelatihan &amp; Sertifikasi <span class="ml-1 text-primary">(1)</span>
+</button>
+</div>
+<!-- Real-time Institution Search Bar -->
+<div class="relative min-w-[260px] lg:w-72">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-surface-container-low focus:bg-surface-container-lowest text-on-surface font-body-sm text-body-sm placeholder:text-on-surface-variant/60 outline-none transition-all focus:ring-2 focus:ring-primary/25 shadow-inner" id="eventSearchInput" placeholder="Cari instansi atau topik..." type="text">
+<button class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-primary" id="clearSearchBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+</section>
+<!-- SECTION 2: CURATED EVENTS GRID (8 CARDS - VERBATIM USER DATA) -->
+<section class="max-w-7xl mx-auto px-margin-mobile md:px-margin py-4 w-full">
+<!-- Notice Counter info bar -->
+<div class="flex items-center justify-between pb-6 font-label-md text-label-md text-on-surface-variant">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+<span>Arsip Resmi Kemitraan Wilayah Surabaya &amp; Jawa Timur</span>
+</div>
+<div class="hidden sm:block text-body-sm font-body-sm text-on-surface-variant/75">
+        Menampilkan <span class="font-semibold text-primary" id="displayedCount">8</span> dari 8 agenda
+      </div>
+</div>
+<!-- The 8 Event Cards Bento Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-lg" id="eventsGrid"><!-- CARD 1 -->
+<article class="event-card group relative rounded-2xl p-6 sm:p-7 shadow-md transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl overflow-hidden flex flex-col justify-between border border-[#53433e]/30" data-category="vokasi" style="background: linear-gradient(135deg, rgb(43, 29, 24) 0%, rgb(58, 39, 32) 50%, rgb(37, 24, 20) 100%);">
+  <div class="absolute inset-0 pointer-events-none overflow-hidden z-0">
+    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBNbRdO5g8TiEj2PwwiJQZD6m01bl8tN71KE6Q4koDbtbdmyQ7WrmLgZ23vodfbzKaILnxLMN02znwKNqIjD33RB6Qm9r1g_a2Rej5V28v2DDSc1EAMDSfpiRdEVE2MTX55C0-w8Ua9DJJDBA88CxJO2yZRPcPynxsiRzMcdd5p9d3OsfsihPrmvxpr71FMxW9y0U6gnm7vDASL9lqZpZTqGID0Yz6YaxXewqasZu4MzQ" alt="" class="w-full h-full object-cover opacity-25 group-hover:scale-105 transition-transform duration-700" style="mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.1) 75%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.1) 75%, transparent 100%);">
+    <div class="absolute inset-0 bg-gradient-to-t from-[#251814] via-transparent to-transparent opacity-90"></div>
+  </div>
+  <div class="absolute -right-10 -bottom-10 w-36 h-36 rounded-full bg-primary/20 pointer-events-none group-hover:scale-125 transition-transform duration-500"></div>
+  <div class="relative z-10">
+    <div class="flex items-start justify-between gap-4 mb-5">
+      <div class="flex flex-col items-center justify-center bg-primary text-on-primary rounded-xl px-4 py-2.5 min-w-[76px] shadow-sm">
+        <span class="font-label-sm text-label-sm uppercase tracking-wider text-on-primary/90">AGUSTUS</span>
+        <span class="font-display-xl-mobile text-display-xl-mobile leading-none font-extrabold my-0.5 text-white">08</span>
+        <span class="font-label-sm text-label-sm tracking-widest text-on-primary/90 font-medium">2026</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-end gap-2">
+        <span class="px-3 py-1 rounded-full bg-surface-container-highest/20 text-tertiary-fixed font-label-sm text-label-sm font-semibold tracking-wide border border-white/10">
+          Vokasi SMK
+        </span>
+        <span class="px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-sm text-label-sm font-bold tracking-wider uppercase flex items-center gap-1 shadow-sm">
+          <span class="material-symbols-outlined text-[14px]">check_circle</span> Terlaksana
+        </span>
+      </div>
+    </div>
+    <h3 class="event-title font-headline-sm text-headline-sm text-white group-hover:text-primary-fixed transition-colors leading-snug">
+      Kunjungan industri ke SMK 17 Agustus 1945 Surabaya
+    </h3>
+    <p class="font-body-md text-body-md text-outline-variant mt-3 leading-relaxed">
+      Kunjungan dan diskusi kerja sama dengan pihak sekolah terkait program magang siswa.
+    </p>
+  </div>
+  <div class="relative z-10 pt-6 mt-6 flex items-center justify-between gap-3 text-body-sm font-body-sm text-outline-variant border-t border-white/10">
+    <div class="flex items-center gap-1.5 text-white/90">
+      <span class="material-symbols-outlined text-primary-fixed text-[18px]">location_on</span>
+      <span class="font-medium truncate">SMK 17 Agustus 1945 Surabaya</span>
+    </div>
+    <button class="inline-flex items-center gap-1 font-label-md text-label-md text-primary-fixed hover:text-white transition-colors group-hover:translate-x-1 duration-200" type="button">
+      <span>Lihat Dokumentasi</span>
+      <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+    </button>
+  </div>
+</article>
+
+<!-- CARD 2 -->
+<article class="event-card group relative rounded-2xl p-6 sm:p-7 shadow-md transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl overflow-hidden flex flex-col justify-between border border-[#53433e]/30" data-category="kampus" style="background: linear-gradient(135deg, rgb(43, 29, 24) 0%, rgb(58, 39, 32) 50%, rgb(37, 24, 20) 100%);">
+  <div class="absolute inset-0 pointer-events-none overflow-hidden z-0">
+    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDRGGwVcR0l8qEZ63UfjQDR-lzu8K_Die1ibRZQhz8S5dTHyaTiHD1QCRZpnPnzxj1erIG_ajwzDVmS1q2-QoafuL9TkdJMpM-iImNQQT7ullnF3dV4ce7IJOobAU8nHMcV11YZpySY2V__l_TG8ztdtg6vqjm8hCIWT6E76orTzhV2-VAJ_2UjGemd4uUlZGFHv9Crh5NzUD9EBqvgYRzDpJmupENYO38g-IHjaRVr" alt="" class="w-full h-full object-cover opacity-25 group-hover:scale-105 transition-transform duration-700" style="mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.1) 75%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.1) 75%, transparent 100%);">
+    <div class="absolute inset-0 bg-gradient-to-t from-[#251814] via-transparent to-transparent opacity-90"></div>
+  </div>
+  <div class="absolute -right-10 -bottom-10 w-36 h-36 rounded-full bg-tertiary-container/20 pointer-events-none group-hover:scale-125 transition-transform duration-500"></div>
+  <div class="relative z-10">
+    <div class="flex items-start justify-between gap-4 mb-5">
+      <div class="flex flex-col items-center justify-center bg-primary text-on-primary rounded-xl px-4 py-2.5 min-w-[76px] shadow-sm">
+        <span class="font-label-sm text-label-sm uppercase tracking-wider text-on-primary/90">MARET</span>
+        <span class="font-display-xl-mobile text-display-xl-mobile leading-none font-extrabold my-0.5 text-white">19</span>
+        <span class="font-label-sm text-label-sm tracking-widest text-on-primary/90 font-medium">2026</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-end gap-2">
+        <span class="px-3 py-1 rounded-full bg-surface-container-highest/20 text-tertiary-fixed font-label-sm text-label-sm font-semibold tracking-wide border border-white/10">
+          Universitas &amp; Kampus
+        </span>
+        <span class="px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-sm text-label-sm font-bold tracking-wider uppercase flex items-center gap-1 shadow-sm">
+          <span class="material-symbols-outlined text-[14px]">check_circle</span> Terlaksana
+        </span>
+      </div>
+    </div>
+    <h3 class="event-title font-headline-sm text-headline-sm text-white group-hover:text-primary-fixed transition-colors leading-snug">
+      Kunjungan ke Program Studi Sistem dan Teknologi Informasi Universitas 17 Agustus 1945 Surabaya
+    </h3>
+    <p class="font-body-md text-body-md text-outline-variant mt-3 leading-relaxed">
+      Silaturahmi dan penjajakan kerja sama magang dengan pihak program studi.
+    </p>
+  </div>
+  <div class="relative z-10 pt-6 mt-6 flex items-center justify-between gap-3 text-body-sm font-body-sm text-outline-variant border-t border-white/10">
+    <div class="flex items-center gap-1.5 text-white/90">
+      <span class="material-symbols-outlined text-primary-fixed text-[18px]">apartment</span>
+      <span class="font-medium truncate">Untag Surabaya (STI)</span>
+    </div>
+    <button class="inline-flex items-center gap-1 font-label-md text-label-md text-primary-fixed hover:text-white transition-colors group-hover:translate-x-1 duration-200" type="button">
+      <span>Lihat Dokumentasi</span>
+      <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+    </button>
+  </div>
+</article>
+
+<!-- CARD 3 -->
+<article class="event-card group relative rounded-2xl p-6 sm:p-7 shadow-md transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl overflow-hidden flex flex-col justify-between border border-[#53433e]/30" data-category="kampus" style="background: linear-gradient(135deg, rgb(43, 29, 24) 0%, rgb(58, 39, 32) 50%, rgb(37, 24, 20) 100%);">
+  <div class="absolute inset-0 pointer-events-none overflow-hidden z-0">
+    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCOl5jYl9QyAhIo06UQOyi2L25tZZL1Gw8vq0gM-zfiThwBOcnjTiUPEsGrMFHHwYytcpi0c8LHIcfjfCLGiP0a4JKA_JWXdyfNS9xW3ps6jB0NYTE7OKb-omENAXF_hI6rk4Hu0y5qCCrb6_iEXvUmLHFQK8ewfv5OJERvYs8bTUsq_NtVntpHkmLCUEBqdg6Fs8a9qaYCZDje2VKI41-CF3B9kTJzE8Gp8iQsW3CM" alt="" class="w-full h-full object-cover opacity-25 group-hover:scale-105 transition-transform duration-700" style="mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.1) 75%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.1) 75%, transparent 100%);">
+    <div class="absolute inset-0 bg-gradient-to-t from-[#251814] via-transparent to-transparent opacity-90"></div>
+  </div>
+  <div class="absolute -right-10 -bottom-10 w-36 h-36 rounded-full bg-primary/20 pointer-events-none group-hover:scale-125 transition-transform duration-500"></div>
+  <div class="relative z-10">
+    <div class="flex items-start justify-between gap-4 mb-5">
+      <div class="flex flex-col items-center justify-center bg-primary text-on-primary rounded-xl px-4 py-2.5 min-w-[76px] shadow-sm">
+        <span class="font-label-sm text-label-sm uppercase tracking-wider text-on-primary/90">FEBRUARI</span>
+        <span class="font-display-xl-mobile text-display-xl-mobile leading-none font-extrabold my-0.5 text-white">05</span>
+        <span class="font-label-sm text-label-sm tracking-widest text-on-primary/90 font-medium">2026</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-end gap-2">
+        <span class="px-3 py-1 rounded-full bg-surface-container-highest/20 text-tertiary-fixed font-label-sm text-label-sm font-semibold tracking-wide border border-white/10">
+          Universitas &amp; Kampus
+        </span>
+        <span class="px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-sm text-label-sm font-bold tracking-wider uppercase flex items-center gap-1 shadow-sm">
+          <span class="material-symbols-outlined text-[14px]">check_circle</span> Terlaksana
+        </span>
+      </div>
+    </div>
+    <h3 class="event-title font-headline-sm text-headline-sm text-white group-hover:text-primary-fixed transition-colors leading-snug">
+      Kunjungan ke Universitas Muhammadiyah Surabaya
+    </h3>
+    <p class="font-body-md text-body-md text-outline-variant mt-3 leading-relaxed">
+      Silaturahmi dan diskusi peluang kerja sama program magang bagi mahasiswa Universitas Muhammadiyah Surabaya.
+    </p>
+  </div>
+  <div class="relative z-10 pt-6 mt-6 flex items-center justify-between gap-3 text-body-sm font-body-sm text-outline-variant border-t border-white/10">
+    <div class="flex items-center gap-1.5 text-white/90">
+      <span class="material-symbols-outlined text-primary-fixed text-[18px]">account_balance</span>
+      <span class="font-medium truncate">UM Surabaya</span>
+    </div>
+    <button class="inline-flex items-center gap-1 font-label-md text-label-md text-primary-fixed hover:text-white transition-colors group-hover:translate-x-1 duration-200" type="button">
+      <span>Lihat Dokumentasi</span>
+      <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+    </button>
+  </div>
+</article>
+
+<!-- CARD 4 -->
+<article class="event-card group relative rounded-2xl p-6 sm:p-7 shadow-md transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl overflow-hidden flex flex-col justify-between border border-[#53433e]/30" data-category="vokasi" style="background: linear-gradient(135deg, rgb(43, 29, 24) 0%, rgb(58, 39, 32) 50%, rgb(37, 24, 20) 100%);">
+  <div class="absolute inset-0 pointer-events-none overflow-hidden z-0">
+    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDCoDdMm4Hm7Z-RI9BwvsejF0Na_stqkpbw-bx5m9eZWppJcE5jgtAW_jt4PBEqvIQ3jcbjWucwsfCkztVXemH0q-2V4kgUnc8zWKusATL84QNYPROydeAOlW5uGNqSMXGGYzQgQi2TK-qA7GkK6Fb2kUUF01k0m4JV9qeDgFPn8EkLSHt33iVOnie1U2C_S2bHFCj2W3jW68q18tzMmfBDzd-p9YYuoSQHVss7VEel8Q" alt="" class="w-full h-full object-cover opacity-25 group-hover:scale-105 transition-transform duration-700" style="mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.1) 75%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.1) 75%, transparent 100%);">
+    <div class="absolute inset-0 bg-gradient-to-t from-[#251814] via-transparent to-transparent opacity-90"></div>
+  </div>
+  <div class="absolute -right-10 -bottom-10 w-36 h-36 rounded-full bg-primary/20 pointer-events-none group-hover:scale-125 transition-transform duration-500"></div>
+  <div class="relative z-10">
+    <div class="flex items-start justify-between gap-4 mb-5">
+      <div class="flex flex-col items-center justify-center bg-primary text-on-primary rounded-xl px-4 py-2.5 min-w-[76px] shadow-sm">
+        <span class="font-label-sm text-label-sm uppercase tracking-wider text-on-primary/90">JANUARI</span>
+        <span class="font-display-xl-mobile text-display-xl-mobile leading-none font-extrabold my-0.5 text-white">20</span>
+        <span class="font-label-sm text-label-sm tracking-widest text-on-primary/90 font-medium">2024</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-end gap-2">
+        <span class="px-3 py-1 rounded-full bg-surface-container-highest/20 text-tertiary-fixed font-label-sm text-label-sm font-semibold tracking-wide border border-white/10">
+          Vokasi SMK
+        </span>
+        <span class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-bold tracking-wider uppercase flex items-center gap-1 shadow-sm">
+          <span class="material-symbols-outlined text-[14px]">handshake</span> Kemitraan Aktif
+        </span>
+      </div>
+    </div>
+    <h3 class="event-title font-headline-sm text-headline-sm text-white group-hover:text-primary-fixed transition-colors leading-snug">
+      Kolaborasi program magang bersama SMK Unitomo Surabaya
+    </h3>
+    <p class="font-body-md text-body-md text-outline-variant mt-3 leading-relaxed">
+      Membuka jalan kolaborasi dengan SMK Unitomo Surabaya, menghadirkan lebih banyak kesempatan magang berkualitas bagi mahasiswa untuk siap terjun ke dunia kerja.
+    </p>
+  </div>
+  <div class="relative z-10 pt-6 mt-6 flex items-center justify-between gap-3 text-body-sm font-body-sm text-outline-variant border-t border-white/10">
+    <div class="flex items-center gap-1.5 text-white/90">
+      <span class="material-symbols-outlined text-primary-fixed text-[18px]">location_on</span>
+      <span class="font-medium truncate">SMK Unitomo Surabaya</span>
+    </div>
+    <button class="inline-flex items-center gap-1 font-label-md text-label-md text-primary-fixed hover:text-white transition-colors group-hover:translate-x-1 duration-200" type="button">
+      <span>Lihat Dokumentasi</span>
+      <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+    </button>
+  </div>
+</article>
+
+<!-- CARD 5 -->
+<article class="event-card group relative rounded-2xl p-6 sm:p-7 shadow-md transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl overflow-hidden flex flex-col justify-between border border-[#53433e]/30" data-category="kampus" style="background: linear-gradient(135deg, rgb(43, 29, 24) 0%, rgb(58, 39, 32) 50%, rgb(37, 24, 20) 100%);">
+  <div class="absolute inset-0 pointer-events-none overflow-hidden z-0">
+    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBNbRdO5g8TiEj2PwwiJQZD6m01bl8tN71KE6Q4koDbtbdmyQ7WrmLgZ23vodfbzKaILnxLMN02znwKNqIjD33RB6Qm9r1g_a2Rej5V28v2DDSc1EAMDSfpiRdEVE2MTX55C0-w8Ua9DJJDBA88CxJO2yZRPcPynxsiRzMcdd5p9d3OsfsihPrmvxpr71FMxW9y0U6gnm7vDASL9lqZpZTqGID0Yz6YaxXewqasZu4MzQ" alt="" class="w-full h-full object-cover opacity-25 group-hover:scale-105 transition-transform duration-700" style="mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.1) 75%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.1) 75%, transparent 100%);">
+    <div class="absolute inset-0 bg-gradient-to-t from-[#251814] via-transparent to-transparent opacity-90"></div>
+  </div>
+  <div class="absolute -right-10 -bottom-10 w-36 h-36 rounded-full bg-tertiary-fixed/20 pointer-events-none group-hover:scale-125 transition-transform duration-500"></div>
+  <div class="relative z-10">
+    <div class="flex items-start justify-between gap-4 mb-5">
+      <div class="flex flex-col items-center justify-center bg-primary text-on-primary rounded-xl px-4 py-2.5 min-w-[76px] shadow-sm">
+        <span class="font-label-sm text-label-sm uppercase tracking-wider text-on-primary/90">SEPTEMBER</span>
+        <span class="font-display-xl-mobile text-display-xl-mobile leading-none font-extrabold my-0.5 text-white">10</span>
+        <span class="font-label-sm text-label-sm tracking-widest text-on-primary/90 font-medium">2024</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-end gap-2">
+        <span class="px-3 py-1 rounded-full bg-surface-container-highest/20 text-tertiary-fixed font-label-sm text-label-sm font-semibold tracking-wide border border-white/10">
+          Universitas &amp; Kampus
+        </span>
+        <span class="px-3 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-bold tracking-wider uppercase flex items-center gap-1 shadow-sm">
+          <span class="material-symbols-outlined text-[14px]">verified</span> Mitra Industri
+        </span>
+      </div>
+    </div>
+    <h3 class="event-title font-headline-sm text-headline-sm text-white group-hover:text-primary-fixed transition-colors leading-snug">
+      Kemitraan magang bersama STIE YAPAN
+    </h3>
+    <p class="font-body-md text-body-md text-outline-variant mt-3 leading-relaxed">
+      Menjalin kemitraan dengan Sekolah Tinggi Ilmu Ekonomi YAPAN, membuka lebih banyak kesempatan magang bagi mahasiswa untuk mengasah kesiapan kerja di dunia industri.
+    </p>
+  </div>
+  <div class="relative z-10 pt-6 mt-6 flex items-center justify-between gap-3 text-body-sm font-body-sm text-outline-variant border-t border-white/10">
+    <div class="flex items-center gap-1.5 text-white/90">
+      <span class="material-symbols-outlined text-primary-fixed text-[18px]">account_balance</span>
+      <span class="font-medium truncate">STIE YAPAN Surabaya</span>
+    </div>
+    <button class="inline-flex items-center gap-1 font-label-md text-label-md text-primary-fixed hover:text-white transition-colors group-hover:translate-x-1 duration-200" type="button">
+      <span>Lihat Dokumentasi</span>
+      <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+    </button>
+  </div>
+</article>
+
+<!-- CARD 6 -->
+<article class="event-card group relative rounded-2xl p-6 sm:p-7 shadow-md transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl overflow-hidden flex flex-col justify-between border border-[#53433e]/30" data-category="kampus" style="background: linear-gradient(135deg, rgb(43, 29, 24) 0%, rgb(58, 39, 32) 50%, rgb(37, 24, 20) 100%);">
+  <div class="absolute inset-0 pointer-events-none overflow-hidden z-0">
+    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDRGGwVcR0l8qEZ63UfjQDR-lzu8K_Die1ibRZQhz8S5dTHyaTiHD1QCRZpnPnzxj1erIG_ajwzDVmS1q2-QoafuL9TkdJMpM-iImNQQT7ullnF3dV4ce7IJOobAU8nHMcV11YZpySY2V__l_TG8ztdtg6vqjm8hCIWT6E76orTzhV2-VAJ_2UjGemd4uUlZGFHv9Crh5NzUD9EBqvgYRzDpJmupENYO38g-IHjaRVr" alt="" class="w-full h-full object-cover opacity-25 group-hover:scale-105 transition-transform duration-700" style="mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.1) 75%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.1) 75%, transparent 100%);">
+    <div class="absolute inset-0 bg-gradient-to-t from-[#251814] via-transparent to-transparent opacity-90"></div>
+  </div>
+  <div class="absolute -right-10 -bottom-10 w-36 h-36 rounded-full bg-secondary-fixed/20 pointer-events-none group-hover:scale-125 transition-transform duration-500"></div>
+  <div class="relative z-10">
+    <div class="flex items-start justify-between gap-4 mb-5">
+      <div class="flex flex-col items-center justify-center bg-primary text-on-primary rounded-xl px-4 py-2.5 min-w-[76px] shadow-sm">
+        <span class="font-label-sm text-label-sm uppercase tracking-wider text-on-primary/90">OKTOBER</span>
+        <span class="font-display-xl-mobile text-display-xl-mobile leading-none font-extrabold my-0.5 text-white">01</span>
+        <span class="font-label-sm text-label-sm tracking-widest text-on-primary/90 font-medium">2023</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-end gap-2">
+        <span class="px-3 py-1 rounded-full bg-surface-container-highest/20 text-tertiary-fixed font-label-sm text-label-sm font-semibold tracking-wide border border-white/10">
+          Universitas &amp; Kampus
+        </span>
+        <span class="px-3 py-1 rounded-full bg-secondary-fixed-dim text-on-secondary-fixed-variant font-label-sm text-label-sm font-bold tracking-wider uppercase flex items-center gap-1 shadow-sm">
+          <span class="material-symbols-outlined text-[14px]">policy</span> Kemitraan Strategis
+        </span>
+      </div>
+    </div>
+    <h3 class="event-title font-headline-sm text-headline-sm text-white group-hover:text-primary-fixed transition-colors leading-snug">
+      Kolaborasi bersama Fakultas Hukum Untag Surabaya
+    </h3>
+    <p class="font-body-md text-body-md text-outline-variant mt-3 leading-relaxed">
+      Diskusi formal bersama pimpinan Fakultas Hukum Universitas 17 Agustus 1945 Surabaya terkait rencana kerja sama magang bagi mahasiswa hukum.
+    </p>
+  </div>
+  <div class="relative z-10 pt-6 mt-6 flex items-center justify-between gap-3 text-body-sm font-body-sm text-outline-variant border-t border-white/10">
+    <div class="flex items-center gap-1.5 text-white/90">
+      <span class="material-symbols-outlined text-primary-fixed text-[18px]">gavel</span>
+      <span class="font-medium truncate">FH Untag Surabaya</span>
+    </div>
+    <button class="inline-flex items-center gap-1 font-label-md text-label-md text-primary-fixed hover:text-white transition-colors group-hover:translate-x-1 duration-200" type="button">
+      <span>Lihat Dokumentasi</span>
+      <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+    </button>
+  </div>
+</article>
+
+<!-- CARD 7 -->
+<article class="event-card group relative rounded-2xl p-6 sm:p-7 shadow-md transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl overflow-hidden flex flex-col justify-between border border-[#53433e]/30" data-category="sertifikasi" style="background: linear-gradient(135deg, rgb(43, 29, 24) 0%, rgb(58, 39, 32) 50%, rgb(37, 24, 20) 100%);">
+  <div class="absolute inset-0 pointer-events-none overflow-hidden z-0">
+    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCOl5jYl9QyAhIo06UQOyi2L25tZZL1Gw8vq0gM-zfiThwBOcnjTiUPEsGrMFHHwYytcpi0c8LHIcfjfCLGiP0a4JKA_JWXdyfNS9xW3ps6jB0NYTE7OKb-omENAXF_hI6rk4Hu0y5qCCrb6_iEXvUmLHFQK8ewfv5OJERvYs8bTUsq_NtVntpHkmLCUEBqdg6Fs8a9qaYCZDje2VKI41-CF3B9kTJzE8Gp8iQsW3CM" alt="" class="w-full h-full object-cover opacity-25 group-hover:scale-105 transition-transform duration-700" style="mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.1) 75%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.1) 75%, transparent 100%);">
+    <div class="absolute inset-0 bg-gradient-to-t from-[#251814] via-transparent to-transparent opacity-90"></div>
+  </div>
+  <div class="absolute -right-10 -bottom-10 w-36 h-36 rounded-full bg-primary/20 pointer-events-none group-hover:scale-125 transition-transform duration-500"></div>
+  <div class="relative z-10">
+    <div class="flex items-start justify-between gap-4 mb-5">
+      <div class="flex flex-col items-center justify-center bg-primary text-on-primary rounded-xl px-4 py-2.5 min-w-[76px] shadow-sm">
+        <span class="font-label-sm text-label-sm uppercase tracking-wider text-on-primary/90">JANUARI</span>
+        <span class="font-display-xl-mobile text-display-xl-mobile leading-none font-extrabold my-0.5 text-white">15</span>
+        <span class="font-label-sm text-label-sm tracking-widest text-on-primary/90 font-medium">2026</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-end gap-2">
+        <span class="px-3 py-1 rounded-full bg-surface-container-highest/20 text-tertiary-fixed font-label-sm text-label-sm font-semibold tracking-wide border border-white/10">
+          Pelatihan &amp; Sertifikasi
+        </span>
+        <span class="px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-sm text-label-sm font-bold tracking-wider uppercase flex items-center gap-1 shadow-sm">
+          <span class="material-symbols-outlined text-[14px]">workspace_premium</span> Sertifikasi Selesai
+        </span>
+      </div>
+    </div>
+    <h3 class="event-title font-headline-sm text-headline-sm text-white group-hover:text-primary-fixed transition-colors leading-snug">
+      Pelatihan dan penyerahan sertifikat bersama Unitomo
+    </h3>
+    <p class="font-body-md text-body-md text-outline-variant mt-3 leading-relaxed">
+      Rangkaian pelatihan magang bersama Universitas Dr. Soetomo (Unitomo), diakhiri dengan penyerahan sertifikat.
+    </p>
+  </div>
+  <div class="relative z-10 pt-6 mt-6 flex items-center justify-between gap-3 text-body-sm font-body-sm text-outline-variant border-t border-white/10">
+    <div class="flex items-center gap-1.5 text-white/90">
+      <span class="material-symbols-outlined text-primary-fixed text-[18px]">school</span>
+      <span class="font-medium truncate">Universitas Dr. Soetomo</span>
+    </div>
+    <button class="inline-flex items-center gap-1 font-label-md text-label-md text-primary-fixed hover:text-white transition-colors group-hover:translate-x-1 duration-200" type="button">
+      <span>Lihat Dokumentasi</span>
+      <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+    </button>
+  </div>
+</article>
+
+<!-- CARD 8 -->
+<article class="event-card group relative rounded-2xl p-6 sm:p-7 shadow-md transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl overflow-hidden flex flex-col justify-between border border-[#53433e]/30" data-category="kampus" style="background: linear-gradient(135deg, rgb(43, 29, 24) 0%, rgb(58, 39, 32) 50%, rgb(37, 24, 20) 100%);">
+  <div class="absolute inset-0 pointer-events-none overflow-hidden z-0">
+    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDCoDdMm4Hm7Z-RI9BwvsejF0Na_stqkpbw-bx5m9eZWppJcE5jgtAW_jt4PBEqvIQ3jcbjWucwsfCkztVXemH0q-2V4kgUnc8zWKusATL84QNYPROydeAOlW5uGNqSMXGGYzQgQi2TK-qA7GkK6Fb2kUUF01k0m4JV9qeDgFPn8EkLSHt33iVOnie1U2C_S2bHFCj2W3jW68q18tzMmfBDzd-p9YYuoSQHVss7VEel8Q" alt="" class="w-full h-full object-cover opacity-25 group-hover:scale-105 transition-transform duration-700" style="mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.1) 75%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.1) 75%, transparent 100%);">
+    <div class="absolute inset-0 bg-gradient-to-t from-[#251814] via-transparent to-transparent opacity-90"></div>
+  </div>
+  <div class="absolute -right-10 -bottom-10 w-36 h-36 rounded-full bg-primary/20 pointer-events-none group-hover:scale-125 transition-transform duration-500"></div>
+  <div class="relative z-10">
+    <div class="flex items-start justify-between gap-4 mb-5">
+      <div class="flex flex-col items-center justify-center bg-primary text-on-primary rounded-xl px-4 py-2.5 min-w-[76px] shadow-sm">
+        <span class="font-label-sm text-label-sm uppercase tracking-wider text-on-primary/90">JULI</span>
+        <span class="font-display-xl-mobile text-display-xl-mobile leading-none font-extrabold my-0.5 text-white">05</span>
+        <span class="font-label-sm text-label-sm tracking-widest text-on-primary/90 font-medium">2026</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-end gap-2">
+        <span class="px-3 py-1 rounded-full bg-surface-container-highest/20 text-tertiary-fixed font-label-sm text-label-sm font-semibold tracking-wide border border-white/10">
+          Universitas &amp; Kampus
+        </span>
+        <span class="px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-sm text-label-sm font-bold tracking-wider uppercase flex items-center gap-1 shadow-sm">
+          <span class="material-symbols-outlined text-[14px]">check_circle</span> Terlaksana
+        </span>
+      </div>
+    </div>
+    <h3 class="event-title font-headline-sm text-headline-sm text-white group-hover:text-primary-fixed transition-colors leading-snug">
+      Memperkuat kemitraan dengan FEB Universitas Airlangga
+    </h3>
+    <p class="font-body-md text-body-md text-outline-variant mt-3 leading-relaxed">
+      Pertemuan resmi dengan Fakultas Ekonomi dan Bisnis Universitas Airlangga Surabaya dalam rangka penjajakan kerja sama penyelenggaraan program magang bagi mahasiswa.
+    </p>
+  </div>
+  <div class="relative z-10 pt-6 mt-6 flex items-center justify-between gap-3 text-body-sm font-body-sm text-outline-variant border-t border-white/10">
+    <div class="flex items-center gap-1.5 text-white/90">
+      <span class="material-symbols-outlined text-primary-fixed text-[18px]">account_balance</span>
+      <span class="font-medium truncate">FEB Universitas Airlangga</span>
+    </div>
+    <button class="inline-flex items-center gap-1 font-label-md text-label-md text-primary-fixed hover:text-white transition-colors group-hover:translate-x-1 duration-200" type="button">
+      <span>Lihat Dokumentasi</span>
+      <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+    </button>
+  </div>
+</article></div>
+<!-- Empty Search State -->
+<div class="hidden flex-col items-center justify-center text-center py-16 px-4 bg-surface-container-low rounded-2xl mt-4" id="noEventsState">
+<span class="material-symbols-outlined text-outline text-[48px] mb-2">event_busy</span>
+<h4 class="font-title-md text-title-md text-on-surface">Tidak Ditemukan Agenda yang Cocok</h4>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md mt-1">
+        Coba gunakan kata kunci pencarian yang lain atau alihkan filter kategori acara.
+      </p>
+<button class="mt-4 px-4 py-2 bg-primary text-on-primary rounded-lg font-label-md text-label-md hover:bg-primary-container transition-colors shadow-sm" id="resetSearchBtn" type="button">
+        Tampilkan Semua Agenda
+      </button>
+</div>
+</section>
+<!-- SECTION 3: EDITORIAL PHOTO ARCHIVE (VISUAL STORYTELLING GALLERY) -->
+<section class="max-w-7xl mx-auto px-margin-mobile md:px-margin py-12 w-full">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-bold">Galeri Dokumentasi Lapangan</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-1">Atmosfer Sinergi &amp; Diskusi Kemitraan</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">
+        Momen hangat pertukaran wawasan pasar komoditas berjangka, penandatanganan sinergi, dan pembekalan karir bersama civitas akademika di Surabaya.
+      </p>
+</div>
+<!-- Curated Editorial Photo Mosaic (3 Aspect Ratios) -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-space-md"><!-- Photo 1: Large Featured Horizontal -->
+<div class="md:col-span-7 group relative rounded-2xl overflow-hidden shadow-md bg-surface-container-high h-80 md:h-[420px]">
+  <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" style="filter: brightness(1.12) contrast(1.06);" data-alt="Indonesian university students and academic lecturers in modern formal attire having a collaborative workshop session around a wooden table in Equityworld Futures office lounge Surabaya, warm terracotta interior accents, daylight streaming through floor-to-ceiling windows, authentic discussion atmosphere, high-end editorial candid style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2qOZHjLwWYORAVEj3CC0JZBrTO1l3anhA95E1N4pPdx2tTGOmJvkxvqPBFI3APqWLnV9DbxdFhTZl_ZIykGyPbQ8mkeBNJY3usCOVs3LrDpGkUtBAEKKw9RgqrOxUYLcCu17d9WLYsuX7upI0h5v3KIATDVAAnod5DwCz92zraHG82sg3Bp_bhS4UV_gjEJURKpDqz86XWFHFyaOdgcxjE1s2TcFffNYtEmqagyYC">
+  <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent flex flex-col justify-end p-6">
+    <span class="font-label-sm text-label-sm uppercase tracking-widest text-primary-fixed drop-shadow-sm font-bold">Kunjungan Akademik FEB UNAIR</span>
+    <p class="font-title-md text-title-md text-white font-semibold mt-1 drop-shadow-md leading-snug">Diskusi Kurikulum Analisis Pasar Modal &amp; Perdagangan Berjangka Komoditi</p>
+  </div>
+</div>
+<!-- Photo 2 & 3: Vertical Stack -->
+<div class="md:col-span-5 flex flex-col gap-space-md">
+  <!-- Photo 2 -->
+  <div class="group relative rounded-2xl overflow-hidden shadow-md bg-surface-container-high h-48 md:h-[200px]">
+    <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" style="filter: brightness(1.12) contrast(1.06);" data-alt="Young female vocational intern wearing hijab smiling warmly as she reviews financial analytics dashboard on a laptop with her industry mentor in a cozy modern creative coworking atelier in Surabaya, warm ambient lighting and potted indoor plants" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNU4qIn_2o5PeRpJ_HQk5h3TVFRePGGHg59BoPtQYB__PpETt9qU8xQexjdvo5iuY_aNt17zWSRmW8m5D1eVISacqSTZMe2NpHYPDhRiS2ngiDeeEI0Z2-IjCUNRizUO05th7ogPiOHCYSVZ2ULrO3izUBfHRZrp10-HCGuE0J8cB1zcbn99-eKnpM-DEiWLoMH2UhwXpZZ5JKZ4y9AnAMdjbNIrs1Ti40cJAvSAgi">
+    <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent flex flex-col justify-end p-5">
+      <span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary-fixed drop-shadow-sm font-bold">SMK Unitomo &amp; SMK 17 Agustus</span>
+      <p class="font-label-md text-label-md text-white font-semibold mt-0.5 drop-shadow-md leading-snug">Mentoring Praktik Eksekusi Analisa Pasar</p>
+    </div>
+  </div>
+  <!-- Photo 3 -->
+  <div class="group relative rounded-2xl overflow-hidden shadow-md bg-surface-container-high h-48 md:h-[204px]">
+    <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" style="filter: brightness(1.12) contrast(1.06);" data-alt="Ceremonial handover of internship graduation certificates between PT Equityworld Futures executive team and university students holding leather certificates, warm celebratory ambiance, modern corporate reception hall in Trillium Surabaya" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcvgY5apalqe2WVealfidKamnEaYiOe_Or8ofLCGcjbu-awK7Nzf85vh20naIvAFZZdukwozq9ptGIOCEeh05odHsm4mL66Z3s_o6eW2G2Jyv8vIicdvbOMH3Ypg6fsvB7MC-ZsALR5WRM7xOOhy9_lwNQYy11aAFEAxc_JlIsfDtErpzpVb65ycb-n-EAszh641uqxczftK-Q8Prz0E6OpNIYBeDU7fX9T_7TOWJq">
+    <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent flex flex-col justify-end p-5">
+      <span class="font-label-sm text-label-sm uppercase tracking-wider text-tertiary-fixed drop-shadow-sm font-bold">Universitas Dr. Soetomo</span>
+      <p class="font-label-md text-label-md text-white font-semibold mt-0.5 drop-shadow-md leading-snug">Penyerahan Sertifikat Kompetensi Industri</p>
+    </div>
+  </div>
+</div></div>
+</section>
+<!-- SECTION 4: STATISTIK DAMPAK KEMITRAAN (IMPACT METRICS SECTION) -->
+<section class="w-full max-w-7xl mx-auto px-margin-mobile md:px-margin py-8">
+<div class="rounded-3xl bg-surface-container-high/70 backdrop-blur-md p-8 md:p-12 shadow-sm relative overflow-hidden">
+<!-- Ambient Backing Graphic -->
+<div class="absolute right-0 top-0 bottom-0 w-1/3 bg-gradient-to-l from-primary/10 to-transparent pointer-events-none"></div>
+<div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 mb-10">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-bold">Tolok Ukur Keberlanjutan</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-1">Dampak Nyata Kolaborasi Pendidikan</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">
+          Komitmen PT Equityworld Futures melahirkan sumber daya manusia unggul yang siap kerja, beretika bisnis tinggi, dan terlisensi resmi pasar komoditas.
+        </p>
+</div>
+<!-- 4 Numeric Cards with Visual SVGs -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- Stat 1 -->
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">corporate_fare</span>
+</span>
+<svg class="w-12 h-6 text-primary" fill="none" viewBox="0 0 48 24">
+<path d="M2 20 L14 14 L26 17 L38 6 L46 4" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"></path>
+</svg>
+</div>
+<div class="mt-6">
+<div class="font-display-xl text-display-xl text-on-surface leading-none font-extrabold tracking-tight">45+</div>
+<div class="font-title-md text-title-md text-on-surface mt-2 font-semibold">Mitra Pendidikan</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Perguruan tinggi negeri, swasta &amp; sekolah vokasi terintegrasi.</p>
+</div>
+</div>
+<!-- Stat 2 -->
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="w-10 h-10 rounded-xl bg-secondary/15 text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">groups</span>
+</span>
+<svg class="w-12 h-6 text-secondary" fill="none" viewBox="0 0 48 24">
+<path d="M2 22 C12 18 20 8 32 10 C38 11 42 4 46 2" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"></path>
+</svg>
+</div>
+<div class="mt-6">
+<div class="font-display-xl text-display-xl text-on-surface leading-none font-extrabold tracking-tight">1,200+</div>
+<div class="font-title-md text-title-md text-on-surface mt-2 font-semibold">Talenta Terlatih</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Mahasiswa &amp; siswa vokasi menyelesaikan residency program.</p>
+</div>
+</div>
+<!-- Stat 3 -->
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="w-10 h-10 rounded-xl bg-tertiary-container/15 text-tertiary flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">verified_user</span>
+</span>
+<!-- Circular Progress Donut 100% -->
+<svg class="w-8 h-8 -rotate-90 text-tertiary" viewBox="0 0 36 36">
+<path class="text-surface-container" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="4"></path>
+<path class="text-tertiary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="100, 100" stroke-linecap="round" stroke-width="4"></path>
+</svg>
+</div>
+<div class="mt-6">
+<div class="font-display-xl text-display-xl text-on-surface leading-none font-extrabold tracking-tight">100%</div>
+<div class="font-title-md text-title-md text-on-surface mt-2 font-semibold">Konversi SKS &amp; Sertifikasi</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Sertifikat resmi industri bersanding kurikulum standar BAPPEBTI.</p>
+</div>
+</div>
+<!-- Stat 4 -->
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">trending_up</span>
+</span>
+<!-- Circular Progress Donut 94% -->
+<svg class="w-8 h-8 -rotate-90 text-primary" viewBox="0 0 36 36">
+<path class="text-surface-container" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="4"></path>
+<path class="text-primary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="94, 100" stroke-linecap="round" stroke-width="4"></path>
+</svg>
+</div>
+<div class="mt-6">
+<div class="font-display-xl text-display-xl text-on-surface leading-none font-extrabold tracking-tight">94%</div>
+<div class="font-title-md text-title-md text-on-surface mt-2 font-semibold">Tingkat Penyerapan</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Alumni magang direkrut sebagai profesional pasar komoditas.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 5: CTA BANNER KERJASAMA KAMPUS & SEKOLAH -->
+<section class="max-w-7xl mx-auto px-margin-mobile md:px-margin pt-10 pb-16 w-full">
+<div class="relative rounded-3xl bg-gradient-to-br from-primary via-primary-container to-tertiary-container text-on-primary p-8 sm:p-12 md:p-16 shadow-xl overflow-hidden">
+<!-- Atmospheric Wave Shimmer Overlay -->
+<div class="absolute -right-20 -top-20 w-80 h-80 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+<div class="absolute -left-20 -bottom-20 w-80 h-80 rounded-full bg-black/15 blur-2xl pointer-events-none"></div>
+<div class="relative z-10 max-w-3xl flex flex-col items-start">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-on-primary font-label-sm text-label-sm uppercase tracking-wider backdrop-blur-md mb-4">
+<span class="material-symbols-outlined text-[14px]">school</span> Kolaborasi Institusi Terbuka
+        </span>
+<h2 class="font-headline-lg text-headline-lg font-bold leading-tight tracking-tight text-white">
+          Ingin Mengajukan Kunjungan Industri atau Kemitraan Magang Kampus?
+        </h2>
+<p class="font-body-lg text-body-lg text-white/90 mt-4 leading-relaxed font-normal">
+          Kami menyambut baik inisiatif kolaborasi kurikulum, magang bersertifikat, dan kunjungan edukasi industri bersama PT Equityworld Futures Surabaya.
+        </p>
+<!-- CTA Buttons Pairing -->
+<div class="mt-8 flex flex-wrap items-center gap-4 w-full sm:w-auto">
+<button class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-surface-container-lowest text-primary font-label-md text-label-md font-bold shadow-md hover:bg-surface-bright transition-all transform hover:-translate-y-0.5" type="button">
+<span class="material-symbols-outlined text-[20px]">assignment</span>
+<span>Ajukan Kerja Sama Kampus</span>
+</button>
+<button class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-transparent border-2 border-white/60 text-white font-label-md text-label-md font-semibold hover:bg-white/10 transition-all" type="button">
+<span class="material-symbols-outlined text-[20px]">call</span>
+<span>Hubungi Tim Hubungan Institusi</span>
+</button>
+</div>
+<div class="mt-6 flex items-center gap-6 text-white/75 font-body-sm text-body-sm">
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px]">verified</span> Legal BAPPEBTI</span>
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px]">domain</span> Kantor Trillium Surabaya</span>
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px]">timer</span> Respon Proposal ≤ 2x24 Jam</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive Search & Filtering Micro-interactions Script -->
+<script>
+    (function initEventController() {
+      const searchInput = document.getElementById('eventSearchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const eventCards = document.querySelectorAll('.event-card');
+      const displayedCount = document.getElementById('displayedCount');
+      const noEventsState = document.getElementById('noEventsState');
+      const resetSearchBtn = document.getElementById('resetSearchBtn');
+
+      let currentCategory = 'all';
+      let searchQuery = '';
+
+      function applyFilterAndSearch() {
+        let visibleCount = 0;
+
+        eventCards.forEach(card => {
+          const category = card.getAttribute('data-category');
+          const title = card.querySelector('.event-title')?.innerText.toLowerCase() || '';
+          const desc = card.querySelector('p')?.innerText.toLowerCase() || '';
+          const location = card.querySelector('.font-medium')?.innerText.toLowerCase() || '';
+
+          const matchesCategory = (currentCategory === 'all') || (category === currentCategory);
+          const matchesSearch = !searchQuery || 
+                                title.includes(searchQuery) || 
+                                desc.includes(searchQuery) || 
+                                location.includes(searchQuery);
+
+          if (matchesCategory && matchesSearch) {
+            card.classList.remove('hidden');
+            visibleCount++;
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+
+        if (displayedCount) displayedCount.textContent = visibleCount;
+
+        if (visibleCount === 0) {
+          noEventsState.classList.remove('hidden');
+          noEventsState.classList.add('flex');
+        } else {
+          noEventsState.classList.add('hidden');
+          noEventsState.classList.remove('flex');
+        }
+      }
+
+      // Filter Buttons Click
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => {
+            b.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm');
+            b.classList.add('bg-surface-container', 'text-on-surface-variant');
+          });
+          btn.classList.add('bg-primary', 'text-on-primary', 'shadow-sm');
+          btn.classList.remove('bg-surface-container', 'text-on-surface-variant');
+
+          currentCategory = btn.getAttribute('data-filter') || 'all';
+          applyFilterAndSearch();
+        });
+      });
+
+      // Realtime Search Input
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value.toLowerCase().trim();
+        if (searchQuery.length > 0) {
+          clearSearchBtn.classList.remove('hidden');
+        } else {
+          clearSearchBtn.classList.add('hidden');
+        }
+        applyFilterAndSearch();
+      });
+
+      // Clear Search
+      clearSearchBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        searchQuery = '';
+        clearSearchBtn.classList.add('hidden');
+        applyFilterAndSearch();
+        searchInput.focus();
+      });
+
+      // Reset Button on Empty State
+      if (resetSearchBtn) {
+        resetSearchBtn.addEventListener('click', () => {
+          searchInput.value = '';
+          searchQuery = '';
+          currentCategory = 'all';
+          clearSearchBtn.classList.add('hidden');
+
+          filterBtns.forEach(b => {
+            b.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm');
+            b.classList.add('bg-surface-container', 'text-on-surface-variant');
+          });
+          const allBtn = document.querySelector('[data-filter="all"]');
+          if (allBtn) {
+            allBtn.classList.add('bg-primary', 'text-on-primary', 'shadow-sm');
+            allBtn.classList.remove('bg-surface-container', 'text-on-surface-variant');
+          }
+
+          applyFilterAndSearch();
+        });
+      }
+    })();
+  </script>
+</div></main><footer class="w-full bg-surface-container-low mt-space-xl"><div class="max-w-7xl mx-auto px-margin py-space-xl"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-space-lg mb-space-xl"><div class="lg:col-span-5 flex flex-col gap-space-md"><div class="flex items-center gap-space-sm"><img alt="logo-galerimagang.jpeg" class="h-7 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrD1qLo0_NVFjoMTmAsuN8_aWKO2ZzeHruUILzC87J8ouociFiTOp9rrlplKXE2aT19FzvnwjppR7pDB-sPDDrNbC7HY4ySDAKAQpPzWbzsSbD9P-Kc7Af8ERKjvkwUCKln4pLoTKAJZhWmdLKKRi7oP1-Vg9nZqW_A_UoZPFhfpE-UV9oJ63E4BLxxUsOnuIEqBffOzk6tQSHXXAhYuoQEnJgg_Ert9LUubCwmnJlQHLxtjiBuspsbb53j2"><span class="font-title-md text-title-md text-on-surface font-semibold">GALERI MAGANG</span></div><p class="font-body-md text-body-md text-on-surface-variant max-w-md">Career Atelier &amp; Pusat Pengembangan Talenta Unggul Masa Depan di bawah naungan PT Equityworld Futures. Mewadahi metamorfosis profesional generasi muda dalam industri komoditas berjangka Indonesia.</p><div class="flex flex-col gap-1 font-body-sm text-body-sm text-on-surface-variant"><span class="font-label-md text-label-md text-on-surface">Kantor Operasional Trillium Surabaya</span><span>Trillium Office &amp; Residence, Jl. Pemuda No. 108-116, Surabaya 60271</span><span>Telepon: (031) 6000 3788 | Email: internship@equityworld-futures.co.id</span></div></div><div class="lg:col-span-2 flex flex-col gap-space-sm"><h3 class="font-label-md text-label-md uppercase tracking-wider text-on-surface font-semibold">Program &amp; Karir</h3><ul class="flex flex-col gap-space-xs font-body-sm text-body-sm"><li class="py-0.5"><a class="text-on-surface-variant hover:text-primary transition-colors" data-path="program" href="#">Financial Market Analyst</a></li><li class="py-0.5"><a class="text-on-surface-variant hover:text-primary transition-colors" data-path="program" href="#">Derivatives Trading Studio</a></li><li class="py-0.5"><a class="text-on-surface-variant hover:text-primary transition-colors" data-path="program" href="#">Corporate Communication</a></li><li class="py-0.5"><a class="text-on-surface-variant hover:text-primary transition-colors" data-path="program" href="#">Digital Media Residency</a></li><li class="py-0.5"><a class="text-on-surface-variant hover:text-primary transition-colors" data-path="program" href="#">Business Development</a></li></ul></div><div class="lg:col-span-2 flex flex-col gap-space-sm"><h3 class="font-label-md text-label-md uppercase tracking-wider text-on-surface font-semibold">Eksplorasi</h3><ul class="flex flex-col gap-space-xs font-body-sm text-body-sm"><li class="py-0.5"><a class="text-on-surface-variant hover:text-primary transition-colors" data-path="tentang" href="#">Tentang Atelier</a></li><li class="py-0.5"><a class="text-on-surface-variant hover:text-primary transition-colors" data-path="event" href="#">Event &amp; Workshop</a></li><li class="py-0.5"><a class="text-on-surface-variant hover:text-primary transition-colors" data-path="faq" href="#">Pusat Bantuan &amp; FAQ</a></li><li class="py-0.5"><a class="text-on-surface-variant hover:text-primary transition-colors" data-path="alur-seleksi" href="#">Alur Rekrutmen</a></li><li class="py-0.5"><a class="text-on-surface-variant hover:text-primary transition-colors" data-path="sertifikasi" href="#">Sertifikasi BAPPEBTI</a></li></ul></div><div class="lg:col-span-3 flex flex-col gap-space-sm"><h3 class="font-label-md text-label-md uppercase tracking-wider text-on-surface font-semibold">Regulasi &amp; Otoritas</h3><p class="font-body-sm text-body-sm text-on-surface-variant">PT Equityworld Futures merupakan pialang resmi berjangka yang terdaftar dan diawasi oleh Badan Pengawas Perdagangan Berjangka Komoditi (BAPPEBTI), anggota Jakarta Futures Exchange (JFX) dan Kliring Berjangka Indonesia (KBI).</p><div class="flex items-center gap-space-sm pt-space-xs"><span class="px-3 py-1 bg-surface-container rounded-full font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Resmi BAPPEBTI</span><span class="px-3 py-1 bg-surface-container rounded-full font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">JFX &amp; KBI</span></div></div></div><div class="pt-space-lg flex flex-col sm:flex-row items-center justify-between gap-space-md font-body-sm text-body-sm text-on-surface-variant"><p>© 2026 PT Equityworld Futures. Seluruh hak cipta dilindungi undang-undang.</p><div class="flex items-center gap-space-lg"><a class="hover:text-primary transition-colors" data-path="syarat-ketentuan" href="#">Syarat &amp; Ketentuan</a><a class="hover:text-primary transition-colors" data-path="kebijakan-privasi" href="#">Kebijakan Privasi</a></div></div></div></footer>
+
+</body></html>

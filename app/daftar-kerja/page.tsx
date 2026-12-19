@@ -1,136 +1,214 @@
 
 "use client";
 
-import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type ChangeEvent,
+  type FormEvent,
+} from "react";
 import Link from "next/link";
 import Image from "next/image";
 
-const MAX_PHOTO_SIZE = 2 * 1024 * 1024;
-const MAX_PDF_SIZE = 5 * 1024 * 1024;
+type DocumentKey = "cv" | "ktp" | "kk" | "ijazah";
 
-const documentFields = [
-  { id: "cv", label: "10. CV / Daftar Riwayat Hidup" },
-  { id: "ktp", label: "11. KTP" },
-  { id: "kk", label: "12. KK" },
-  { id: "ijazah", label: "13. Ijazah Terakhir" },
+type FormData = {
+  name: string;
+  nik: string;
+  birthDate: string;
+  vacancy: string;
+  education: string;
+  gender: string;
+  age: string;
+  domicile: string;
+  phone: string;
+};
+
+type Documents = Record<DocumentKey, File | null>;
+
+const initialForm: FormData = {
+  name: "",
+  nik: "",
+  birthDate: "",
+  vacancy: "",
+  education: "",
+  gender: "",
+  age: "",
+  domicile: "",
+  phone: "",
+};
+
+const documentFields: {
+  id: DocumentKey;
+  title: string;
+  description: string;
+}[] = [
+  {
+    id: "cv",
+    title: "Curriculum Vitae (CV)",
+    description: "Unggah CV terbaru dalam format PDF.",
+  },
+  {
+    id: "ktp",
+    title: "Kartu Tanda Penduduk (KTP)",
+    description: "Unggah scan atau foto KTP yang jelas.",
+  },
+  {
+    id: "kk",
+    title: "Kartu Keluarga (KK)",
+    description: "Unggah dokumen Kartu Keluarga.",
+  },
+  {
+    id: "ijazah",
+    title: "Ijazah Terakhir",
+    description: "Unggah ijazah atau surat keterangan lulus.",
+  },
 ];
 
-const inputClass =
-  "w-full rounded-lg border border-[#E3DAD3] bg-[#F2E8DC] px-4 py-3 text-sm text-[#302C28] outline-none transition focus:border-[#A85F46] focus:ring-2 focus:ring-[#A85F46]/20 dark:border-[#3D3833] dark:bg-[#2C2824] dark:text-[#F5F0EB] dark:placeholder:text-[#96908A]";
-
-const labelClass =
-  "mb-1.5 block text-sm font-semibold text-[#302C28] dark:text-[#F5F0EB]";
-
 export default function DaftarKerjaPage() {
-  const [isDark, setIsDark] = useState(false);
-  const [dropdownOpen, setDropdownOpen] = useState(false);
-  const [photo, setPhoto] = useState<File | null>(null);
-  const [photoPreview, setPhotoPreview] = useState("");
-  const [documents, setDocuments] = useState<Record<string, File | null>>({
+  const [form, setForm] = useState<FormData>(initialForm);
+
+  const [documents, setDocuments] = useState<Documents>({
     cv: null,
     ktp: null,
     kk: null,
     ijazah: null,
   });
-  const [message, setMessage] = useState("");
-  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const [form, setForm] = useState({
-    nama: "",
-    nik: "",
-    tanggalLahir: "",
-    lowongan: "",
-    pendidikan: "",
-    jenisKelamin: "",
-    usia: "",
-    domisili: "",
-    telepon: "",
-  });
+  const [photo, setPhoto] = useState<File | null>(null);
+  const [message, setMessage] = useState("");
+  const [isDark, setIsDark] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
 
   const photoInputRef = useRef<HTMLInputElement>(null);
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
+  // MEMUAT TEMA
   useEffect(() => {
     const savedTheme = localStorage.getItem("rumah-magang-theme");
-    const dark = savedTheme === "dark";
-    setIsDark(dark);
-    document.documentElement.classList.toggle("dark", dark);
+    const isSavedDark = savedTheme === "dark";
+
+    setIsDark(isSavedDark);
+    document.documentElement.classList.toggle("dark", isSavedDark);
   }, []);
 
+  // MENGUBAH TEMA
   useEffect(() => {
+    document.documentElement.classList.toggle("dark", isDark);
+
+    localStorage.setItem(
+      "rumah-magang-theme",
+      isDark ? "dark" : "light"
+    );
+  }, [isDark]);
+
+  // MENUTUP DROPDOWN SAAT KLIK DI LUAR
+  useEffect(() => {
+    function handleClick(event: MouseEvent) {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
+        setDropdownOpen(false);
+      }
+    }
+
+    function handleKey(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setDropdownOpen(false);
+      }
+    }
+
+    document.addEventListener("mousedown", handleClick);
+    document.addEventListener("keydown", handleKey);
+
     return () => {
-      if (photoPreview) URL.revokeObjectURL(photoPreview);
+      document.removeEventListener("mousedown", handleClick);
+      document.removeEventListener("keydown", handleKey);
     };
-  }, [photoPreview]);
+  }, []);
 
   function toggleTheme() {
-    const next = !isDark;
-    setIsDark(next);
-    document.documentElement.classList.toggle("dark", next);
-    localStorage.setItem("rumah-magang-theme", next ? "dark" : "light");
+    setIsDark((previous) => !previous);
   }
 
-  function updateField(
-    e: ChangeEvent<HTMLInputElement | HTMLSelectElement>
+  function handleChange(
+    event: ChangeEvent<HTMLInputElement | HTMLSelectElement>
   ) {
-    const { name, value } = e.target;
-    setForm((previous) => ({ ...previous, [name]: value }));
+    const { name, value } = event.target;
+
+    setForm((previous) => ({
+      ...previous,
+      [name]: value,
+    }));
   }
 
-  function handlePhotoChange(e: ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0];
+  // UPLOAD FOTO
+  function handlePhotoChange(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+
     if (!file) return;
 
-    if (!["image/jpeg", "image/png"].includes(file.type)) {
+    const allowedTypes = ["image/jpeg", "image/png"];
+
+    if (!allowedTypes.includes(file.type)) {
       setMessage("Foto harus menggunakan format JPG atau PNG.");
-      e.target.value = "";
+      event.target.value = "";
       return;
     }
 
-    if (file.size > MAX_PHOTO_SIZE) {
+    if (file.size > 2 * 1024 * 1024) {
       setMessage("Ukuran foto maksimal 2 MB.");
-      e.target.value = "";
+      event.target.value = "";
       return;
     }
 
     setPhoto(file);
-    setPhotoPreview(URL.createObjectURL(file));
     setMessage("");
   }
 
+  // UPLOAD DOKUMEN
   function handleDocumentChange(
-    id: string,
-    e: ChangeEvent<HTMLInputElement>
+    event: ChangeEvent<HTMLInputElement>,
+    documentId: DocumentKey
   ) {
-    const file = e.target.files?.[0];
+    const file = event.target.files?.[0];
+
     if (!file) return;
 
-    if (file.type !== "application/pdf") {
-      setMessage(`${file.name} harus berformat PDF.`);
-      e.target.value = "";
+    const isPdf =
+      file.type === "application/pdf" ||
+      file.name.toLowerCase().endsWith(".pdf");
+
+    if (!isPdf) {
+      setMessage("Dokumen harus menggunakan format PDF.");
+      event.target.value = "";
       return;
     }
 
-    if (file.size > MAX_PDF_SIZE) {
-      setMessage(`Ukuran ${file.name} maksimal 5 MB.`);
-      e.target.value = "";
+    if (file.size > 5 * 1024 * 1024) {
+      setMessage("Ukuran setiap dokumen maksimal 5 MB.");
+      event.target.value = "";
       return;
     }
 
-    setDocuments((previous) => ({ ...previous, [id]: file }));
+    setDocuments((previous) => ({
+      ...previous,
+      [documentId]: file,
+    }));
+
     setMessage("");
   }
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
+  // SUBMIT FORM
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
     setMessage("");
 
     if (!photo) {
-      setMessage("Silakan unggah foto formal terlebih dahulu.");
-      return;
-    }
-
-    if (form.nik.length !== 16 || !/^\d{16}$/.test(form.nik)) {
-      setMessage("NIK harus terdiri dari tepat 16 angka.");
+      setMessage("Silakan unggah foto profil terlebih dahulu.");
       return;
     }
 
@@ -139,32 +217,46 @@ export default function DaftarKerjaPage() {
     );
 
     if (missingDocument) {
-      setMessage(`Silakan unggah ${missingDocument.label}.`);
+      setMessage(`Silakan unggah ${missingDocument.title}.`);
       return;
     }
 
     setIsSubmitting(true);
 
-    // Belum terhubung ke API atau database.
-    setTimeout(() => {
+    // Saat ini formulir masih frontend.
+    // Hubungkan ke API/backend sebelum menyimpan data.
+    window.setTimeout(() => {
       setIsSubmitting(false);
+
       setMessage(
-        "Validasi berhasil. Data belum disimpan ke database karena API pendaftaran belum dihubungkan."
+        "Data berhasil divalidasi. Penyimpanan belum aktif karena API backend belum dihubungkan."
       );
     }, 500);
   }
 
-  const pageText = "text-[#302C28] dark:text-[#F5F0EB]";
-  const mutedText = "text-[#635D59] dark:text-[#B1AAA4]";
-  const cardClass =
-    "rounded-2xl border border-[#E3DAD3] bg-white p-6 shadow-sm dark:border-[#3D3833] dark:bg-[#24211E]";
+  const inputClass =
+    "w-full rounded-xl border border-[#E3DAD3] bg-white px-4 py-3 text-sm text-[#302C28] outline-none transition placeholder:text-[#A49A91] focus:border-[#A85F46] focus:ring-2 focus:ring-[#A85F46]/10 dark:border-[#3D3833] dark:bg-[#2C2824] dark:text-[#F5F0EB] dark:placeholder:text-[#96908A]";
+
+  const labelClass =
+    "mb-2 block text-sm font-semibold text-[#302C28] dark:text-[#F5F0EB]";
 
   return (
-    <div className={`min-h-screen bg-[#F6ECE0] font-sans text-[#302C28] transition-colors dark:bg-[#1A1816] ${pageText}`}>
+    <div
+      className={
+        isDark
+          ? "min-h-screen bg-[#1A1816] text-[#F5F0EB] transition-colors"
+          : "min-h-screen bg-[#F6ECE0] text-[#302C28] transition-colors"
+      }
+    >
       {/* HEADER */}
-      <header className="sticky top-0 z-40 border-b border-[#E3DAD3] bg-[#F6ECE0]/95 backdrop-blur dark:border-[#3D3833] dark:bg-[#1A1816]/95">
+      <header className="sticky top-0 z-50 border-b border-[#E3DAD3] bg-[#F6ECE0]/95 backdrop-blur dark:border-[#3D3833] dark:bg-[#1A1816]/95">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-          <Link href="/beranda" className="flex shrink-0 items-center gap-2">
+
+          {/* LOGO */}
+          <Link
+            href="/beranda"
+            className="flex shrink-0 items-center gap-2"
+          >
             <Image
               src="/images/logo-galeri-magang.png"
               alt="Logo Rumah Magang"
@@ -172,499 +264,545 @@ export default function DaftarKerjaPage() {
               height={40}
               className="h-10 w-10 object-contain"
             />
-            <span className="font-bold tracking-tight">Rumah Magang</span>
+
+            <span className="font-[Plus_Jakarta_Sans,sans-serif] text-base font-bold tracking-tight">
+              Rumah Magang
+            </span>
           </Link>
 
-          <nav className="hidden items-center gap-7 text-sm font-medium md:flex">
-            <Link href="/beranda" className={`${mutedText} hover:text-[#A85F46]`}>
+          {/* NAVIGASI */}
+          <nav className="hidden items-center gap-6 text-[13px] font-medium md:flex">
+
+            <Link
+              href="/beranda"
+              className="text-[#635D59] transition hover:text-[#302C28] dark:text-[#B1AAA4] dark:hover:text-white"
+            >
               Dashboard
             </Link>
 
-            <div className="relative">
+            {/* DROPDOWN PENDAFTARAN */}
+            <div className="relative" ref={dropdownRef}>
               <button
                 type="button"
                 onClick={() => setDropdownOpen(!dropdownOpen)}
-                className="flex items-center gap-1 font-semibold text-[#A85F46]"
                 aria-expanded={dropdownOpen}
+                className="flex items-center gap-1 font-semibold text-[#A85F46] dark:text-[#D97B5E]"
               >
                 Pendaftaran
-                <span className="text-xs">{dropdownOpen ? "▲" : "▼"}</span>
+
+                <svg
+                  className={`h-4 w-4 transition-transform ${
+                    dropdownOpen ? "rotate-180" : ""
+                  }`}
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                >
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
               </button>
 
               {dropdownOpen && (
-                <div className="absolute left-0 top-full z-50 mt-3 w-48 overflow-hidden rounded-xl border border-[#E3DAD3] bg-white py-2 shadow-lg dark:border-[#3D3833] dark:bg-[#24211E]">
+                <div className="absolute left-0 top-full mt-3 w-48 overflow-hidden rounded-xl border border-[#E3DAD3] bg-white py-1.5 shadow-lg dark:border-[#3D3833] dark:bg-[#24211E]">
+
                   <Link
                     href="/daftar-magang"
-                    className="block px-4 py-2.5 text-sm hover:bg-[#F2E8DC] dark:hover:bg-[#34302C]"
                     onClick={() => setDropdownOpen(false)}
+                    className="block px-4 py-2.5 text-sm transition hover:bg-[#F2E8DC] dark:hover:bg-[#34302C]"
                   >
                     Daftar Magang
                   </Link>
+
                   <Link
                     href="/daftar-kerja"
-                    className="block px-4 py-2.5 text-sm hover:bg-[#F2E8DC] dark:hover:bg-[#34302C]"
                     onClick={() => setDropdownOpen(false)}
+                    className="block bg-[#F2E8DC] px-4 py-2.5 text-sm font-semibold text-[#A85F46] dark:bg-[#34302C] dark:text-[#D97B5E]"
                   >
                     Daftar Kerja
                   </Link>
+
                 </div>
               )}
             </div>
 
-            <Link href="/kerja-status-pendaftaran" className={`${mutedText} hover:text-[#A85F46]`}>
-              Status Seleksi
-            </Link>
-            <Link href="/absensi" className={`${mutedText} hover:text-[#A85F46]`}>
-              Absensi
-            </Link>
+           <Link
+  href="/kerja-status-pendaftaran"
+  className="text-[#635D59] transition hover:text-[#302C28] dark:text-[#B1AAA4] dark:hover:text-white"
+>
+  Status Seleksi
+</Link>
+
+            <Link
+  href="/kerja-absensi"
+  className="text-[#635D59] transition hover:text-[#302C28] dark:text-[#B1AAA4] dark:hover:text-white"
+>
+  Absensi
+</Link>
+
           </nav>
 
-          <div className="flex items-center gap-2">
+          {/* TEMA DAN PROFIL */}
+          <div className="flex shrink-0 items-center gap-2">
+
+            {/* TOMBOL TEMA */}
             <button
               type="button"
               onClick={toggleTheme}
-              aria-label="Ganti tema"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E3DAD3] bg-white text-lg dark:border-[#3D3833] dark:bg-[#24211E]"
+              aria-label={
+                isDark
+                  ? "Aktifkan mode terang"
+                  : "Aktifkan mode gelap"
+              }
+              aria-pressed={isDark}
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E3DAD3] bg-white transition hover:bg-[#F2E8DC] dark:border-[#3D3833] dark:bg-[#24211E] dark:hover:bg-[#34302C]"
             >
-              {isDark ? "☀️" : "🌙"}
+              {isDark ? (
+                <svg
+                  className="h-4 w-4 text-[#E5C370]"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                >
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+                </svg>
+              ) : (
+                <svg
+                  className="h-4 w-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                >
+                  <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                </svg>
+              )}
             </button>
+
+            {/* PROFIL */}
             <Link
-              href="/profil-magang"
-              className="flex items-center gap-2 rounded-full border border-[#E3DAD3] bg-white px-2 py-1.5 text-sm dark:border-[#3D3833] dark:bg-[#24211E]"
+              href="/profil-kerja"
+              className="flex items-center gap-2 rounded-full border border-[#E3DAD3] bg-white px-2.5 py-1.5 text-xs font-semibold transition hover:bg-[#F2E8DC] dark:border-[#3D3833] dark:bg-[#24211E] dark:hover:bg-[#34302C]"
             >
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#A85F46] text-xs font-bold text-white">
+              <span className="flex h-6 w-6 items-center justify-center overflow-hidden rounded-full bg-[#A85F46] text-white">
                 A
               </span>
-              <span className="hidden sm:inline">amarazoeya</span>
+
+              <span className="hidden sm:inline">
+                Profil
+              </span>
             </Link>
+
           </div>
         </div>
       </header>
 
       {/* MAIN */}
-      <main className="relative overflow-hidden">
-        <div className="pointer-events-none absolute -left-32 top-40 h-80 w-80 rounded-full border border-[#E3DAD3] opacity-50 dark:border-[#3D3833]" />
-        <div className="pointer-events-none absolute -right-40 top-96 h-96 w-96 rounded-full border border-[#E3DAD3] opacity-50 dark:border-[#3D3833]" />
+      <main className="mx-auto max-w-5xl px-5 py-10 md:px-8 md:py-14">
 
-        <section className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
-          <div className="grid items-start gap-8 lg:grid-cols-12">
-            {/* SIDEBAR */}
-            <aside className="flex flex-col gap-6 lg:col-span-4">
-              <div className={cardClass}>
-                <h2 className="mb-6 text-xl font-bold">Tahapan Pendaftaran</h2>
+        {/* JUDUL */}
+        <div className="mb-8">
+          <Link
+            href="/beranda"
+            className="text-sm font-medium text-[#A85F46] hover:underline"
+          >
+            ← Kembali ke Beranda
+          </Link>
 
-                <ol className="space-y-5">
-                  {[
-                    ["Login", "Masuk atau buat akun"],
-                    ["Daftar Kerja", "Pilih lowongan kerja"],
-                    ["Pengisian Data", "Lengkapi data diri dan dokumen"],
-                    ["Konfirmasi Admin", "Admin akan memverifikasi data"],
-                    ["Menunggu Status", "Pantau status pendaftaran"],
-                    ["Selesai", "Selamat! Lamaranmu siap diproses"],
-                  ].map(([title, description], index) => (
-                    <li
-                      key={title}
-                      className={`flex items-start gap-3 rounded-lg ${
-                        index === 2
-                          ? "border border-[#A85F46]/30 bg-[#F2E8DC] p-3 dark:bg-[#2C2824]"
-                          : ""
-                      }`}
-                    >
-                      <span
-                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold ${
-                          index < 2
-                            ? "bg-[#78845B] text-white dark:bg-[#8B9A6D]"
-                            : index === 2
-                              ? "bg-[#A85F46] text-white dark:bg-[#D97B5E]"
-                              : "bg-[#E9E1DB] text-[#635D59] dark:bg-[#34302C] dark:text-[#B1AAA4]"
-                        }`}
-                      >
-                        {index + 1}
-                      </span>
-                      <div>
-                        <p className="text-sm font-semibold">{title}</p>
-                        <p className={`mt-1 text-xs ${mutedText}`}>
-                          {description}
-                        </p>
-                      </div>
-                    </li>
-                  ))}
-                </ol>
-              </div>
+          <div className="mt-5">
+            <p className="mb-2 text-sm font-semibold uppercase tracking-[0.2em] text-[#78845B]">
+              Rumah Magang
+            </p>
 
-              <div className={cardClass}>
-                <h3 className="mb-2 font-bold">Butuh Bantuan?</h3>
-                <p className={`text-sm leading-6 ${mutedText}`}>
-                  Jika ada kendala saat pendaftaran, hubungi kami melalui WhatsApp.
-                </p>
-                <a
-                  href="https://wa.me/6285707210207"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-4 flex items-center justify-center gap-2 rounded-lg border border-[#E3DAD3] bg-[#F2E8DC] px-4 py-3 text-sm font-semibold hover:bg-[#E9E1DB] dark:border-[#3D3833] dark:bg-[#2C2824] dark:hover:bg-[#34302C]"
-                >
-                  <span>☎</span> Hubungi Kami
-                </a>
-              </div>
-            </aside>
+            <h1 className="text-3xl font-bold text-[#302C28] dark:text-[#F5F0EB] md:text-4xl">
+              Formulir Pendaftaran Kerja
+            </h1>
 
-            {/* FORM */}
-            <div className="lg:col-span-8">
-              <form
-                onSubmit={handleSubmit}
-                className={`${cardClass} flex flex-col gap-8 sm:p-8`}
-              >
-                <div className="flex flex-col justify-between gap-3 border-b border-[#E3DAD3] pb-5 dark:border-[#3D3833] sm:flex-row sm:items-center">
-                  <div>
-                    <h1 className="text-2xl font-bold">Form Pendaftaran Kerja</h1>
-                    <p className={`mt-2 text-sm ${mutedText}`}>
-                      Lengkapi data diri dan unggah dokumen yang diperlukan dengan benar.
-                    </p>
-                  </div>
-                  <span className="w-fit shrink-0 rounded-full bg-[#A85F46] px-4 py-2 text-xs font-semibold text-white dark:bg-[#D97B5E] dark:text-[#1A1816]">
-                    Langkah 3 dari 6
-                  </span>
-                </div>
-
-                {/* DATA DIRI */}
-                <section className="space-y-5">
-                  <h2 className="text-xl font-bold">Data Diri</h2>
-
-                  <div className="flex flex-col gap-4 rounded-xl border border-[#E3DAD3] bg-[#F2E8DC] p-4 dark:border-[#3D3833] dark:bg-[#2C2824] sm:flex-row sm:items-center">
-                    <button
-                      type="button"
-                      onClick={() => photoInputRef.current?.click()}
-                      className="relative flex h-28 w-24 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#E3DAD3] bg-[#BA1A1A] text-white"
-                    >
-                      {photoPreview ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
-                          src={photoPreview}
-                          alt="Preview foto formal"
-                          className="h-full w-full object-cover"
-                        />
-                      ) : (
-                        <span className="text-center text-xs font-semibold">
-                          <span className="block text-3xl">📷</span>
-                          FOTO 4x6
-                        </span>
-                      )}
-                    </button>
-
-                    <input
-                      ref={photoInputRef}
-                      type="file"
-                      accept="image/jpeg,image/png"
-                      className="hidden"
-                      onChange={handlePhotoChange}
-                    />
-
-                    <div className="min-w-0 flex-1">
-                      <p className="font-semibold">
-                        Foto Formal (Background Merah){" "}
-                        <span className="rounded-full bg-[#BA1A1A] px-2 py-1 text-xs text-white">
-                          Wajib
-                        </span>
-                      </p>
-                      <p className={`mt-2 text-sm leading-6 ${mutedText}`}>
-                        Format JPG/PNG maksimal 2 MB. Foto ini dapat digunakan sebagai foto profil setelah proses penyimpanan terhubung.
-                      </p>
-                      <div className="mt-3 flex flex-wrap items-center gap-3">
-                        <button
-                          type="button"
-                          onClick={() => photoInputRef.current?.click()}
-                          className="rounded-lg border border-[#E3DAD3] bg-white px-4 py-2 text-sm font-semibold dark:border-[#3D3833] dark:bg-[#24211E]"
-                        >
-                          ↑ Upload Foto
-                        </button>
-                        <span className={`text-xs ${mutedText}`}>
-                          {photo ? photo.name : "Belum ada foto dipilih"}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="grid gap-5 md:grid-cols-2">
-                    <div>
-                      <label className={labelClass}>1. Nama Lengkap</label>
-                      <input
-                        name="nama"
-                        value={form.nama}
-                        onChange={updateField}
-                        required
-                        placeholder="Masukkan nama lengkap"
-                        className={inputClass}
-                      />
-                    </div>
-
-                    <div>
-                      <label className={labelClass}>2. No. Identitas / NIK</label>
-                      <input
-                        name="nik"
-                        value={form.nik}
-                        onChange={(e) =>
-                          setForm((p) => ({
-                            ...p,
-                            nik: e.target.value.replace(/\D/g, "").slice(0, 16),
-                          }))
-                        }
-                        required
-                        inputMode="numeric"
-                        placeholder="16 digit NIK sesuai KTP"
-                        className={inputClass}
-                      />
-                    </div>
-
-                    <div>
-                      <label className={labelClass}>3. Tanggal Lahir</label>
-                      <input
-                        name="tanggalLahir"
-                        type="date"
-                        value={form.tanggalLahir}
-                        onChange={updateField}
-                        required
-                        className={inputClass}
-                      />
-                    </div>
-
-                    <div>
-                      <label className={labelClass}>4. Pilih Lowongan</label>
-                      <select
-                        name="lowongan"
-                        value={form.lowongan}
-                        onChange={updateField}
-                        required
-                        className={inputClass}
-                      >
-                        <option value="">Pilih lowongan kerja</option>
-                        {[
-                          "UI/UX Designer",
-                          "Frontend Developer",
-                          "Backend Developer",
-                          "Digital Marketing",
-                          "Admin & Operasional",
-                          "Data Analyst",
-                          "Content Creator",
-                        ].map((job) => (
-                          <option key={job} value={job}>{job}</option>
-                        ))}
-                      </select>
-                    </div>
-
-                    <div className="md:col-span-2">
-                      <label className={labelClass}>5. Pendidikan Terakhir</label>
-                      <select
-                        name="pendidikan"
-                        value={form.pendidikan}
-                        onChange={updateField}
-                        required
-                        className={inputClass}
-                      >
-                        <option value="">Pilih pendidikan terakhir</option>
-                        {["SMA / SMK", "D3", "D4 / S1", "S2", "S3"].map((item) => (
-                          <option key={item} value={item}>{item}</option>
-                        ))}
-                      </select>
-                    </div>
-
-                    <div>
-                      <label className={labelClass}>6. Jenis Kelamin</label>
-                      <select
-                        name="jenisKelamin"
-                        value={form.jenisKelamin}
-                        onChange={updateField}
-                        required
-                        className={inputClass}
-                      >
-                        <option value="">Pilih</option>
-                        <option value="Laki-laki">Laki-laki</option>
-                        <option value="Perempuan">Perempuan</option>
-                      </select>
-                    </div>
-
-                    <div>
-                      <label className={labelClass}>7. Usia</label>
-                      <input
-                        name="usia"
-                        type="number"
-                        min="17"
-                        max="65"
-                        value={form.usia}
-                        onChange={updateField}
-                        required
-                        placeholder="Contoh: 23"
-                        className={inputClass}
-                      />
-                    </div>
-
-                    <div>
-                      <label className={labelClass}>8. Domisili</label>
-                      <input
-                        name="domisili"
-                        value={form.domisili}
-                        onChange={updateField}
-                        required
-                        placeholder="Kota / Kabupaten saat ini"
-                        className={inputClass}
-                      />
-                    </div>
-
-                    <div>
-                      <label className={labelClass}>9. No. Telepon / HP</label>
-                      <input
-                        name="telepon"
-                        type="tel"
-                        value={form.telepon}
-                        onChange={updateField}
-                        required
-                        placeholder="08xxxxxxxxxx"
-                        className={inputClass}
-                      />
-                      <p className={`mt-1.5 text-xs ${mutedText}`}>
-                        Pastikan nomor yang kamu masukkan aktif (WhatsApp).
-                      </p>
-                    </div>
-                  </div>
-                </section>
-
-                {/* DOKUMEN */}
-                <section className="space-y-5 border-t border-[#E3DAD3] pt-7 dark:border-[#3D3833]">
-                  <div>
-                    <h2 className="text-xl font-bold">Unggah Dokumen</h2>
-                    <p className={`mt-2 text-sm ${mutedText}`}>
-                      Pastikan semua dokumen terbaca dengan jelas dalam format PDF maksimal 5 MB.
-                    </p>
-                  </div>
-
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    {documentFields.map((item) => (
-                      <label
-                        key={item.id}
-                        className="flex cursor-pointer flex-col gap-2 rounded-xl border border-dashed border-[#7C7671] bg-[#F2E8DC] p-4 transition hover:border-[#A85F46] hover:bg-[#E9E1DB] dark:border-[#96908A] dark:bg-[#2C2824] dark:hover:bg-[#34302C]"
-                      >
-                        <span className="text-sm font-semibold">{item.label}</span>
-                        <span className="text-xs font-medium text-[#A85F46] dark:text-[#D97B5E]">
-                          Klik untuk upload • PDF maks. 5 MB
-                        </span>
-                        <input
-                          type="file"
-                          accept="application/pdf,.pdf"
-                          className="sr-only"
-                          onChange={(e) => handleDocumentChange(item.id, e)}
-                        />
-                        <span className={`truncate text-xs ${mutedText}`}>
-                          {documents[item.id]?.name || "Belum ada file dipilih"}
-                        </span>
-                      </label>
-                    ))}
-                  </div>
-                </section>
-
-                {/* PESAN */}
-                {message && (
-                  <div
-                    role="alert"
-                    className="rounded-xl border border-[#A85F46]/30 bg-[#F2E8DC] p-4 text-sm leading-6 text-[#904C34] dark:bg-[#34302C] dark:text-[#EB9679]"
-                  >
-                    {message}
-                  </div>
-                )}
-
-                {/* ACTION */}
-                <div className="flex flex-col-reverse justify-between gap-3 border-t border-[#E3DAD3] pt-6 dark:border-[#3D3833] sm:flex-row">
-                  <Link
-                    href="/beranda"
-                    className="rounded-lg border border-[#E3DAD3] bg-[#F2E8DC] px-7 py-3 text-center text-sm font-semibold hover:bg-[#E9E1DB] dark:border-[#3D3833] dark:bg-[#2C2824] dark:hover:bg-[#34302C]"
-                  >
-                    Kembali
-                  </Link>
-
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="rounded-lg bg-[#A85F46] px-9 py-3 text-sm font-semibold text-white transition hover:bg-[#904C34] disabled:cursor-not-allowed disabled:opacity-60 dark:bg-[#D97B5E] dark:text-[#1A1816] dark:hover:bg-[#EB9679]"
-                  >
-                    {isSubmitting ? "Memeriksa..." : "Simpan"}
-                  </button>
-                </div>
-              </form>
-            </div>
+            <p className="mt-3 max-w-2xl text-sm leading-7 text-[#635D59] dark:text-[#B1AAA4]">
+              Lengkapi informasi diri dan dokumen persyaratan untuk
+              mengajukan pendaftaran kerja.
+            </p>
           </div>
-        </section>
+        </div>
+
+        <form onSubmit={handleSubmit} className="space-y-7">
+
+          {/* FOTO PROFIL */}
+          <section className="rounded-3xl border border-[#E3DAD3] bg-white p-6 shadow-sm dark:border-[#3D3833] dark:bg-[#24211E] md:p-8">
+
+            <div className="mb-6">
+              <h2 className="text-xl font-bold text-[#302C28] dark:text-[#F5F0EB]">
+                Foto Profil
+              </h2>
+
+              <p className="mt-1 text-sm text-[#635D59] dark:text-[#B1AAA4]">
+                Gunakan foto yang jelas dan terlihat profesional.
+              </p>
+            </div>
+
+            <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
+
+              <div className="flex h-28 w-28 items-center justify-center overflow-hidden rounded-full border-2 border-dashed border-[#DDBB69] bg-[#F6ECE0] dark:bg-[#2C2824]">
+                {photo ? (
+                  <img
+                    src={URL.createObjectURL(photo)}
+                    alt="Pratinjau foto profil"
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  <span className="text-4xl">👤</span>
+                )}
+              </div>
+
+              <div>
+                <input
+                  ref={photoInputRef}
+                  type="file"
+                  accept="image/png,image/jpeg"
+                  onChange={handlePhotoChange}
+                  className="hidden"
+                />
+
+                <button
+                  type="button"
+                  onClick={() => photoInputRef.current?.click()}
+                  className="rounded-xl bg-[#A85F46] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#904C34]"
+                >
+                  Pilih Foto
+                </button>
+
+                <p className="mt-2 text-xs text-[#635D59] dark:text-[#B1AAA4]">
+                  Format JPG atau PNG, maksimal 2 MB.
+                </p>
+
+                {photo && (
+                  <p className="mt-2 text-sm font-medium text-[#78845B]">
+                    {photo.name}
+                  </p>
+                )}
+              </div>
+            </div>
+          </section>
+
+          {/* DATA DIRI */}
+          <section className="rounded-3xl border border-[#E3DAD3] bg-white p-6 shadow-sm dark:border-[#3D3833] dark:bg-[#24211E] md:p-8">
+
+            <div className="mb-7">
+              <h2 className="text-xl font-bold text-[#302C28] dark:text-[#F5F0EB]">
+                Informasi Pribadi
+              </h2>
+
+              <p className="mt-1 text-sm text-[#635D59] dark:text-[#B1AAA4]">
+                Isi data sesuai identitas resmi.
+              </p>
+            </div>
+
+            <div className="grid gap-5 md:grid-cols-2">
+
+              <div className="md:col-span-2">
+                <label htmlFor="name" className={labelClass}>
+                  Nama Lengkap
+                </label>
+
+                <input
+                  id="name"
+                  name="name"
+                  value={form.name}
+                  onChange={handleChange}
+                  placeholder="Masukkan nama lengkap"
+                  className={inputClass}
+                  required
+                />
+              </div>
+
+              <div>
+                <label htmlFor="nik" className={labelClass}>
+                  Nomor Induk Kependudukan (NIK)
+                </label>
+
+                <input
+                  id="nik"
+                  name="nik"
+                  value={form.nik}
+                  onChange={handleChange}
+                  placeholder="16 digit NIK"
+                  inputMode="numeric"
+                  maxLength={16}
+                  pattern="[0-9]{16}"
+                  className={inputClass}
+                  required
+                />
+              </div>
+
+              <div>
+                <label htmlFor="birthDate" className={labelClass}>
+                  Tanggal Lahir
+                </label>
+
+                <input
+                  id="birthDate"
+                  name="birthDate"
+                  type="date"
+                  value={form.birthDate}
+                  onChange={handleChange}
+                  className={inputClass}
+                  required
+                />
+              </div>
+
+              <div>
+                <label htmlFor="gender" className={labelClass}>
+                  Jenis Kelamin
+                </label>
+
+                <select
+                  id="gender"
+                  name="gender"
+                  value={form.gender}
+                  onChange={handleChange}
+                  className={inputClass}
+                  required
+                >
+                  <option value="">Pilih jenis kelamin</option>
+                  <option value="Laki-laki">Laki-laki</option>
+                  <option value="Perempuan">Perempuan</option>
+                </select>
+              </div>
+
+              <div>
+                <label htmlFor="age" className={labelClass}>
+                  Usia
+                </label>
+
+                <input
+                  id="age"
+                  name="age"
+                  type="number"
+                  min="15"
+                  max="70"
+                  value={form.age}
+                  onChange={handleChange}
+                  placeholder="Masukkan usia"
+                  className={inputClass}
+                  required
+                />
+              </div>
+
+              <div>
+                <label htmlFor="education" className={labelClass}>
+                  Pendidikan Terakhir
+                </label>
+
+                <select
+                  id="education"
+                  name="education"
+                  value={form.education}
+                  onChange={handleChange}
+                  className={inputClass}
+                  required
+                >
+                  <option value="">Pilih pendidikan</option>
+                  <option value="SMP">SMP</option>
+                  <option value="SMA/SMK">SMA/SMK</option>
+                  <option value="D1">D1</option>
+                  <option value="D2">D2</option>
+                  <option value="D3">D3</option>
+                  <option value="D4/S1">D4/S1</option>
+                  <option value="S2">S2</option>
+                  <option value="S3">S3</option>
+                </select>
+              </div>
+
+              <div>
+                <label htmlFor="phone" className={labelClass}>
+                  Nomor Telepon / WhatsApp
+                </label>
+
+                <input
+                  id="phone"
+                  name="phone"
+                  type="tel"
+                  value={form.phone}
+                  onChange={handleChange}
+                  placeholder="Contoh: 081234567890"
+                  className={inputClass}
+                  required
+                />
+              </div>
+
+              <div className="md:col-span-2">
+                <label htmlFor="domicile" className={labelClass}>
+                  Alamat Domisili
+                </label>
+
+                <textarea
+                  id="domicile"
+                  name="domicile"
+                  value={form.domicile}
+                  onChange={(event) =>
+                    setForm((previous) => ({
+                      ...previous,
+                      domicile: event.target.value,
+                    }))
+                  }
+                  rows={3}
+                  placeholder="Masukkan alamat domisili saat ini"
+                  className={inputClass}
+                  required
+                />
+              </div>
+
+            </div>
+          </section>
+
+          {/* INFORMASI PEKERJAAN */}
+          <section className="rounded-3xl border border-[#E3DAD3] bg-white p-6 shadow-sm dark:border-[#3D3833] dark:bg-[#24211E] md:p-8">
+
+            <div className="mb-7">
+              <h2 className="text-xl font-bold text-[#302C28] dark:text-[#F5F0EB]">
+                Informasi Pekerjaan
+              </h2>
+
+              <p className="mt-1 text-sm text-[#635D59] dark:text-[#B1AAA4]">
+                Pilih posisi pekerjaan yang ingin dilamar.
+              </p>
+            </div>
+
+            <div>
+              <label htmlFor="vacancy" className={labelClass}>
+                Posisi / Lowongan Pekerjaan
+              </label>
+
+              <select
+                id="vacancy"
+                name="vacancy"
+                value={form.vacancy}
+                onChange={handleChange}
+                className={inputClass}
+                required
+              >
+                <option value="">Pilih posisi pekerjaan</option>
+                <option value="UI/UX Designer">UI/UX Designer</option>
+                <option value="Graphic Designer">Graphic Designer</option>
+                <option value="Web Developer">Web Developer</option>
+                <option value="Frontend Developer">Frontend Developer</option>
+                <option value="Backend Developer">Backend Developer</option>
+                <option value="Digital Marketing">Digital Marketing</option>
+                <option value="Administrasi">Administrasi</option>
+                <option value="Customer Service">Customer Service</option>
+                <option value="Lainnya">Lainnya</option>
+              </select>
+            </div>
+          </section>
+
+          {/* DOKUMEN */}
+          <section className="rounded-3xl border border-[#E3DAD3] bg-white p-6 shadow-sm dark:border-[#3D3833] dark:bg-[#24211E] md:p-8">
+
+            <div className="mb-7">
+              <h2 className="text-xl font-bold text-[#302C28] dark:text-[#F5F0EB]">
+                Dokumen Persyaratan
+              </h2>
+
+              <p className="mt-1 text-sm text-[#635D59] dark:text-[#B1AAA4]">
+                Pastikan dokumen terbaca dengan jelas.
+              </p>
+            </div>
+
+            <div className="space-y-5">
+              {documentFields.map((item) => (
+                <div
+                  key={item.id}
+                  className="rounded-2xl border border-[#E3DAD3] bg-[#F6ECE0]/50 p-5 dark:border-[#3D3833] dark:bg-[#2C2824]"
+                >
+                  <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+
+                    <div>
+                      <h3 className="font-semibold text-[#302C28] dark:text-[#F5F0EB]">
+                        {item.title}
+                      </h3>
+
+                      <p className="mt-1 text-sm text-[#635D59] dark:text-[#B1AAA4]">
+                        {item.description}
+                      </p>
+
+                      <p className="mt-2 text-xs text-[#A85F46] dark:text-[#D97B5E]">
+                        PDF, maksimal 5 MB
+                      </p>
+
+                      {documents[item.id] && (
+                        <p className="mt-2 break-all text-sm font-medium text-[#78845B]">
+                          ✓ {documents[item.id]?.name}
+                        </p>
+                      )}
+                    </div>
+
+                    <label className="inline-flex shrink-0 cursor-pointer items-center justify-center rounded-xl border border-[#A85F46] px-5 py-3 text-sm font-semibold text-[#A85F46] transition hover:bg-[#A85F46] hover:text-white dark:border-[#D97B5E] dark:text-[#D97B5E] dark:hover:bg-[#D97B5E] dark:hover:text-[#1A1816]">
+                      Unggah Dokumen
+
+                      <input
+                        type="file"
+                        accept=".pdf,application/pdf"
+                        className="hidden"
+                        onChange={(event) =>
+                          handleDocumentChange(event, item.id)
+                        }
+                      />
+                    </label>
+
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* PESAN */}
+          {message && (
+            <div
+              role="status"
+              className="rounded-xl border border-[#DDBB69] bg-[#DDBB69]/20 p-4 text-sm leading-6 text-[#302C28] dark:text-[#F5F0EB]"
+            >
+              {message}
+            </div>
+          )}
+
+          {/* TOMBOL SUBMIT */}
+          <div className="flex flex-col-reverse justify-between gap-4 sm:flex-row sm:items-center">
+
+            <Link
+              href="/beranda"
+              className="text-center text-sm font-semibold text-[#635D59] transition hover:text-[#A85F46] dark:text-[#B1AAA4]"
+            >
+              Batal
+            </Link>
+
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className="rounded-xl bg-[#A85F46] px-8 py-4 text-sm font-bold text-white shadow-sm transition hover:bg-[#904C34] disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {isSubmitting
+                ? "Memeriksa Data..."
+                : "Kirim Pendaftaran →"}
+            </button>
+
+          </div>
+        </form>
       </main>
 
       {/* FOOTER */}
-      <footer
-        id="kontak"
-        className="border-t border-[#E3DAD3] bg-[#F2E8DC] dark:border-[#3D3833] dark:bg-[#2C2824]"
-      >
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-          <div className="grid gap-9 border-b border-[#E3DAD3] pb-10 dark:border-[#3D3833] md:grid-cols-12">
-            <div className="space-y-4 md:col-span-4">
-              <div className="flex items-center gap-2">
-                <Image
-                  src="/images/logo-galeri-magang.png"
-                  alt="Logo Rumah Magang"
-                  width={36}
-                  height={36}
-                  className="h-9 w-9 object-contain"
-                />
-                <span className="font-bold">Rumah Magang</span>
-              </div>
-              <p className={`text-sm leading-6 ${mutedText}`}>
-                Menghubungkanmu dengan program magang berkualitas, lowongan kerja terkurasi, mentor berpengalaman, dan komunitas yang mendukung pertumbuhanmu.
-              </p>
-            </div>
+      <footer className="mt-12 border-t border-[#E3DAD3] bg-[#F0E2D5] dark:border-[#3D3833] dark:bg-[#24211E]">
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-8 text-center md:flex-row md:items-center md:justify-between md:px-8 md:text-left">
 
-            <div className="md:col-span-2">
-              <h3 className="mb-4 font-bold">Tautan</h3>
-              <ul className={`space-y-3 text-sm ${mutedText}`}>
-                <li><Link href="/beranda">Beranda</Link></li>
-                <li><Link href="/beranda#tahapan">Tentang</Link></li>
-                <li><Link href="/beranda">Program</Link></li>
-                <li><a href="#kontak">Event</a></li>
-                <li><a href="#kontak">FAQ</a></li>
-              </ul>
-            </div>
+          <p className="text-sm font-semibold text-[#A85F46] dark:text-[#D97B5E]">
+            Galeri Magang — Rumah Magang
+          </p>
 
-            <div className="md:col-span-2">
-              <h3 className="mb-4 font-bold">Layanan</h3>
-              <ul className={`space-y-3 text-sm ${mutedText}`}>
-                <li><Link href="/daftar-magang">Daftar Magang</Link></li>
-                <li><Link href="/daftar-kerja">Daftar Kerja</Link></li>
-                <li><Link href="/beranda">Keunggulan</Link></li>
-                <li><Link href="/beranda">Testimoni</Link></li>
-                <li><Link href="/beranda">Alumni</Link></li>
-              </ul>
-            </div>
+          <p className="text-xs text-[#635D59] dark:text-[#B1AAA4]">
+            © 2026 Galeri Magang. Semua hak dilindungi.
+          </p>
 
-            <div className="space-y-3 md:col-span-4">
-              <h3 className="font-bold">Kontak</h3>
-              <p className={`text-sm ${mutedText}`}>+62 857-0721-0207</p>
-              <p className={`text-sm ${mutedText}`}>rumahmagangcorp@gmail.com</p>
-              <p className={`text-sm leading-6 ${mutedText}`}>
-                Trillium Office & Residence, Lantai 2, Jl. Pemuda No. 108–116, Kecamatan Genteng, Surabaya, Jawa Timur 60271
-              </p>
-              <a
-                href="https://www.google.com/maps/search/?api=1&query=Trillium+Office+Residence+Surabaya"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-block text-sm font-semibold text-[#A85F46] hover:underline dark:text-[#D97B5E]"
-              >
-                Lokasi Kami →
-              </a>
-            </div>
-          </div>
-
-          <div className="flex flex-col items-center justify-between gap-4 pt-7 text-center sm:flex-row sm:text-left">
-            <span className={`text-xs ${mutedText}`}>
-              © 2026 Rumah Magang. Semua hak dilindungi.
-            </span>
-            <div className={`flex gap-6 text-xs ${mutedText}`}>
-              <a href="#kontak">Kebijakan Privasi</a>
-              <a href="#kontak">Syarat & Ketentuan</a>
-            </div>
-          </div>
         </div>
       </footer>
     </div>

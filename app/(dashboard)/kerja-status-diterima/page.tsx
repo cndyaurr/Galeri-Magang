@@ -167,7 +167,7 @@ export default function KerjaStatusPendaftaranPage() {
             </button>
 
             <Link
-              href="/profil"
+              href="/profil-kerja"
               className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant"
             >
               <span className="w-6 h-6 rounded-full bg-error text-white flex items-center justify-center">

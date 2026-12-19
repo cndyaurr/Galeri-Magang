@@ -212,11 +212,11 @@ export default function KerjaStatusPendaftaranPage() {
             </Link>
 
             <Link
-              href="/absensi"
-              className="text-sm font-medium text-[#635D59] transition hover:text-[#302C28] dark:text-[#B1AAA4] dark:hover:text-white"
-            >
-              Absensi
-            </Link>
+  href="/kerja-absensi"
+  className="text-sm font-medium text-[#635D59] transition hover:text-[#302C28] dark:text-[#B1AAA4] dark:hover:text-white"
+>
+  Absensi
+</Link>
           </nav>
 
           <div className="flex shrink-0 items-center gap-2">
@@ -233,7 +233,7 @@ export default function KerjaStatusPendaftaranPage() {
             </button>
 
             <Link
-              href="/profil"
+              href="/profil-kerja"
               className="inline-flex items-center gap-2 rounded-full border border-[#E3DAD3] bg-white px-2.5 py-1.5 transition hover:bg-[#F2E8DC] dark:border-[#3D3833] dark:bg-[#24211E] dark:hover:bg-[#34302C]"
             >
               <span className="flex h-6 w-6 items-center justify-center overflow-hidden rounded-full bg-[#BA1A1A] text-white">

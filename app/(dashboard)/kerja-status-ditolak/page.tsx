@@ -109,7 +109,7 @@ export default function KerjaStatusDitolakPage() {
               {dark ? "☀️" : "🌙"}
             </button>
 
-            <Link href="/profil" className="flex items-center gap-2 px-2.5 py-1.5 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container">
+            <Link href="/profil-kerja" className="flex items-center gap-2 px-2.5 py-1.5 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container">
               <span className="w-6 h-6 rounded-full bg-error text-white flex items-center justify-center text-xs">
                 A
               </span>

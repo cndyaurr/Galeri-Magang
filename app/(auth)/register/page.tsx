@@ -159,7 +159,7 @@ export default function RegisterPage() {
     localStorage.setItem("rumah-magang-theme", nextTheme ? "dark" : "light");
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setFeedback("");
 
@@ -188,9 +188,37 @@ export default function RegisterPage() {
     }
 
     setFeedbackType("success");
-    setFeedback(
-      "Validasi berhasil. Form sudah siap, tetapi pendaftaran akun belum terhubung ke server."
-    );
+    setFeedback("Sedang membuat akun...");
+
+    try {
+      const response = await fetch("/api/auth/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fullName: fullName.trim(),
+          email: email.trim(),
+          password,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        setFeedbackType("error");
+        setFeedback(data.message || "Pendaftaran gagal.");
+        return;
+      }
+
+      setFeedbackType("success");
+      setFeedback("Akun berhasil dibuat. Mengalihkan ke halaman login...");
+
+      window.setTimeout(() => {
+        window.location.assign("/login");
+      }, 1200);
+    } catch {
+      setFeedbackType("error");
+      setFeedback("Tidak dapat terhubung ke server. Coba lagi.");
+    }
   }
 
   return (

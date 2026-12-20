@@ -181,6 +181,22 @@ export default function BerandaPage() {
   const [requirementTab, setRequirementTab] =
     useState<RequirementType>("magang");
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [userName, setUserName] = useState("Pengguna");
+
+  useEffect(() => {
+    async function loadUser() {
+      try {
+        const response = await fetch("/api/auth/me");
+        if (!response.ok) return;
+        const data = await response.json();
+        if (data.user?.name) setUserName(data.user.name);
+      } catch (error) {
+        console.error("Gagal mengambil data pengguna:", error);
+      }
+    }
+    loadUser();
+  }, []);
+
 
   const dropdownRef = useRef<HTMLDivElement>(null);
 
@@ -352,7 +368,7 @@ export default function BerandaPage() {
                 A
               </span>
               <span className="hidden text-sm font-medium sm:inline">
-                amarazoeya
+                {userName.toLowerCase().replace(/\s+/g, "")}
               </span>
             </Link>
           </div>
@@ -376,7 +392,7 @@ export default function BerandaPage() {
                 <h1 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl lg:text-[40px]">
                   Halo,{" "}
                   <span className="text-[#A85F46] dark:text-[#D97B5E]">
-                    amarazoeya
+                    {userName}
                   </span>
                   !
                 </h1>

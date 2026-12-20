@@ -30,7 +30,7 @@ export default function LoginPage() {
     localStorage.setItem("rumah-magang-theme", nextTheme ? "dark" : "light");
   };
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     if (!email.trim() || !password) {
@@ -46,7 +46,36 @@ export default function LoginPage() {
     }
 
     setFeedbackType("info");
-    setFeedback(`Form berhasil divalidasi untuk ${email}. Fitur login perlu dihubungkan ke API autentikasi.`);
+    setFeedback("Sedang memproses login...");
+
+    try {
+      const response = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: email.trim(),
+          password,
+          remember,
+          next: new URLSearchParams(window.location.search).get("next") ?? undefined,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        setFeedbackType("error");
+        setFeedback(data.message || "Login gagal.");
+        return;
+      }
+
+      setFeedbackType("success");
+      setFeedback("Login berhasil. Mengalihkan halaman...");
+
+      window.location.assign(data.redirectTo);
+    } catch {
+      setFeedbackType("error");
+      setFeedback("Tidak dapat terhubung ke server. Coba lagi.");
+    }
   };
 
   const handleGoogleLogin = () => {

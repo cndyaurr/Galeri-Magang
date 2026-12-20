@@ -10,6 +10,24 @@ export default function DashboardMagangPage() {
   const [fotoAbsen, setFotoAbsen] = useState<File | null>(null);
   const [fotoError, setFotoError] = useState("");
   const [absenStatus, setAbsenStatus] = useState(false);
+  const [userName, setUserName] = useState("Pengguna");
+
+  useEffect(() => {
+    async function loadUser() {
+      try {
+        const response = await fetch("/api/auth/me");
+        if (!response.ok) return;
+
+        const data = await response.json();
+        if (data.user?.name) setUserName(data.user.name);
+      } catch (error) {
+        console.error("Gagal mengambil data pengguna:", error);
+      }
+    }
+
+    loadUser();
+  }, []);
+
 const [showLoaMessage, setShowLoaMessage] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -147,7 +165,7 @@ const [showLoaMessage, setShowLoaMessage] = useState(false);
                 A
               </span>
               <span className={`hidden sm:inline text-sm ${heading}`}>
-                amarazoeya
+                {userName.toLowerCase().replace(/\s+/g, "")}
               </span>
             </Link>
           </div>
@@ -194,7 +212,7 @@ const [showLoaMessage, setShowLoaMessage] = useState(false);
                   </div>
                   <div className="min-w-0">
                     <h2 className={`font-semibold truncate ${heading}`}>
-                      Amara Zoeya Putri
+                      {userName}
                     </h2>
                     <p className={`text-xs ${muted}`}>#RM-2026-0418</p>
                   </div>
@@ -256,7 +274,7 @@ const [showLoaMessage, setShowLoaMessage] = useState(false);
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <SummaryTile
                     label="Nama Peserta"
-                    value="Amara Zoeya Putri"
+                    value={userName}
                     description="Divisi UI/UX Design"
                   />
                   <SummaryTile

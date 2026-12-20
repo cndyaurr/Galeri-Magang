@@ -69,6 +69,23 @@ export default function ProfilPage() {
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
 
+  async function handleLogout() {
+    try {
+      const response = await fetch("/api/auth/logout", {
+        method: "POST",
+      });
+
+      if (!response.ok) {
+        throw new Error("Logout gagal.");
+      }
+
+      window.location.assign("/login");
+    } catch (error) {
+      console.error("LOGOUT ERROR:", error);
+      window.alert("Tidak dapat logout. Silakan coba kembali.");
+    }
+  }
+
   useEffect(() => {
     const saved = localStorage.getItem("rumah-magang-theme");
     setDark(saved === "dark");
@@ -298,8 +315,7 @@ export default function ProfilPage() {
                   Ganti Password
                 </button>
 
-                <Link
-                  href="/login"
+                <button type="button" onClick={handleLogout}
                   className="w-full flex items-center gap-3 px-4 py-3 rounded-lg bg-light-surface-container-low hover:bg-error/10 dark:bg-dark-surface-container-low dark:hover:bg-error/20 border border-light-outline-variant dark:border-dark-outline-variant text-error dark:text-red-300 text-sm font-medium transition-colors"
                 >
                   <svg
@@ -314,7 +330,7 @@ export default function ProfilPage() {
                     <line x1="21" x2="9" y1="12" y2="12" />
                   </svg>
                   Keluar
-                </Link>
+                </button>
               </div>
             </aside>
 

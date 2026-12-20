@@ -406,7 +406,7 @@ function Hero() {
             <div className="about-photo-card">
               <div className="about-photo-wrap">
                 <img
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmrKRpovZZ1qdaapibdYRxGAKqSBqtn0WqnCmNKpe2iHTRcs0fXqhj5ZwAzuCeKo-eVMazxGqY77QSfIsB5qzo8mDQD3EKDwQTieKpb7_7sOTxEocgJx7d3bEEXvKTqejgeQtte5aXIZCp7FpIZIgM4G7K_0x1mnMmdJgKBXRkGBajoRvJWAcyhgbMCPapK6ofLdNsh5s9P6hQCMRjcbqk--89Ng7UYiBOgKUup4ra"
+                  src="/images/stitch/e3de0da58e.jpg"
                   alt="Peserta magang berdiskusi dengan mentor di kantor"
                 />
                 <span className="about-photo-tag">Budaya Edukatif &amp; Suportif</span>

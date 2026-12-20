@@ -328,7 +328,7 @@ export default function HomeSections() {
               <div className="lg:col-span-5 order-2 lg:order-1 flex flex-col gap-6">
                 <div className="relative rounded-3xl overflow-hidden shadow-xl bg-surface p-3 border border-outline-variant/30 group">
                   <div className="aspect-[4/3] rounded-2xl overflow-hidden relative">
-                    <img className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Indonesian female intern reviewing company reports and market dashboards on laptop beside smiling senior advisor in contemporary open office, warm terracotta tones and lush indoor office greenery" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmrKRpovZZ1qdaapibdYRxGAKqSBqtn0WqnCmNKpe2iHTRcs0fXqhj5ZwAzuCeKo-eVMazxGqY77QSfIsB5qzo8mDQD3EKDwQTieKpb7_7sOTxEocgJx7d3bEEXvKTqejgeQtte5aXIZCp7FpIZIgM4G7K_0x1mnMmdJgKBXRkGBajoRvJWAcyhgbMCPapK6ofLdNsh5s9P6hQCMRjcbqk--89Ng7UYiBOgKUup4ra" />
+                    <img className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Indonesian female intern reviewing company reports and market dashboards on laptop beside smiling senior advisor in contemporary open office, warm terracotta tones and lush indoor office greenery" src="/images/stitch/e3de0da58e.jpg" />
                     <div className="absolute inset-0 bg-primary/10 mix-blend-multiply" />
                     <div className="absolute top-3 left-3 bg-surface/90 backdrop-blur-md px-3 py-1 rounded-full text-[11px] font-bold text-secondary flex items-center gap-1.5 shadow-xs">
                       <span className="material-symbols-outlined text-[14px]">
@@ -1181,7 +1181,7 @@ export default function HomeSections() {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
               <div className="gm-keep md:col-span-7 rounded-3xl overflow-hidden shadow-2xl group relative aspect-[16/10] bg-inverse-surface border border-white/10">
-                <img className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 brightness-95 group-hover:brightness-100" data-alt="Interactive professional business mentoring workshop in a contemporary boardroom, diverse Indonesian university interns actively participating and listening to branch manager presentation, bright natural daylight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcF371j3GHGhLQrv4czKnuJSGqAx9V7MckUMeAaxJlb46CgNC8PZyQ0kifKLFKtwwh92Il_wR4hiP9rEZs39e9Ba1ct7-t3dbJom0EVJ6mhe-puO238KAbZ-xQ7d_1Xrfqc4c4eYSua468r8DdoU55RUehGO9ZmqsLCERLFbjj-Z974aVON53NiY5wcBMIcsypsEeFAvDCRHu3zYKVc_hjXdEwGPww-Mr9kVrqtGCK" />
+                <img className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 brightness-95 group-hover:brightness-100" data-alt="Interactive professional business mentoring workshop in a contemporary boardroom, diverse Indonesian university interns actively participating and listening to branch manager presentation, bright natural daylight" src="/images/stitch/9c9f091ffb.jpg" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent flex flex-col justify-end p-6 lg:p-8">
                   <span className="font-label-sm text-label-sm uppercase tracking-wider text-primary-fixed font-bold mb-1">
                     {"Executive Mentoring Room"}
@@ -1192,7 +1192,7 @@ export default function HomeSections() {
                 </div>
               </div>
               <div className="gm-keep md:col-span-5 rounded-3xl overflow-hidden shadow-2xl group relative aspect-[4/5] bg-inverse-surface border border-white/10">
-                <img className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 brightness-95 group-hover:brightness-100" data-alt="Confident young Indonesian female intern delivering a strategy pitch presentation in front of an analytical projection screen in a modern conference room, warm professional ambient light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDHlBQuFfsSyWF7XlfCdBcXWoOQh2F4LctvrM_kHT_kPHahBHIkX75CKHpOD-hlmLvqBtcfCNK0lTzSxMmgn3FtHAVSOrMKMSqYeJ8J4ajHLeMrrjlhROr7B5jsFleXF0Z6fL0JbUFowvC11ik7qW2pdTMLkTI-VSLUMEuMkVJ_dL8kxhDILnLf2iO4ZiRve6SHHU0FcNWR7BuRyi3lGIwKJmhM4RJcm7b0eSpPTXN" />
+                <img className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 brightness-95 group-hover:brightness-100" data-alt="Confident young Indonesian female intern delivering a strategy pitch presentation in front of an analytical projection screen in a modern conference room, warm professional ambient light" src="/images/stitch/7a57c08841.jpg" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent flex flex-col justify-end p-6 lg:p-8">
                   <span className="font-label-sm text-label-sm uppercase tracking-wider text-secondary-fixed font-bold mb-1">
                     {"Leadership Showcase"}
@@ -1203,7 +1203,7 @@ export default function HomeSections() {
                 </div>
               </div>
               <div className="gm-keep md:col-span-4 rounded-3xl overflow-hidden shadow-xl group relative aspect-[4/3] bg-inverse-surface border border-white/10">
-                <img className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 brightness-95 group-hover:brightness-100" data-alt="Small group of smiling creative interns brainstorming with sticky notes on glass wall in an open office studio, warm terracotta decor, dynamic collaborative energy" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDx4QXiS2elXJNt-7a9v4iis9qMnlKOOGLjOH8XwX9CEHqioJGS56BGVUbostQOwa1SMmyFPBXMuDR1bteTVPtn7FFE9hqBinSdWmB9AbfuwwRH2-Tz9mMOMNR7AS6HZ7QWkEHD7aK7Vt5O01r2BNs98Ntrl-PpsaT0XApNY77DwEyMMvpDCxCU8XTJ3KUC_q5bKr_uBcbs2yY8W0R2oVudRF4LGTzcycDyTeMyWLWX" />
+                <img className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 brightness-95 group-hover:brightness-100" data-alt="Small group of smiling creative interns brainstorming with sticky notes on glass wall in an open office studio, warm terracotta decor, dynamic collaborative energy" src="/images/stitch/14ba7759f2.jpg" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent flex flex-col justify-end p-5">
                   <h4 className="font-label-md text-label-md font-bold text-surface">
                     {"Brainstorming Tim Riset Digital"}
@@ -1211,7 +1211,7 @@ export default function HomeSections() {
                 </div>
               </div>
               <div className="gm-keep md:col-span-4 rounded-3xl overflow-hidden shadow-xl group relative aspect-[4/3] bg-inverse-surface border border-white/10">
-                <img className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 brightness-95 group-hover:brightness-100" data-alt="Two Indonesian vocational SMK high school interns wearing badges discussing technical assignments on desktop monitors with mentor assistance, modern clean office setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9C5Dy01Y1j8PS0aZLGPfIIKpEO9B8mXKyXoQ7xgLWL2lxS_Sr8At6gsGTdAZoCaWiHfRu5ocEAlqQx17sJ-wVVqKhfI31ZsyAkiobZxjXISVCYqzbZwVcJKbxpo9e3oKYwn_WsIAgLht7tL7zP1bkrqx_MEGSNPs67-liVBERNjR56NwteivmMUDTSWCu1K-wIV_DIvoLcGkmKDIF3tGSInKLtJ53ofoSWP6yihG4" />
+                <img className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 brightness-95 group-hover:brightness-100" data-alt="Two Indonesian vocational SMK high school interns wearing badges discussing technical assignments on desktop monitors with mentor assistance, modern clean office setting" src="/images/stitch/ab91161feb.jpg" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent flex flex-col justify-end p-5">
                   <h4 className="font-label-md text-label-md font-bold text-surface">
                     {"Praktikum Administrasi & Data Operasional"}
@@ -1219,7 +1219,7 @@ export default function HomeSections() {
                 </div>
               </div>
               <div className="gm-keep md:col-span-4 rounded-3xl overflow-hidden shadow-xl group relative aspect-[4/3] bg-inverse-surface border border-white/10">
-                <img className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 brightness-95 group-hover:brightness-100" data-alt="Joyful graduation ceremony moment for internship cohort holding official certified certificates together with branch directors in celebration, corporate banners in background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD23WYES85m9FR2BPYrCbWHA_D1eZn_--Ol5U_frrrm9t98Iqb9IYIh29nIbpLaEmda_zDfBpFK-2jEY_TXs3OoLWm_6eNZAXXGkjrIO3nO2FjKz0TI9oJVWlYkXL5TPeeY_raKeMgJoLkSDQupUY16u8mvKba44_LtZtSr58m3trKYdOrMfqwfK0YwgMdPw99Uk2yD1L-Q20OYlEW_jo13xIBspj8-BHGTNdjyjqdr" />
+                <img className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 brightness-95 group-hover:brightness-100" data-alt="Joyful graduation ceremony moment for internship cohort holding official certified certificates together with branch directors in celebration, corporate banners in background" src="/images/stitch/16cc9e3a2d.jpg" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent flex flex-col justify-end p-5">
                   <h4 className="font-label-md text-label-md font-bold text-surface">
                     {"Graduation Cohort & Sertifikasi Resmi"}
@@ -1282,7 +1282,7 @@ export default function HomeSections() {
                 </div>
                 <div className="flex items-center gap-4 pt-6 border-t border-on-secondary/20 relative z-10">
                   <div className="w-14 h-14 rounded-full overflow-hidden shadow-md bg-surface shrink-0 ring-2 ring-tertiary-fixed">
-                    <img className="w-full h-full object-cover" data-alt="Portrait photo of a smiling confident Indonesian female university graduate student wearing a modest smart blazer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZvBYpyaR3GR2vS5wXe1kl529dSvzdj82r7-NgnACpgFXGeexRVDaQbV9q5wxx42HKKP1p8TNyYMRQrAdAPcBHw5Z4bFDXh7HfhLfkByWNwcqM6tFxL6v-DlUWW4LVJt3ekedEfxEg56tIEE32tdVx9VPN3cqbzxkBM7_xJysh3GhsTaTrfluAxbEp-SkwDh_n5ZEGA0bzGJ2nQkZNoW1PwNHNDRUQGflyoIk5eIdx" />
+                    <img className="w-full h-full object-cover" data-alt="Portrait photo of a smiling confident Indonesian female university graduate student wearing a modest smart blazer" src="/images/stitch/a22e223d78.jpg" />
                   </div>
                   <div>
                     <h4 className="font-title-md text-title-md font-bold text-surface">
@@ -1311,7 +1311,7 @@ export default function HomeSections() {
                 </div>
                 <div className="flex items-center gap-4 pt-6 border-t border-surface-container">
                   <div className="w-12 h-12 rounded-full overflow-hidden shadow-xs bg-surface shrink-0 ring-2 ring-secondary-fixed">
-                    <img className="w-full h-full object-cover" data-alt="Portrait photo of an ambitious young Indonesian male high school student smiling warmly in neat attire" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOpKv1DaiUgTMLP4bL2MZb9FZ7hyQ4eTgv5UwTFXhkw3I7HvGOOJ2rDGTITr6-E7EV58teeoMWRc85q9drapeAKacykYHWNddAVnWbfWr_iy3P7TVo0XiphVPQEmjxQCtVPJu3om6_WqCulRtZ3ykSIy8g02-gl0lpGPsCfaqOXuh11iyFYxx5xZe4ot0BJ0-nWt2li007HJnQ7LfNRSMyz8DFVgjQFCHr4n2mx85S" />
+                    <img className="w-full h-full object-cover" data-alt="Portrait photo of an ambitious young Indonesian male high school student smiling warmly in neat attire" src="/images/stitch/644d54911f.jpg" />
                   </div>
                   <div>
                     <h4 className="font-title-md text-title-md font-bold text-on-surface">

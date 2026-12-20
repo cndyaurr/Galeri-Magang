@@ -16,7 +16,7 @@ export default function TentangContent() {
           <section className="relative w-full overflow-hidden px-6 lg:px-12 pt-8 pb-20 bg-surface">
             <div className="absolute inset-0 pointer-events-none overflow-hidden -z-0 select-none">
               <div className="absolute right-0 top-0 bottom-0 w-full overflow-hidden">
-                <img className="w-full h-full object-cover object-center filter contrast-105 brightness-110" data-alt="Two Indonesian young female interns working warmly together at a modern wooden table in a creative sunlit office, one pointing at laptop screen showing charts while the other takes notes with a bright friendly smile, terracotta tones, natural ambient light, indoor green potted plants, warm editorial aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZmG2knSpbIPPjiveBszOukWFE_JK7OApEKj-CamwZ4BfXKiM4QNw4Jw441PlXCt4U5bN7DuyT802MyraOkw4djxDMqGVWiWbWilOrnjimTz3a5HYfI036o6dRZklwbTlp9tPlYethqBIeFTeh6dKi8GO_zveL9JlSHGBeamUE5MhwtVUaA1ncxyj2YJY9kWQX62bYjKmBnwOFnfjGEV72s11bF25A8qKSTgCP9fgM" />
+                <img className="w-full h-full object-cover object-center filter contrast-105 brightness-110" data-alt="Two Indonesian young female interns working warmly together at a modern wooden table in a creative sunlit office, one pointing at laptop screen showing charts while the other takes notes with a bright friendly smile, terracotta tones, natural ambient light, indoor green potted plants, warm editorial aesthetic" src="/images/stitch/9c132da263.jpg" />
                 <div className="absolute inset-0 bg-gradient-to-r from-surface to-transparent" />
                 <div className="absolute bottom-8 right-12 hidden lg:flex items-center gap-3 p-3 bg-surface/90 backdrop-blur-md rounded-xl border border-outline-variant/60 shadow-md">
                   <div className="flex items-center gap-2.5">
@@ -613,7 +613,7 @@ export default function TentangContent() {
                     </h2>
                   </div>
                   <div className="rounded-2xl overflow-hidden shadow-lg aspect-[4/3] relative">
-                    <img className="w-full h-full object-cover" data-alt="Indonesian vocational high school student in bright blue work uniform standing proudly beside a smiling male mentor in navy apron in a bright workshop and design studio, warm natural illumination, friendly supportive atmosphere, tool boards and creative posters on wall" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDckRwJ61iUA17EHesv-Byjzp2y7hjFkp3UZkgGpz7rxCjUN2WoyqtQt1m1ZqCnkntlP-0Ypumch7OESnBDNtyFTgpe0XmOn6AN8e0JM6DwlmXPin2NAGRTEZwa7EFmYudFPkXwnMpqEz4rJz-dZu3uQAfEzOQhBLMTSjbmn7suIZejRjRC8GPHyYNsUtjJN15N5XBRfFGBasS4BTJVMgPhwTslQnbTE5dTrFxbQgKN" />
+                    <img className="w-full h-full object-cover" data-alt="Indonesian vocational high school student in bright blue work uniform standing proudly beside a smiling male mentor in navy apron in a bright workshop and design studio, warm natural illumination, friendly supportive atmosphere, tool boards and creative posters on wall" src="/images/stitch/14145f7987.jpg" />
                     <div className="absolute inset-0 bg-gradient-to-t from-inverse-surface/40 to-transparent" />
                   </div>
                 </div>
@@ -714,7 +714,7 @@ export default function TentangContent() {
                 <div className="bg-surface-container-lowest rounded-2xl p-6 shadow-xs hover:shadow-lg transition-all duration-300 flex flex-col justify-between">
                   <div>
                     <div className="w-full aspect-square rounded-xl overflow-hidden mb-6 relative bg-surface-container">
-                      <img className="w-full h-full object-cover" data-alt="Professional portrait of Fechy Everpongoh, Indonesian male Head of Division in crisp linen shirt with gentle warm confident expression, studio softbox lighting, warm cream background, executive editorial photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCq6cBDQoM5O64UGkBRdKjGl7ASiYVv5-R_uofvqH2Yp1b3iQo2JhiAwEw4urVWdS27tRUH5xQ2NH4hbCF7X2Zz6b1bvMnZtH_UT3qtx7ck7TKEmr4Dp62tMsdKaVgwOrp0IBTX1WgPdBgGT5avnBv31UjFB5oxcp5Vvx5OkrKZEkMimZpAEvoMxg6zSGsgMDcHN5SrhpYssBtuzBUKZiulLmiAAWsLaw0ojkW-hcIV" />
+                      <img className="w-full h-full object-cover" data-alt="Professional portrait of Fechy Everpongoh, Indonesian male Head of Division in crisp linen shirt with gentle warm confident expression, studio softbox lighting, warm cream background, executive editorial photography" src="/images/stitch/d6ce54a002.jpg" />
                       <div className="absolute top-3 right-3 px-3 py-1 bg-surface-container-lowest/90 backdrop-blur-xs rounded-full font-label-sm text-label-sm text-primary font-bold shadow-xs">
                         {" Divisi Utama "}
                       </div>
@@ -743,7 +743,7 @@ export default function TentangContent() {
                 <div className="bg-surface-container-lowest rounded-2xl p-6 shadow-xs hover:shadow-lg transition-all duration-300 flex flex-col justify-between">
                   <div>
                     <div className="w-full aspect-square rounded-xl overflow-hidden mb-6 relative bg-surface-container">
-                      <img className="w-full h-full object-cover" data-alt="Professional portrait of Winni Rovica Wiharto Putri, elegant Indonesian female Head of Room with warm welcoming smile, minimalist business casual blazer, natural lighting, editorial publication photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjrH8JRCyrCZFcF_Xx7mPiYYeV241tKl0g_onxX2DiufmH99WIovZn3O-2Fw2ChcvCqSNkAzMYED3BPIvTEYrbhWJAJyttop6NWehCZlpY5CV4W7C0DvgW1p8PZpLwxa_2XHGmJffggNBH8tezNry3PYUiXBOlv-FrfHAYl74LWpQkcuniD9K4RY0og5MKAo8v4vJ8CjAE7uSEuMqL-IczFgO8UiFZg_9E_FUO5HVx" />
+                      <img className="w-full h-full object-cover" data-alt="Professional portrait of Winni Rovica Wiharto Putri, elegant Indonesian female Head of Room with warm welcoming smile, minimalist business casual blazer, natural lighting, editorial publication photography" src="/images/stitch/a85c28c7e2.jpg" />
                       <div className="absolute top-3 right-3 px-3 py-1 bg-surface-container-lowest/90 backdrop-blur-xs rounded-full font-label-sm text-label-sm text-secondary font-bold shadow-xs">
                         {" Manajemen Ruang "}
                       </div>
@@ -772,7 +772,7 @@ export default function TentangContent() {
                 <div className="bg-surface-container-lowest rounded-2xl p-6 shadow-xs hover:shadow-lg transition-all duration-300 flex flex-col justify-between">
                   <div>
                     <div className="w-full aspect-square rounded-xl overflow-hidden mb-6 relative bg-surface-container">
-                      <img className="w-full h-full object-cover" data-alt="Professional portrait of Albertho Putra Nathan Derozari, Indonesian male Human Resources manager, friendly welcoming demeanor, modern office setting background blur, warm tones, high-fashion corporate magazine portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtHTbExYxC4IDPsiNB_PRSkl4yBjHw5PiAre6uL1HQ-8wW2mSWVhKp7sEk6A4C5LsXJ2y-bGGHUXQoYTNfFGCDdvBiVognQPox-bmGijUwtw_oMa-SZ7ItLnFWcujym0_bSpcSrkxlFNsVTeO7Oas_PXldu9iscgIFAYF_JI8U5tyhN68hsIwOHDchhW13PQdJ8St_xKVWDtpP4k3f050UY8YnogYlNHIvwweXBW9Q" />
+                      <img className="w-full h-full object-cover" data-alt="Professional portrait of Albertho Putra Nathan Derozari, Indonesian male Human Resources manager, friendly welcoming demeanor, modern office setting background blur, warm tones, high-fashion corporate magazine portrait" src="/images/stitch/279510edde.jpg" />
                       <div className="absolute top-3 right-3 px-3 py-1 bg-surface-container-lowest/90 backdrop-blur-xs rounded-full font-label-sm text-label-sm text-tertiary font-bold shadow-xs">
                         {" People & Culture "}
                       </div>
@@ -922,7 +922,7 @@ export default function TentangContent() {
               </div>
               <div className="mb-12 rounded-3xl overflow-hidden shadow-md relative bg-surface-container">
                 <div className="aspect-[21/9] w-full">
-                  <img className="w-full h-full object-cover" data-alt="A group of diverse Indonesian college and vocational interns collaborating over large architectural floor plans and trading strategy sheets on a long wooden studio table, laughing together, warm morning lighting, high-end editorial workplace documentation" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKX1_XE2szoc0Y6vSSYMHQVoQF6QoKNdhairPeTuYbP8pGSTTXo-iynYKcbBKM3VDZpx3xZK7LDSaQDtqDVsGdzv7lwsiVddIh1iWUtf-7Gbeufg_d1VNTYdDxy66k52fUirwc0Nc-4IsDgJ-riakhLaYOFOEgYNlTQ0pumBAbpWSnVjq3KsiT1deoZEYAxtoHqKDYOWkQVulz2THE2nhfPI2eOppGBx7rEYc2g1fi" />
+                  <img className="w-full h-full object-cover" data-alt="A group of diverse Indonesian college and vocational interns collaborating over large architectural floor plans and trading strategy sheets on a long wooden studio table, laughing together, warm morning lighting, high-end editorial workplace documentation" src="/images/stitch/a75cf0ff4f.jpg" />
                 </div>
                 <div className="absolute bottom-0 inset-x-0 p-6 bg-gradient-to-t from-inverse-surface/80 via-inverse-surface/40 to-transparent flex flex-wrap items-center justify-between text-on-primary">
                   <div>

@@ -22,6 +22,14 @@ const PhoneIcon = () => (
   </svg>
 );
 
+type InternshipApplication = {
+  id: number;
+  nama: string;
+  status: "pending" | "diterima" | "ditolak";
+  created_at: string;
+  application_type: "magang" | "kerja";
+};
+
 const steps = [
   ["Login", "Masuk atau buat akun"],
   ["Daftar Program / Lowongan", "Jalur pendaftaran dipilih"],
@@ -30,9 +38,52 @@ const steps = [
   ["Menunggu Status", "Hasil keputusan tersedia"],
 ];
 
-export default function KerjaStatusDitolakPage() {
+export default function StatusPendaftaranPage() {
   const [dark, setDark] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [application, setApplication] =
+    useState<InternshipApplication | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadApplication() {
+      try {
+        const response = await fetch("/api/applications/status", {
+          cache: "no-store",
+        });
+        const result = await response.json();
+
+        if (!response.ok) {
+          throw new Error(result.message || "Gagal mengambil status pendaftaran.");
+        }
+
+        if (active) {
+          setApplication(result.application);
+          setError("");
+        }
+      } catch (err) {
+        if (active) {
+          setError(
+            err instanceof Error
+              ? err.message
+              : "Terjadi kesalahan saat mengambil status."
+          );
+        }
+      } finally {
+        if (active) setLoading(false);
+      }
+    }
+
+    loadApplication();
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
 
   useEffect(() => {
     const savedTheme = localStorage.getItem("rumah-magang-theme");
@@ -144,14 +195,34 @@ export default function KerjaStatusDitolakPage() {
                     </li>
                   ))}
 
-                  <li className="flex items-start gap-3 p-2 -mx-2 rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-error/40">
-                    <span className="w-7 h-7 rounded-full bg-error text-white flex items-center justify-center shrink-0 text-xs font-semibold">
+                  <li className={`flex items-start gap-3 p-2 -mx-2 rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border ${
+                    application?.status === "diterima"
+                      ? "border-emerald-600/40"
+                      : application?.status === "ditolak"
+                        ? "border-error/40"
+                        : "border-amber-500/40"
+                  }`}>
+                    <span className={`w-7 h-7 rounded-full text-white flex items-center justify-center shrink-0 text-xs font-semibold ${
+                      application?.status === "diterima"
+                        ? "bg-emerald-600"
+                        : application?.status === "ditolak"
+                          ? "bg-error"
+                          : "bg-amber-500"
+                    }`}>
                       6
                     </span>
                     <div>
-                      <p className="font-semibold text-sm">Selesai</p>
+                      <p className="font-semibold text-sm">
+                        {application?.status === "pending" ? "Dalam Proses" : "Selesai"}
+                      </p>
                       <p className="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">
-                        Pendaftaran ditolak
+                        {application?.status === "pending"
+                          ? "Menunggu verifikasi admin"
+                          : application?.status === "diterima"
+                            ? "Pendaftaran diterima"
+                            : application?.status === "ditolak"
+                              ? "Pendaftaran ditolak"
+                              : "Menunggu data pendaftaran"}
                       </p>
                     </div>
                   </li>
@@ -189,59 +260,159 @@ export default function KerjaStatusDitolakPage() {
                       Berikut hasil verifikasi admin untuk pendaftaranmu di Rumah Magang.
                     </p>
                   </div>
-                  <span className="self-start px-3 py-1.5 rounded-full bg-error text-white text-xs font-semibold">
-                    Ditolak
+                  <span className={`self-start px-3 py-1.5 rounded-full text-white text-xs font-semibold ${
+                    loading
+                      ? "bg-gray-500"
+                      : application?.status === "diterima"
+                        ? "bg-emerald-600"
+                        : application?.status === "ditolak"
+                          ? "bg-error"
+                          : "bg-amber-500"
+                  }`}>
+                    {loading
+                      ? "Memuat..."
+                      : application?.status === "diterima"
+                        ? "Diterima"
+                        : application?.status === "ditolak"
+                          ? "Ditolak"
+                          : "Menunggu Verifikasi"}
                   </span>
                 </div>
 
-                {/* REJECTION STATUS */}
+                {/* APPLICATION STATUS */}
                 <div className="flex flex-col gap-6">
-                  <div className="p-5 sm:p-6 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-error flex flex-col sm:flex-row sm:items-center gap-4">
-                    <div className="w-11 h-11 rounded-full bg-error text-white flex items-center justify-center shrink-0">
-                      <CloseIcon />
-                    </div>
-
-                    <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <h2 className="font-semibold text-base">
-                          Mohon Maaf, Pendaftaranmu Belum Dapat Diterima
-                        </h2>
-                        <span className="px-2.5 py-1 rounded-full bg-error text-white text-xs font-semibold">
-                          Ditolak
-                        </span>
-                      </div>
-                      <p className="text-xs sm:text-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-2">
-                        #RM-2026-0418 • Daftar Kerja (UI/UX Designer) • Dikonfirmasi 02 Des 2026
+                  {loading ? (
+                    <div className="p-6 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+                      <p className="text-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                        Sedang mengambil data pendaftaranmu...
                       </p>
                     </div>
-                  </div>
+                  ) : error ? (
+                    <div className="p-6 rounded-xl border border-error bg-light-surface-container-low dark:bg-dark-surface-container-low">
+                      <h2 className="font-semibold mb-2">Gagal Memuat Status</h2>
+                      <p className="text-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                        {error}
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => window.location.reload()}
+                        className="mt-4 px-5 py-2 rounded-lg bg-light-primary text-white text-sm font-semibold"
+                      >
+                        Coba Lagi
+                      </button>
+                    </div>
+                  ) : !application ? (
+                    <div className="p-6 rounded-xl border border-light-outline-variant dark:border-dark-outline-variant">
+                      <h2 className="font-semibold mb-2">Belum Ada Pendaftaran</h2>
+                      <p className="text-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                        Kamu belum memiliki data pendaftaran. Silakan pilih program magang atau lowongan kerja terlebih dahulu.
+                      </p>
+                      <Link
+                        href="/beranda"
+                        className="mt-4 inline-flex px-5 py-3 rounded-lg bg-light-primary text-white text-sm font-semibold"
+                      >
+                        Kembali ke Beranda
+                      </Link>
+                    </div>
+                  ) : (
+                    <>
+                      <div className={`p-5 sm:p-6 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border ${
+                        application.status === "diterima"
+                          ? "border-emerald-600"
+                          : application.status === "ditolak"
+                            ? "border-error"
+                            : "border-amber-500"
+                      } flex flex-col sm:flex-row sm:items-center gap-4`}>
+                        <div className={`w-11 h-11 rounded-full text-white flex items-center justify-center shrink-0 ${
+                          application.status === "diterima"
+                            ? "bg-emerald-600"
+                            : application.status === "ditolak"
+                              ? "bg-error"
+                              : "bg-amber-500"
+                        }`}>
+                          {application.status === "ditolak" ? (
+                            <CloseIcon />
+                          ) : (
+                            <CheckIcon />
+                          )}
+                        </div>
 
-                  {/* ADMIN NOTE */}
-                  <div className="p-5 sm:p-6 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
-                    <h3 className="font-semibold mb-3">
-                      Catatan dari Admin
-                    </h3>
-                    <p className="text-sm leading-relaxed text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                      Mohon maaf, pendaftaranmu untuk posisi UI/UX Designer pada periode ini belum dapat kami terima karena kuota sudah terpenuhi. Terima kasih sudah melamar, dan silakan coba lagi pada lowongan lain yang tersedia.
-                    </p>
-                  </div>
+                        <div className="min-w-0">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <h2 className="font-semibold text-base">
+                              {application.status === "pending"
+                                ? "Pendaftaranmu Sedang Ditinjau"
+                                : application.status === "diterima"
+                                  ? "Selamat, Pendaftaranmu Diterima!"
+                                  : "Mohon Maaf, Pendaftaranmu Belum Dapat Diterima"}
+                            </h2>
+                            <span className={`px-2.5 py-1 rounded-full text-white text-xs font-semibold ${
+                              application.status === "diterima"
+                                ? "bg-emerald-600"
+                                : application.status === "ditolak"
+                                  ? "bg-error"
+                                  : "bg-amber-500"
+                            }`}>
+                              {application.status === "pending"
+                                ? "Menunggu Verifikasi"
+                                : application.status === "diterima"
+                                  ? "Diterima"
+                                  : "Ditolak"}
+                            </span>
+                          </div>
+                          <p className="text-xs sm:text-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-2">
+                            #{application.id} • Pendaftaran {application.application_type === "magang" ? "Magang" : "Kerja"} • Dikirim{" "}
+                            {new Date(application.created_at).toLocaleDateString("id-ID", {
+                              day: "numeric",
+                              month: "long",
+                              year: "numeric",
+                            })}
+                          </p>
+                        </div>
+                      </div>
 
-                  {/* ACTIONS */}
-                  <div className="pt-5 border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
-                    <Link
-                      href="/beranda"
-                      className="px-6 py-3 rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low hover:opacity-80 text-center font-semibold text-sm"
-                    >
-                      Kembali ke Beranda
-                    </Link>
+                      <div className="p-5 sm:p-6 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+                        <h3 className="font-semibold mb-3">
+                          {application.status === "pending"
+                            ? "Apa yang Terjadi Selanjutnya?"
+                            : "Informasi Pendaftaran"}
+                        </h3>
+                        <p className="text-sm leading-relaxed text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                          {application.status === "pending"
+                            ? `Terima kasih telah mengirim pendaftaran ${application.application_type === "magang" ? "program magang" : "lowongan kerja"} di Rumah Magang. Data diri dan dokumenmu telah berhasil kami terima. Tim admin sedang melakukan pemeriksaan. Silakan kunjungi halaman ini kembali untuk melihat perkembangan status pendaftaranmu.`
+                            : application.status === "diterima"
+                              ? `Selamat! Pendaftaran ${application.application_type === "magang" ? "magang" : "kerja"} kamu telah diterima. Silakan pantau informasi selanjutnya melalui akun Rumah Magang.`
+                              : `Mohon maaf, pendaftaran ${application.application_type === "magang" ? "magang" : "kerja"} kamu belum dapat diterima. Terima kasih telah mengikuti proses pendaftaran di Rumah Magang.`}
+                        </p>
+                      </div>
 
-                    <Link
-                      href="/lowongan-kerja"
-                      className="px-7 py-3 rounded-lg bg-light-primary hover:bg-light-primary-hover dark:bg-dark-primary dark:hover:bg-dark-primary-hover text-white dark:text-dark-on-primary text-center font-semibold text-sm transition-colors"
-                    >
-                      Lihat Lowongan Lain
-                    </Link>
-                  </div>
+                      <div className="pt-5 border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+                        <Link
+                          href="/beranda"
+                          className="px-6 py-3 rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low hover:opacity-80 text-center font-semibold text-sm"
+                        >
+                          Kembali ke Beranda
+                        </Link>
+
+                        {application.status === "ditolak" ? (
+                          <Link
+                            href={application.application_type === "magang" ? "/daftar-magang" : "/daftar-kerja"}
+                            className="px-7 py-3 rounded-lg bg-light-primary hover:bg-light-primary-hover dark:bg-dark-primary dark:hover:bg-dark-primary-hover text-white dark:text-dark-on-primary text-center font-semibold text-sm transition-colors"
+                          >
+                            Daftar Kembali
+                          </Link>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => window.location.reload()}
+                            className="px-7 py-3 rounded-lg bg-light-primary hover:bg-light-primary-hover dark:bg-dark-primary dark:hover:bg-dark-primary-hover text-white dark:text-dark-on-primary text-center font-semibold text-sm transition-colors"
+                          >
+                            Perbarui Status
+                          </button>
+                        )}
+                      </div>
+                    </>
+                  )}
                 </div>
               </div>
             </div>

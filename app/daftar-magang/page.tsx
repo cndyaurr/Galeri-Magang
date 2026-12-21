@@ -62,6 +62,7 @@ export default function DaftarMagangPage() {
   const [dark, setDark] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [photo, setPhoto] = useState("");
+  const [photoFile, setPhotoFile] = useState<File | null>(null);
   const [photoName, setPhotoName] = useState("");
   const [files, setFiles] = useState<Record<string, File | null>>({});
   const [message, setMessage] = useState("");
@@ -121,6 +122,7 @@ export default function DaftarMagangPage() {
 
     setMessage("");
     setPhoto(URL.createObjectURL(file));
+    setPhotoFile(file);
     setPhotoName(file.name);
   }
 
@@ -151,12 +153,63 @@ export default function DaftarMagangPage() {
     setFiles((previous) => ({ ...previous, [id]: file }));
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setMessage(
-      "Data berhasil diperiksa di browser. Fitur penyimpanan ke database belum terhubung."
-    );
-    setSubmitting(false);
+    setMessage("");
+
+    if (!photoFile) {
+      setMessage("Silakan unggah foto formal terlebih dahulu.");
+      return;
+    }
+
+    const requiredDocuments = documents.map((doc) => doc.id);
+    const missingDocument = requiredDocuments.find((id) => !files[id]);
+
+    if (missingDocument) {
+      const documentName = documents.find(
+        (doc) => doc.id === missingDocument
+      )?.label;
+
+      setMessage(`Silakan unggah dokumen ${documentName || missingDocument}.`);
+      return;
+    }
+
+    setSubmitting(true);
+
+    try {
+      const formData = new FormData(event.currentTarget);
+
+      formData.append("photo", photoFile);
+
+      for (const id of requiredDocuments) {
+        const file = files[id];
+        if (file) formData.append(id, file);
+      }
+
+      const response = await fetch("/api/applications/internship", {
+        method: "POST",
+        body: formData,
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          result.message || "Pendaftaran magang gagal dikirim."
+        );
+      }
+
+      window.location.href = "/status-pendaftaran";
+      return;
+    } catch (error) {
+      setMessage(
+        error instanceof Error
+          ? error.message
+          : "Terjadi kesalahan saat mengirim pendaftaran."
+      );
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   const Field = ({
@@ -592,7 +645,7 @@ export default function DaftarMagangPage() {
                     disabled={submitting}
                     className="rounded-lg bg-[#A85F46] px-8 py-3 text-sm font-semibold text-white transition hover:bg-[#904C34] disabled:opacity-60 dark:bg-[#D97B5E] dark:text-[#1A1816] dark:hover:bg-[#EB9679]"
                   >
-                    Simpan
+                    {submitting ? "Mengirim..." : "Simpan"}
                   </button>
                 </div>
               </form>

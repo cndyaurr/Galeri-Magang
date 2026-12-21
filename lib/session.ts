@@ -77,7 +77,7 @@ export function sessionCookieOptions(maxAge?: number) {
 }
 
 export function homeForRole(role: Role) {
-  return role === "admin" ? "/admin/beranda" : "/dashboard-magang";
+  return role === "admin" ? "/admin/beranda" : "/beranda";
 }
 
 export function safeNextPath(value: string | null | undefined) {

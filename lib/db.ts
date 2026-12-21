@@ -9,4 +9,5 @@ export const db = (globalForDb.pool ??= mysql.createPool({
   password: process.env.DB_PASSWORD ?? "",
   database: process.env.DB_NAME ?? "galeri_magang",
   connectionLimit: 5,
+  allowPublicKeyRetrieval: true,
 }));

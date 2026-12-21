@@ -210,11 +210,9 @@ export default function RegisterPage() {
       }
 
       setFeedbackType("success");
-      setFeedback("Akun berhasil dibuat. Mengalihkan ke halaman login...");
+      setFeedback("Akun berhasil dibuat. Mengalihkan ke beranda...");
 
-      window.setTimeout(() => {
-        window.location.assign("/login");
-      }, 1200);
+      window.location.assign(data.redirectTo || "/beranda");
     } catch {
       setFeedbackType("error");
       setFeedback("Tidak dapat terhubung ke server. Coba lagi.");

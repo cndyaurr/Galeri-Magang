@@ -203,7 +203,7 @@ export default function DaftarKerjaPage() {
   }
 
   // SUBMIT FORM
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setMessage("");
 
@@ -223,15 +223,44 @@ export default function DaftarKerjaPage() {
 
     setIsSubmitting(true);
 
-    // Saat ini formulir masih frontend.
-    // Hubungkan ke API/backend sebelum menyimpan data.
-    window.setTimeout(() => {
-      setIsSubmitting(false);
+    try {
+      const formData = new window.FormData();
 
+      Object.entries(form).forEach(([key, value]) => {
+        formData.append(key, value);
+      });
+
+      formData.append("photo", photo);
+
+      documentFields.forEach(({ id }) => {
+        const file = documents[id];
+        if (file) formData.append(id, file);
+      });
+
+      const response = await fetch("/api/applications/job", {
+        method: "POST",
+        body: formData,
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          result.message || "Pendaftaran kerja gagal dikirim."
+        );
+      }
+
+      window.location.href = "/status-pendaftaran";
+      return;
+    } catch (error) {
       setMessage(
-        "Data berhasil divalidasi. Penyimpanan belum aktif karena API backend belum dihubungkan."
+        error instanceof Error
+          ? error.message
+          : "Terjadi kesalahan saat mengirim pendaftaran."
       );
-    }, 500);
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   const inputClass =
@@ -783,7 +812,7 @@ export default function DaftarKerjaPage() {
               className="rounded-xl bg-[#A85F46] px-8 py-4 text-sm font-bold text-white shadow-sm transition hover:bg-[#904C34] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isSubmitting
-                ? "Memeriksa Data..."
+                ? "Mengirim..."
                 : "Kirim Pendaftaran →"}
             </button>
 

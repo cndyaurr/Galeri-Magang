@@ -45,3 +45,6 @@ next-env.d.ts
 *.before-*
 *.zip
 *:Zone.Identifier
+
+# Private applicant uploads
+/storage/private/

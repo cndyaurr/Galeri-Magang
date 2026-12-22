@@ -17,33 +17,6 @@ type AttendanceRecord = {
   note: string;
 };
 
-const initialHistory: AttendanceRecord[] = [
-  {
-    date: "Selasa, 1 Desember 2026",
-    type: "Hadir Tepat Waktu",
-    time: "Masuk 08:47 WIB • Pulang 17:04 WIB",
-    location: "WFO Kantor Trillium",
-    status: "Foto Terunggah",
-    note: "",
-  },
-  {
-    date: "Senin, 30 November 2026",
-    type: "Hadir Tepat Waktu",
-    time: "Masuk 08:52 WIB • Pulang 17:10 WIB",
-    location: "WFH",
-    status: "Foto Terunggah",
-    note: "",
-  },
-  {
-    date: "Jumat, 27 November 2026",
-    type: "Hadir Tepat Waktu",
-    time: "Masuk 08:40 WIB • Pulang 17:02 WIB",
-    location: "WFO Kantor Trillium",
-    status: "Foto Terunggah",
-    note: "",
-  },
-];
-
 const inputClass =
   "w-full rounded-xl border border-[#E3DAD3] bg-[#F2E8DC] px-4 py-3 text-sm text-[#302C28] outline-none transition placeholder:text-[#91877F] focus:border-[#A85F46] focus:ring-2 focus:ring-[#A85F46]/15 dark:border-[#3D3833] dark:bg-[#2C2824] dark:text-[#F5F0EB] dark:placeholder:text-[#96908A]";
 
@@ -169,7 +142,7 @@ export default function KerjaAbsensiPage() {
   const [feedback, setFeedback] = useState("");
   const [feedbackError, setFeedbackError] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-  const [history, setHistory] = useState(initialHistory);
+  const [history, setHistory] = useState<AttendanceRecord[]>([]);
   const [menuOpen, setMenuOpen] = useState(false);
   const [currentDate, setCurrentDate] = useState<Date | null>(null);
 
@@ -192,6 +165,65 @@ export default function KerjaAbsensiPage() {
     const timer = window.setInterval(updateClock, 30000);
 
     return () => window.clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function loadHistory() {
+      try {
+        const response = await fetch("/api/attendance?type=kerja", {
+          cache: "no-store",
+        });
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.message || "Gagal mengambil riwayat absensi.");
+        }
+
+        const records: AttendanceRecord[] = (data.history || []).map(
+          (item: {
+            attendance_type: string;
+            attendance_at: string;
+            location: string;
+            note: string | null;
+            photo_path: string | null;
+          }) => {
+            const date = new Date(item.attendance_at);
+            const typeLabel =
+              item.attendance_type === "check_in"
+                ? "Absen Masuk"
+                : item.attendance_type === "check_out"
+                  ? "Absen Pulang"
+                  : "Izin / Sakit";
+
+            return {
+              date: formatDate(date),
+              type: typeLabel,
+              time: `${typeLabel} • ${formatTime(date)} WIB`,
+              location: item.location.startsWith("WFO")
+                ? "WFO Kantor Trillium"
+                : "WFH",
+              status: item.photo_path ? "Foto Terunggah" : "Tanpa Foto",
+              note: item.note || "",
+            };
+          },
+        );
+
+        if (!cancelled) setHistory(records);
+      } catch (error) {
+        console.error("Load attendance history error:", error);
+        if (!cancelled) {
+          setFeedbackError(true);
+          setFeedback(
+            error instanceof Error ? error.message : "Gagal mengambil riwayat absensi.",
+          );
+        }
+      }
+    }
+
+    loadHistory();
+    return () => { cancelled = true; };
   }, []);
 
   useEffect(() => {
@@ -253,9 +285,8 @@ export default function KerjaAbsensiPage() {
     }
   }
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-
     setFeedback("");
     setFeedbackError(false);
 
@@ -265,39 +296,72 @@ export default function KerjaAbsensiPage() {
       return;
     }
 
-    const now = new Date();
-    const time = formatTime(now);
+    try {
+      const formData = new FormData();
+      formData.append("type", "kerja");
+      formData.append("attendanceType", attendanceType);
+      formData.append("location", location);
+      formData.append("note", note);
+      if (photo) formData.append("photo", photo);
 
-    const newRecord: AttendanceRecord = {
-      date: formatDate(now),
-      type:
-        attendanceType === "Izin / Sakit"
-          ? "Izin / Sakit"
-          : attendanceType === "Absen Masuk (Check-In)"
-            ? "Absen Masuk"
-            : "Absen Pulang",
-      time: `${attendanceType} • ${time} WIB`,
-      location: location.startsWith("WFO")
-        ? "WFO Kantor Trillium"
-        : "WFH",
-      status: photo ? "Foto Terunggah" : "Tanpa Foto",
-      note,
-    };
+      const response = await fetch("/api/attendance", {
+        method: "POST",
+        body: formData,
+      });
+      const data = await response.json();
 
-    setHistory((previous) => [newRecord, ...previous]);
+      if (!response.ok) {
+        throw new Error(data.message || "Gagal menyimpan absensi.");
+      }
 
-    setSubmitted(true);
+      const historyResponse = await fetch("/api/attendance?type=kerja", {
+        cache: "no-store",
+      });
+      const historyData = await historyResponse.json();
 
-    setFeedback(
-      "Absensi kerja berhasil dicatat pada tampilan ini. Data belum tersimpan ke server."
-    );
+      if (historyResponse.ok) {
+        const records: AttendanceRecord[] = (historyData.history || []).map(
+          (item: {
+            attendance_type: string;
+            attendance_at: string;
+            location: string;
+            note: string | null;
+            photo_path: string | null;
+          }) => {
+            const date = new Date(item.attendance_at);
+            const typeLabel =
+              item.attendance_type === "check_in"
+                ? "Absen Masuk"
+                : item.attendance_type === "check_out"
+                  ? "Absen Pulang"
+                  : "Izin / Sakit";
 
-    removePhoto();
-    setNote("");
+            return {
+              date: formatDate(date),
+              type: typeLabel,
+              time: `${typeLabel} • ${formatTime(date)} WIB`,
+              location: item.location.startsWith("WFO")
+                ? "WFO Kantor Trillium"
+                : "WFH",
+              status: item.photo_path ? "Foto Terunggah" : "Tanpa Foto",
+              note: item.note || "",
+            };
+          },
+        );
+        setHistory(records);
+      }
 
-    window.setTimeout(() => {
-      setSubmitted(false);
-    }, 5000);
+      setSubmitted(true);
+      setFeedback("Absensi kerja berhasil dicatat.");
+      removePhoto();
+      setNote("");
+      window.setTimeout(() => setSubmitted(false), 5000);
+    } catch (error) {
+      setFeedbackError(true);
+      setFeedback(
+        error instanceof Error ? error.message : "Gagal menyimpan absensi.",
+      );
+    }
   }
 
   const todayStatus = submitted

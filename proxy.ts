@@ -7,6 +7,7 @@ import {
 
 const adminRoutes = [
   "/admin/beranda",
+  "/admin/verifikasi",
   "/admin-monitoring",
   "/interview",
   "/konfirmasi-admin",

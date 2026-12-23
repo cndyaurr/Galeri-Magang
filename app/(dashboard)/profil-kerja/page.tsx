@@ -4,6 +4,7 @@
 import { sendProfile } from "@/lib/profile-client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import ParticipantHeader from "@/components/participant-header";
 import Link from "next/link";
 
 const inputClass =
@@ -116,96 +117,7 @@ export default function ProfilKerjaPage() {
   return (
     <div className="min-h-screen bg-light-surface font-body text-light-on-surface transition-colors dark:bg-dark-surface dark:text-dark-on-surface">
       {/* HEADER */}
-      <header className="sticky top-0 z-40 border-b border-light-outline-variant bg-light-surface/95 backdrop-blur dark:border-dark-outline-variant dark:bg-dark-surface/95">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-          <Link href="/beranda" className="flex shrink-0 items-center gap-2">
-            <img
-              src="/images/logo-galeri-magang.png"
-              alt="Logo Rumah Magang"
-              className="h-10 w-10 object-contain"
-            />
-            <span className="font-display text-base font-bold tracking-tight">
-              Rumah Magang
-            </span>
-          </Link>
-
-          <nav className="hidden items-center gap-6 text-sm font-medium md:flex">
-            <Link
-              href="/beranda"
-              className="text-light-on-surface-variant transition hover:text-light-primary dark:text-dark-on-surface-variant"
-            >
-              Dashboard
-            </Link>
-
-            <div className="relative">
-              <button
-                type="button"
-                onClick={() => setDropdownOpen(!dropdownOpen)}
-                aria-expanded={dropdownOpen}
-                className="flex items-center gap-1 text-light-on-surface-variant hover:text-light-primary dark:text-dark-on-surface-variant"
-              >
-                Pendaftaran
-                <span className={dropdownOpen ? "rotate-180" : ""}>⌄</span>
-              </button>
-
-              {dropdownOpen && (
-                <div className="absolute left-0 top-full z-50 mt-3 w-48 rounded-xl border border-light-outline-variant bg-light-surface-container py-2 shadow-lg dark:border-dark-outline-variant dark:bg-dark-surface-container">
-                  <Link
-                    href="/daftar-magang"
-                    className="block px-4 py-2 text-sm hover:bg-light-surface-variant dark:hover:bg-dark-surface-variant"
-                    onClick={() => setDropdownOpen(false)}
-                  >
-                    Daftar Magang
-                  </Link>
-                  <Link
-                    href="/daftar-kerja"
-                    className="block px-4 py-2 text-sm hover:bg-light-surface-variant dark:hover:bg-dark-surface-variant"
-                    onClick={() => setDropdownOpen(false)}
-                  >
-                    Daftar Kerja
-                  </Link>
-                </div>
-              )}
-            </div>
-
-            <Link
-              href="/kerja-status-pendaftaran"
-              className="text-light-on-surface-variant hover:text-light-primary dark:text-dark-on-surface-variant"
-            >
-              Status Seleksi
-            </Link>
-            <Link
-              href="/absensi"
-              className="text-light-on-surface-variant hover:text-light-primary dark:text-dark-on-surface-variant"
-            >
-              Absensi
-            </Link>
-          </nav>
-
-          <div className="flex shrink-0 items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setDark(!dark)}
-              aria-label="Ganti tema"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-light-outline-variant bg-light-surface-container text-lg hover:bg-light-surface-container-low dark:border-dark-outline-variant dark:bg-dark-surface-container dark:hover:bg-dark-surface-variant"
-            >
-              {dark ? "☀" : "☾"}
-            </button>
-
-            <Link
-              href="#profil-kerja"
-              className="flex items-center gap-2 rounded-full border border-light-primary bg-light-surface-container px-2 py-1.5 dark:border-dark-primary dark:bg-dark-surface-container"
-            >
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-light-primary text-xs font-bold text-white dark:bg-dark-primary dark:text-dark-on-primary">
-                A
-              </span>
-              <span className="hidden text-sm font-medium sm:inline">
-                amarazoeya
-              </span>
-            </Link>
-          </div>
-        </div>
-      </header>
+      <ParticipantHeader />
 
       {/* MAIN */}
       <main className="relative overflow-hidden">

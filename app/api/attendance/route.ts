@@ -8,6 +8,7 @@ import {
   SESSION_COOKIE,
   verifySessionToken,
 } from "@/lib/session";
+import { todayInJakarta } from "@/lib/participant";
 
 
 type ApplicationType = "magang" | "kerja";
@@ -18,13 +19,19 @@ async function getApplication(userId: number, type: ApplicationType) {
 
   const [rows] = await db.execute<RowDataPacket[]>(
     `SELECT id, nama, ${
-      type === "magang" ? "jurusan AS detail" : "posisi_dilamar AS detail"
+      type === "magang"
+        ? "jurusan AS detail, DATE_FORMAT(selesai_magang, '%Y-%m-%d') AS end_date"
+        : "posisi_dilamar AS detail"
     }
      FROM ${table}
      WHERE user_id = ? AND status = 'diterima'
+       AND id IN (
+         SELECT application_id FROM interviews
+         WHERE application_type = ? AND status = 'lulus'
+       )
      ORDER BY created_at DESC
      LIMIT 1`,
-    [userId],
+    [userId, type],
   );
 
   return rows[0] ?? null;
@@ -54,7 +61,7 @@ export async function GET(request: NextRequest) {
 
     if (!application) {
       return NextResponse.json(
-        { message: "Pendaftaran yang diterima tidak ditemukan." },
+        { message: "Absensi baru terbuka setelah kamu dinyatakan lulus." },
         { status: 404 },
       );
     }
@@ -162,9 +169,13 @@ export async function POST(request: NextRequest) {
 
     if (!application) {
       return NextResponse.json(
-        { message: "Pendaftaran yang diterima tidak ditemukan." },
+        { message: "Absensi baru terbuka setelah kamu dinyatakan lulus." },
         { status: 404 },
       );
+    }
+
+    if (application.end_date && application.end_date < todayInJakarta()) {
+      return NextResponse.json({ message: "Periode magangmu sudah selesai." }, { status: 409 });
     }
 
     const [today] = await db.execute<RowDataPacket[]>(

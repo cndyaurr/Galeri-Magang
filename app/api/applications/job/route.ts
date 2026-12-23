@@ -7,8 +7,8 @@ import {
   isValidDate,
   savePrivateFile,
   removePrivateFiles,
-  getActiveApplication,
 } from "@/lib/application-upload";
+import { getParticipantState } from "@/lib/participant";
 
 
 const MAX_PHOTO_SIZE = 2 * 1024 * 1024;
@@ -27,20 +27,14 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    const activeApplication = await getActiveApplication(user.userId);
+    const state = await getParticipantState(user.userId);
 
-    if (activeApplication) {
-      const program =
-        activeApplication.application_type === "magang" ? "magang" : "kerja";
-
+    if (!state.canApply) {
       return NextResponse.json(
         {
-          message: `Kamu masih memiliki pendaftaran ${program} yang ${
-            activeApplication.status === "pending"
-              ? "sedang menunggu verifikasi"
-              : "sudah diterima"
-          }. Kamu belum bisa mendaftar program lain.`,
-          activeApplication,
+          message: state.processing
+            ? "Pendaftaranmu masih diproses. Tunggu sampai ada keputusan."
+            : `Kamu masih menjalani magang sampai ${state.runningInternship?.end_date}. Daftar lagi setelah periode selesai.`,
         },
         { status: 409 },
       );

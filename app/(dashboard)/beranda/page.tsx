@@ -2,6 +2,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import ParticipantHeader from "@/components/participant-header";
+import ApplicationStatusCard from "@/components/application-status-card";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -251,129 +253,7 @@ export default function BerandaPage() {
   return (
     <div className="min-h-screen bg-[#F6ECE0] font-[Inter,sans-serif] text-[#302C28] transition-colors dark:bg-[#1A1816] dark:text-[#F5F0EB]">
       {/* HEADER */}
-      <header className="sticky top-0 z-40 border-b border-[#E3DAD3] bg-[#F6ECE0]/95 backdrop-blur dark:border-[#3D3833] dark:bg-[#1A1816]/95">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-          <Link href="/beranda" className="flex shrink-0 items-center gap-2">
-            <Image
-              src="/images/logo-galeri-magang.png"
-              alt="Logo Rumah Magang"
-              width={40}
-              height={40}
-              className="h-10 w-10 object-contain"
-            />
-            <span className="font-semibold tracking-tight">
-              Rumah Magang
-            </span>
-          </Link>
-
-          <nav
-            aria-label="Navigasi utama"
-            className="hidden items-center gap-6 md:flex"
-          >
-            <Link
-              href="/beranda"
-              className="text-sm font-semibold text-[#A85F46] dark:text-[#D97B5E]"
-            >
-              Dashboard
-            </Link>
-
-            <div className="relative" ref={dropdownRef}>
-              <button
-                type="button"
-                onClick={() => setDropdownOpen(!dropdownOpen)}
-                aria-expanded={dropdownOpen}
-                className={`${navLinkClass} inline-flex items-center gap-1`}
-              >
-                Pendaftaran
-                <svg
-                  className={`h-4 w-4 transition-transform ${
-                    dropdownOpen ? "rotate-180" : ""
-                  }`}
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                >
-                  <path d="m6 9 6 6 6-6" />
-                </svg>
-              </button>
-
-              {dropdownOpen && (
-                <div className="absolute left-0 top-full z-50 mt-3 w-48 overflow-hidden rounded-lg border border-[#E3DAD3] bg-white py-1 shadow-lg dark:border-[#3D3833] dark:bg-[#24211E]">
-                  <Link
-                    href="/daftar-magang"
-                    onClick={() => setDropdownOpen(false)}
-                    className="block px-4 py-3 text-sm transition hover:bg-[#F2E8DC] dark:hover:bg-[#34302C]"
-                  >
-                    Daftar Magang
-                  </Link>
-                  <Link
-                    href="/daftar-kerja"
-                    onClick={() => setDropdownOpen(false)}
-                    className="block px-4 py-3 text-sm transition hover:bg-[#F2E8DC] dark:hover:bg-[#34302C]"
-                  >
-                    Daftar Kerja
-                  </Link>
-                </div>
-              )}
-            </div>
-
-            <Link href="/status-pendaftaran" className={navLinkClass}>
-              Status Seleksi
-            </Link>
-            <Link href="/absensi" className={navLinkClass}>
-              Absensi
-            </Link>
-          </nav>
-
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={toggleTheme}
-              aria-label={
-                darkMode ? "Aktifkan mode terang" : "Aktifkan mode gelap"
-              }
-              aria-pressed={darkMode}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E3DAD3] bg-white transition hover:bg-[#F2E8DC] dark:border-[#3D3833] dark:bg-[#24211E] dark:hover:bg-[#34302C]"
-            >
-              {darkMode ? (
-                <svg
-                  className="h-5 w-5 text-[#E5C370]"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.75"
-                >
-                  <circle cx="12" cy="12" r="4" />
-                  <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41m14.14-14.14-1.41 1.41" />
-                </svg>
-              ) : (
-                <svg
-                  className="h-5 w-5"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.75"
-                >
-                  <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-                </svg>
-              )}
-            </button>
-
-            <Link
-              href="/profil"
-              className="inline-flex items-center gap-2 rounded-full border border-[#E3DAD3] bg-white px-2.5 py-1.5 transition hover:bg-[#F2E8DC] dark:border-[#3D3833] dark:bg-[#24211E] dark:hover:bg-[#34302C]"
-            >
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#A85F46] text-xs font-semibold text-white dark:bg-[#D97B5E] dark:text-[#1A1816]">
-                A
-              </span>
-              <span className="hidden text-sm font-medium sm:inline">
-                {userName.toLowerCase().replace(/\s+/g, "")}
-              </span>
-            </Link>
-          </div>
-        </div>
-      </header>
+      <ParticipantHeader />
 
       <main className="relative overflow-hidden">
         {/* GREETING DAN STATUS */}
@@ -403,68 +283,72 @@ export default function BerandaPage() {
                 </p>
               </div>
 
-              <div className={`${cardClass} flex flex-col gap-5 p-6 sm:p-8`}>
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <SectionLabel>STATUS PENDAFTARAN</SectionLabel>
-                    <h2 className="mt-2 text-lg font-semibold leading-7">
-                      Kamu belum mendaftar program apapun.
-                    </h2>
-                    <p className="mt-2 text-sm leading-6 text-[#635D59] dark:text-[#B1AAA4]">
-                      Pilih jalur pendaftaran yang sesuai dengan tujuanmu saat
-                      ini: program magang terstruktur atau lowongan kerja penuh
-                      waktu.
-                    </p>
+              <ApplicationStatusCard
+                fallback={
+                <div className={`${cardClass} flex flex-col gap-5 p-6 sm:p-8`}>
+                  <div className="flex items-start justify-between gap-4">
+                    <div>
+                      <SectionLabel>STATUS PENDAFTARAN</SectionLabel>
+                      <h2 className="mt-2 text-lg font-semibold leading-7">
+                        Kamu belum mendaftar program apapun.
+                      </h2>
+                      <p className="mt-2 text-sm leading-6 text-[#635D59] dark:text-[#B1AAA4]">
+                        Pilih jalur pendaftaran yang sesuai dengan tujuanmu saat
+                        ini: program magang terstruktur atau lowongan kerja penuh
+                        waktu.
+                      </p>
+                    </div>
+
+                    <div className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-[#F2E8DC] text-[#A85F46] sm:flex dark:bg-[#2C2824] dark:text-[#D97B5E]">
+                      <svg
+                        className="h-6 w-6"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.75"
+                      >
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                        <circle cx="9" cy="7" r="4" />
+                        <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+                      </svg>
+                    </div>
                   </div>
 
-                  <div className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-[#F2E8DC] text-[#A85F46] sm:flex dark:bg-[#2C2824] dark:text-[#D97B5E]">
-                    <svg
-                      className="h-6 w-6"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.75"
+                  <div className="flex flex-wrap gap-3 border-t border-[#E3DAD3] pt-5 dark:border-[#3D3833]">
+                    <PrimaryButton href="/daftar-magang">
+                      <svg
+                        className="h-4 w-4"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                      >
+                        <path d="m2 10 10-5 10 5-10 5-10-5Z" />
+                        <path d="M6 12v5c3 3 9 3 12 0v-5M22 10v6" />
+                      </svg>
+                      Daftar Magang
+                    </PrimaryButton>
+
+                    <Link
+                      href="/daftar-kerja"
+                      className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#E3DAD3] bg-[#F2E8DC] px-5 py-3 text-sm font-semibold transition hover:bg-[#E9E1DB] dark:border-[#3D3833] dark:bg-[#2C2824] dark:hover:bg-[#34302C]"
                     >
-                      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-                      <circle cx="9" cy="7" r="4" />
-                      <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
-                    </svg>
+                      <svg
+                        className="h-4 w-4 text-[#78845B] dark:text-[#E5C370]"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                      >
+                        <rect x="2" y="7" width="20" height="14" rx="2" />
+                        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                      </svg>
+                      Daftar Kerja (Loker)
+                    </Link>
                   </div>
                 </div>
-
-                <div className="flex flex-wrap gap-3 border-t border-[#E3DAD3] pt-5 dark:border-[#3D3833]">
-                  <PrimaryButton href="/daftar-magang">
-                    <svg
-                      className="h-4 w-4"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                    >
-                      <path d="m2 10 10-5 10 5-10 5-10-5Z" />
-                      <path d="M6 12v5c3 3 9 3 12 0v-5M22 10v6" />
-                    </svg>
-                    Daftar Magang
-                  </PrimaryButton>
-
-                  <Link
-                    href="/daftar-kerja"
-                    className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#E3DAD3] bg-[#F2E8DC] px-5 py-3 text-sm font-semibold transition hover:bg-[#E9E1DB] dark:border-[#3D3833] dark:bg-[#2C2824] dark:hover:bg-[#34302C]"
-                  >
-                    <svg
-                      className="h-4 w-4 text-[#78845B] dark:text-[#E5C370]"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                    >
-                      <rect x="2" y="7" width="20" height="14" rx="2" />
-                      <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
-                    </svg>
-                    Daftar Kerja (Loker)
-                  </Link>
-                </div>
-              </div>
+                }
+              />
             </div>
 
             <div className="flex flex-col gap-4 lg:col-span-5">

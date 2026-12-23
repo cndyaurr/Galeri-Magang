@@ -271,7 +271,10 @@ export async function POST(request: NextRequest) {
     );
 
     return NextResponse.json({
-      message: "Data interview berhasil disimpan.",
+      message:
+        nextStatus === "undangan_terkirim"
+          ? "Tersimpan. Undangan tampil di halaman Cek Status peserta."
+          : "Data interview berhasil disimpan.",
       status: nextStatus,
     });
   } catch (error) {

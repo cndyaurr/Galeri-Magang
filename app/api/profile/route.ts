@@ -2,11 +2,14 @@ import { NextRequest, NextResponse } from "next/server";
 import type { RowDataPacket } from "mysql2";
 import { db } from "@/lib/db";
 import { authenticateApplicant } from "@/lib/application-upload";
+import { getParticipantState } from "@/lib/participant";
 import { hashPassword, verifyPassword } from "@/lib/password";
 
 const fail = (message: string, status = 400) => NextResponse.json({ message }, { status });
 
+// Peserta yang sudah diterima tetap melihat data itu walau sedang mendaftar lagi.
 async function latest(userId: number) {
+  const { accepted } = await getParticipantState(userId);
   const [rows] = await db.execute<RowDataPacket[]>(
     `SELECT id, 'magang' AS type, created_at, status, nama, nik,
        DATE_FORMAT(tanggal_lahir,'%Y-%m-%d') AS tanggalLahir, jenis_kelamin AS gender,
@@ -21,17 +24,60 @@ async function latest(userId: number) {
        DATE_FORMAT(tanggal_lahir,'%Y-%m-%d'), jenis_kelamin, domisili, telepon,
        NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, posisi_dilamar, pendidikan, usia
      FROM job_applications WHERE user_id = ?
-     ORDER BY created_at DESC LIMIT 1`,
+     ORDER BY created_at DESC`,
     [userId, userId],
   );
-  return rows[0] ?? null;
+  return (
+    rows.find((row) => row.type === accepted?.application_type && row.id === accepted?.id) ??
+    rows[0] ??
+    null
+  );
 }
 
+// Semua data yang pernah dikirim peserta. Lokasi file di server tidak ikut dikirim.
 export async function GET(request: NextRequest) {
   const user = await authenticateApplicant(request);
   if (!user) return fail("Silakan login terlebih dahulu.", 401);
-  const data = await latest(user.userId);
-  return NextResponse.json({ nama: user.name, email: user.email, ...data });
+
+  try {
+    const [internships] = await db.execute<RowDataPacket[]>(
+      `SELECT id, 'magang' AS type, created_at, status, nama, nik,
+         DATE_FORMAT(tanggal_lahir,'%Y-%m-%d') AS tanggalLahir, jenis_kelamin AS gender,
+         domisili, telepon, jurusan, asal_instansi AS institusi, semester, pembimbing,
+         telepon_pembimbing AS teleponPembimbing,
+         DATE_FORMAT(mulai_magang,'%Y-%m-%d') AS tanggalMulai,
+         DATE_FORMAT(selesai_magang,'%Y-%m-%d') AS tanggalSelesai,
+         program_studi AS programStudi, documents
+       FROM internship_applications WHERE user_id = ?`,
+      [user.userId],
+    );
+    const [jobs] = await db.execute<RowDataPacket[]>(
+      `SELECT id, 'kerja' AS type, created_at, status, nama, nik,
+         DATE_FORMAT(tanggal_lahir,'%Y-%m-%d') AS tanggalLahir, jenis_kelamin AS gender,
+         domisili, telepon, posisi_dilamar AS lowongan, pendidikan, usia, documents
+       FROM job_applications WHERE user_id = ?`,
+      [user.userId],
+    );
+
+    const applications = [...internships, ...jobs]
+      .sort((a, b) => b.created_at - a.created_at || b.id - a.id)
+      .map((row) => {
+        const documents =
+          typeof row.documents === "string" ? JSON.parse(row.documents) : row.documents;
+        return { ...row, documents: Object.keys(documents ?? {}) };
+      });
+    const editable = await latest(user.userId);
+
+    return NextResponse.json({
+      nama: user.name,
+      email: user.email,
+      applications,
+      editableKey: editable ? `${editable.type}:${editable.id}` : null,
+    });
+  } catch (error) {
+    console.error("PROFILE ERROR:", error);
+    return fail("Gagal memuat profil.", 500);
+  }
 }
 
 // Hanya data kontak yang boleh diubah; data identitas sudah dipakai untuk verifikasi.

@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import ParticipantHeader from "@/components/participant-header";
 import Link from "next/link";
 
 const inputClass =
@@ -239,116 +240,7 @@ export default function DaftarMagangPage() {
   return (
     <div className="min-h-screen bg-[#F6ECE0] font-[Inter,sans-serif] text-[#302C28] transition-colors dark:bg-[#1A1816] dark:text-[#F5F0EB]">
       {/* HEADER */}
-      <header className="sticky top-0 z-40 border-b border-[#E3DAD3] bg-[#F6ECE0]/95 backdrop-blur dark:border-[#3D3833] dark:bg-[#1A1816]/95">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-          <Link href="/beranda" className="flex shrink-0 items-center gap-2">
-            <img
-              src="/images/logo-galeri-magang.png"
-              alt="Logo Rumah Magang"
-              className="h-10 w-10 object-contain"
-            />
-            <span className="font-[Plus_Jakarta_Sans,sans-serif] text-base font-bold tracking-tight">
-              Rumah Magang
-            </span>
-          </Link>
-
-          <nav className="hidden items-center gap-6 text-[13px] font-medium md:flex">
-            <Link
-              href="/beranda"
-              className="text-[#635D59] transition hover:text-[#302C28] dark:text-[#B1AAA4] dark:hover:text-white"
-            >
-              Dashboard
-            </Link>
-
-            <div className="relative" ref={dropdownRef}>
-              <button
-                type="button"
-                onClick={() => setDropdownOpen(!dropdownOpen)}
-                aria-expanded={dropdownOpen}
-                className="flex items-center gap-1 font-semibold text-[#A85F46] dark:text-[#D97B5E]"
-              >
-                Pendaftaran
-                <svg
-                  className={`h-4 w-4 transition-transform ${dropdownOpen ? "rotate-180" : ""}`}
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                >
-                  <path d="m6 9 6 6 6-6" />
-                </svg>
-              </button>
-
-              {dropdownOpen && (
-                <div className="absolute left-0 top-full mt-3 w-48 overflow-hidden rounded-xl border border-[#E3DAD3] bg-white py-1.5 shadow-lg dark:border-[#3D3833] dark:bg-[#24211E]">
-                  <Link
-                    href="/daftar-magang"
-                    onClick={() => setDropdownOpen(false)}
-                    className="block px-4 py-2.5 text-sm hover:bg-[#F2E8DC] dark:hover:bg-[#34302C]"
-                  >
-                    Daftar Magang
-                  </Link>
-                  <Link
-                    href="/daftar-kerja"
-                    onClick={() => setDropdownOpen(false)}
-                    className="block px-4 py-2.5 text-sm hover:bg-[#F2E8DC] dark:hover:bg-[#34302C]"
-                  >
-                    Daftar Kerja
-                  </Link>
-                </div>
-              )}
-            </div>
-
-            <Link
-              href="/status-pendaftaran"
-              className="text-[#635D59] transition hover:text-[#302C28] dark:text-[#B1AAA4] dark:hover:text-white"
-            >
-              Status Seleksi
-            </Link>
-            <Link
-              href="/absensi"
-              className="text-[#635D59] transition hover:text-[#302C28] dark:text-[#B1AAA4] dark:hover:text-white"
-            >
-              Absensi
-            </Link>
-          </nav>
-
-          <div className="flex shrink-0 items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setDark(!dark)}
-              aria-label={dark ? "Aktifkan mode terang" : "Aktifkan mode gelap"}
-              aria-pressed={dark}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E3DAD3] bg-white transition hover:bg-[#F2E8DC] dark:border-[#3D3833] dark:bg-[#24211E] dark:hover:bg-[#34302C]"
-            >
-              {dark ? (
-                <svg className="h-4 w-4 text-[#E5C370]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-                  <circle cx="12" cy="12" r="4" />
-                  <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
-                </svg>
-              ) : (
-                <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-                  <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-                </svg>
-              )}
-            </button>
-
-            <Link
-              href="/profil"
-              className="flex items-center gap-2 rounded-full border border-[#E3DAD3] bg-white px-2.5 py-1.5 text-xs font-semibold dark:border-[#3D3833] dark:bg-[#24211E]"
-            >
-              <span className="flex h-6 w-6 items-center justify-center overflow-hidden rounded-full bg-[#A85F46] text-white">
-                {photo ? (
-                  <img src={photo} alt="Foto profil" className="h-full w-full object-cover" />
-                ) : (
-                  "A"
-                )}
-              </span>
-              <span className="hidden sm:inline">amarazoeya</span>
-            </Link>
-          </div>
-        </div>
-      </header>
+      <ParticipantHeader />
 
       <main className="relative overflow-hidden">
         <svg

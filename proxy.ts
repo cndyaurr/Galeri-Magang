@@ -4,6 +4,10 @@ import {
   SESSION_COOKIE,
   verifySessionToken,
 } from "@/lib/session";
+import {
+  dashboardFor,
+  getParticipantState,
+} from "@/lib/participant";
 
 const adminRoutes = [
   "/admin/beranda",
@@ -35,6 +39,14 @@ const guestRoutes = [
   "/forgot-password",
   "/lupa-kata-sandi",
 ];
+
+// Halaman untuk yang belum diterima, dan halaman khusus peserta aktif.
+const applyRoutes = ["/daftar-magang", "/daftar-kerja"];
+const dashboardRoutes: Record<string, string> = {
+  "/dashboard-magang": "",
+  "/absensi": "magang",
+  "/kerja-absensi": "kerja",
+};
 
 function matchesRoute(pathname: string, routes: string[]) {
   return routes.some(
@@ -69,6 +81,38 @@ export async function proxy(request: NextRequest) {
       return NextResponse.redirect(
         new URL(homeForRole(session.role), request.url),
       );
+    }
+  }
+
+  const isDashboard = pathname in dashboardRoutes;
+
+  const isApplyRoute = applyRoutes.includes(pathname);
+
+  if (session?.role === "user" && (isDashboard || isApplyRoute || pathname === "/beranda")) {
+    const state = await getParticipantState(Number(session.sub)).catch((error) => {
+      console.error("PROXY PARTICIPANT ERROR:", error);
+      return null;
+    });
+    const type = state?.accepted?.application_type;
+    let target: string | null = null;
+
+    if (isApplyRoute) {
+      // Form hanya terbuka jika boleh mendaftar.
+      if (state && !state.canApply) {
+        target = state.processing || !type ? "/status-pendaftaran" : dashboardFor(type);
+      }
+    } else if (isDashboard) {
+      if (!type) {
+        target = "/status-pendaftaran";
+      } else if (dashboardRoutes[pathname] !== type) {
+        target = dashboardFor(type);
+      }
+    } else if (type) {
+      target = dashboardFor(type);
+    }
+
+    if (target && target !== pathname) {
+      return NextResponse.redirect(new URL(target, request.url));
     }
   }
 

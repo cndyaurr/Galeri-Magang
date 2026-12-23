@@ -1,15 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import type { RowDataPacket } from "mysql2";
-import { db } from "@/lib/db";
 import { authenticateApplicant } from "@/lib/application-upload";
-
-type ApplicationStatusRow = RowDataPacket & {
-  id: number;
-  nama: string;
-  status: "pending" | "diterima" | "ditolak";
-  created_at: Date;
-  application_type: "magang" | "kerja";
-};
+import { getParticipantState } from "@/lib/participant";
 
 export async function GET(request: NextRequest) {
   const user = await authenticateApplicant(request);
@@ -22,26 +13,23 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    const [rows] = await db.execute<ApplicationStatusRow[]>(
-      `SELECT id, nama, status, created_at, application_type
-       FROM (
-         SELECT id, nama, status, created_at, 'magang' AS application_type
-         FROM internship_applications
-         WHERE user_id = ?
+    const state = await getParticipantState(user.userId);
+    const application = state.latest;
 
-         UNION ALL
-
-         SELECT id, nama, status, created_at, 'kerja' AS application_type
-         FROM job_applications
-         WHERE user_id = ?
-       ) AS applications
-       ORDER BY created_at DESC, id DESC
-       LIMIT 1`,
-      [user.userId, user.userId],
-    );
+    // Jadwal yang masih draf (belum dikirim admin) tidak ditampilkan ke peserta.
+    if (application && (application.interview_status ?? "belum_dijadwalkan") === "belum_dijadwalkan") {
+      application.interview_date = null;
+      application.interview_time = null;
+      application.interview_location = null;
+    }
 
     return NextResponse.json({
-      application: rows[0] ?? null,
+      name: user.name,
+      application,
+      dashboard: state.accepted,
+      active: Boolean(state.accepted),
+      canApply: state.canApply,
+      runningUntil: state.runningInternship?.end_date ?? null,
     });
   } catch (error) {
     console.error("APPLICATION STATUS ERROR:", error);

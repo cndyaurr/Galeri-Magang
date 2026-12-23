@@ -1,8 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { mkdir, writeFile, unlink } from "node:fs/promises";
 import path from "node:path";
-import type { RowDataPacket } from "mysql2";
-import { db } from "@/lib/db";
 import type { NextRequest } from "next/server";
 import {
   SESSION_COOKIE,
@@ -161,32 +159,4 @@ export async function removePrivateFiles(files: string[]) {
       await unlink(absolutePath).catch(() => undefined);
     }),
   );
-}
-
-
-type ActiveApplicationRow = RowDataPacket & {
-  application_type: "magang" | "kerja";
-  status: "pending" | "diterima";
-};
-
-export async function getActiveApplication(userId: number) {
-  const [rows] = await db.execute<ActiveApplicationRow[]>(
-    `SELECT application_type, status
-     FROM (
-       SELECT 'magang' AS application_type, status, created_at
-       FROM internship_applications
-       WHERE user_id = ? AND status IN ('pending', 'diterima')
-
-       UNION ALL
-
-       SELECT 'kerja' AS application_type, status, created_at
-       FROM job_applications
-       WHERE user_id = ? AND status IN ('pending', 'diterima')
-     ) AS applications
-     ORDER BY created_at DESC
-     LIMIT 1`,
-    [userId, userId],
-  );
-
-  return rows[0] ?? null;
 }

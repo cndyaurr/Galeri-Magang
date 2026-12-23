@@ -246,7 +246,7 @@ export default function AdminVerifikasiPage() {
       id: String(selected.id),
       field,
     });
-    return `/api/admin/application-file?${params.toString()}`;
+    return `/api/application-file?${params.toString()}`;
   };
 
   const visibleFields = detail

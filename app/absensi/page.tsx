@@ -2,6 +2,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import ParticipantHeader from "@/components/participant-header";
+import ApplicationStatusCard from "@/components/application-status-card";
 
 type AttendanceType =
   | "Absen Masuk (Check-In)"
@@ -143,6 +145,21 @@ export default function AbsensiPage() {
   const [feedbackError, setFeedbackError] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [history, setHistory] = useState<AttendanceRecord[]>([]);
+  const [me, setMe] = useState<{
+    id: number;
+    nama: string;
+    position: string;
+    supervisor: string | null;
+    duration: string | null;
+    document_unlocked: number;
+  } | null>(null);
+
+  useEffect(() => {
+    fetch("/api/applications/status", { cache: "no-store" })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data) => setMe(data?.dashboard ?? null))
+      .catch(() => undefined);
+  }, []);
   const [menuOpen, setMenuOpen] = useState(false);
 
   const [currentDate, setCurrentDate] = useState<Date | null>(null);
@@ -368,110 +385,18 @@ export default function AbsensiPage() {
     }
   }
 
-  const todayStatus = submitted
+  const todayStatus = (submitted || history.some((record) => record.date === (currentDate && formatDate(currentDate))))
     ? "Sudah Mengirim Absensi"
     : "Belum Absen Hari Ini";
 
   return (
     <div className="min-h-screen bg-[#F6ECE0] font-[Inter,sans-serif] text-[#302C28] transition-colors duration-200 dark:bg-[#1A1816] dark:text-[#F5F0EB]">
       {/* HEADER */}
-      <header className="sticky top-0 z-40 border-b border-[#E3DAD3] bg-[#F6ECE0]/95 backdrop-blur-md dark:border-[#3D3833] dark:bg-[#1A1816]/95">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-          <a href="/beranda" className="flex shrink-0 items-center gap-2">
-            <img
-              src="/images/logo-galeri-magang.png"
-              alt="Logo Rumah Magang"
-              className="h-10 w-10 object-contain"
-            />
-            <span className="font-[Plus_Jakarta_Sans,sans-serif] text-base font-bold tracking-tight">
-              Rumah Magang
-            </span>
-          </a>
-
-          <nav className="hidden items-center gap-7 text-sm font-medium md:flex">
-            <a
-              href="/beranda"
-              className="text-[#635D59] transition hover:text-[#A85F46] dark:text-[#B1AAA4]"
-            >
-              Dashboard
-            </a>
-
-            <div className="relative">
-              <button
-                type="button"
-                onClick={() => setMenuOpen(!menuOpen)}
-                className="flex items-center gap-1 text-[#635D59] transition hover:text-[#A85F46] dark:text-[#B1AAA4]"
-              >
-                Pendaftaran
-                <Icon
-                  name="chevron"
-                  className={`h-4 w-4 transition ${menuOpen ? "rotate-180" : ""}`}
-                />
-              </button>
-
-              {menuOpen && (
-                <div className="absolute left-0 top-full mt-3 w-48 overflow-hidden rounded-xl border border-[#E3DAD3] bg-white py-2 shadow-lg dark:border-[#3D3833] dark:bg-[#24211E]">
-                  <a
-                    href="/daftar-magang"
-                    className="block px-4 py-2.5 text-sm hover:bg-[#F2E8DC] dark:hover:bg-[#34302C]"
-                  >
-                    Daftar Magang
-                  </a>
-                  <a
-                    href="/daftar-kerja"
-                    className="block px-4 py-2.5 text-sm hover:bg-[#F2E8DC] dark:hover:bg-[#34302C]"
-                  >
-                    Daftar Kerja
-                  </a>
-                </div>
-              )}
-            </div>
-
-            <a
-              href="/status-pendaftaran"
-              className="text-[#635D59] transition hover:text-[#A85F46] dark:text-[#B1AAA4]"
-            >
-              Status Seleksi
-            </a>
-
-            <a href="/absensi" className="font-semibold text-[#A85F46] dark:text-[#D97B5E]">
-              Absensi
-            </a>
-          </nav>
-
-          <div className="flex shrink-0 items-center gap-2">
-            <button
-              type="button"
-              onClick={toggleTheme}
-              aria-label={
-                darkMode ? "Aktifkan mode terang" : "Aktifkan mode gelap"
-              }
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E3DAD3] bg-white transition hover:bg-[#F2E8DC] dark:border-[#3D3833] dark:bg-[#24211E] dark:hover:bg-[#34302C]"
-            >
-              {mounted && darkMode ? (
-                <Icon name="sun" className="h-4 w-4 text-[#E5C370]" />
-              ) : (
-                <Icon name="moon" className="h-4 w-4" />
-              )}
-            </button>
-
-            <a
-              href="/profil"
-              className="flex items-center gap-2 rounded-full border border-[#E3DAD3] bg-white px-2.5 py-1.5 transition hover:bg-[#F2E8DC] dark:border-[#3D3833] dark:bg-[#24211E] dark:hover:bg-[#34302C]"
-            >
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#BA1A1A] text-white">
-                <Icon name="user" className="h-4 w-4" />
-              </span>
-              <span className="hidden text-xs font-semibold sm:inline">
-                amarazoeya
-              </span>
-            </a>
-          </div>
-        </div>
-      </header>
+      <ParticipantHeader />
 
       {/* MAIN */}
       <main className="relative overflow-hidden">
+        <ApplicationStatusCard onlyNew />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -left-40 top-32 h-96 w-96 rounded-full bg-[#DDBB69]/10 blur-3xl"
@@ -487,47 +412,22 @@ export default function AbsensiPage() {
             <aside className="flex flex-col gap-5 lg:col-span-4">
               {/* PROFIL */}
               <div className="rounded-2xl border border-[#E3DAD3] bg-white p-6 shadow-sm dark:border-[#3D3833] dark:bg-[#24211E]">
-                <div className="flex items-center gap-4">
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#BA1A1A] text-white">
-                    <Icon name="user" className="h-8 w-8" />
-                  </div>
-
-                  <div className="min-w-0">
-                    <h2 className="truncate font-[Plus_Jakarta_Sans,sans-serif] text-base font-bold">
-                      Amara Zoeya Putri
-                    </h2>
-                    <p className="mt-1 text-xs text-[#635D59] dark:text-[#B1AAA4]">
-                      #RM-2026-0418
-                    </p>
-                  </div>
-                </div>
-
-                <div className="mt-5 space-y-4 border-t border-[#E3DAD3] pt-4 dark:border-[#3D3833]">
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="text-sm text-[#635D59] dark:text-[#B1AAA4]">
-                      Status
-                    </span>
-                    <span className="rounded-full bg-[#78845B]/20 px-3 py-1 text-xs font-semibold text-[#667447] dark:bg-[#8B9A6D]/20 dark:text-[#B7C68E]">
-                      Aktif Magang
-                    </span>
-                  </div>
-
-                  <div>
-                    <p className="text-xs text-[#635D59] dark:text-[#B1AAA4]">
-                      Divisi
-                    </p>
-                    <p className="mt-1 text-sm font-medium">UI/UX Design</p>
-                  </div>
-
-                  <div>
-                    <p className="text-xs text-[#635D59] dark:text-[#B1AAA4]">
-                      Total Hadir
-                    </p>
-                    <p className="mt-1 text-sm font-medium">
-                      18 Hari • 100% Tepat Waktu
-                    </p>
-                  </div>
-                </div>
+                <h2 className="truncate text-base font-bold">{me?.nama ?? "Memuat..."}</h2>
+                <p className="mt-1 text-xs text-[#635D59] dark:text-[#B1AAA4]">Peserta Magang {me ? `#${me.id}` : ""}</p>
+                <dl className="mt-5 space-y-4 border-t border-[#E3DAD3] pt-4 text-sm dark:border-[#3D3833]">
+                  {[
+                    ["Posisi", me?.position],
+                    ["Pembimbing", me?.supervisor],
+                    ["Durasi", me?.duration],
+                    ["Total Catatan Absensi", String(history.length)],
+                    ["Sertifikat", me?.document_unlocked ? "Sudah dibuka admin" : "Terkunci"],
+                  ].map(([label, value]) => (
+                    <div key={label}>
+                      <dt className="text-xs text-[#635D59] dark:text-[#B1AAA4]">{label}</dt>
+                      <dd className="mt-1 font-medium">{value || "-"}</dd>
+                    </div>
+                  ))}
+                </dl>
               </div>
 
               {/* KETENTUAN */}
@@ -604,14 +504,7 @@ export default function AbsensiPage() {
                   {/* PESERTA */}
                   <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E3DAD3] bg-[#F2E8DC] p-4 dark:border-[#3D3833] dark:bg-[#2C2824]">
                     <p className="text-xs leading-6 text-[#635D59] dark:text-[#B1AAA4]">
-                      Peserta:{" "}
-                      <strong className="text-[#302C28] dark:text-[#F5F0EB]">
-                        Amara Zoeya Putri
-                      </strong>
-                      {" "}•{" "}
-                      <strong className="text-[#302C28] dark:text-[#F5F0EB]">
-                        Divisi UI/UX Design
-                      </strong>
+                      Peserta: <strong>{me?.nama ?? "-"}</strong> • <strong>{me?.position ?? "-"}</strong>
                     </p>
 
                     <span

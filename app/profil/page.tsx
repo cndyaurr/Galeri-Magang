@@ -1,6 +1,8 @@
 
 "use client";
 
+import { sendProfile } from "@/lib/profile-client";
+
 import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 
@@ -9,6 +11,8 @@ const inputClass =
 
 const labelClass =
   "flex flex-col gap-2 w-full text-sm font-medium text-light-on-surface dark:text-dark-on-surface";
+
+const EDITABLE = ["domisili", "telepon", "pembimbing", "teleponPembimbing"];
 
 function Field({
   label,
@@ -28,6 +32,7 @@ function Field({
         name={name}
         type={type}
         defaultValue={value}
+        disabled={!EDITABLE.includes(name)}
         className={inputClass}
       />
     </label>
@@ -48,8 +53,8 @@ function SelectField({
   return (
     <label className={labelClass}>
       <span>{label}</span>
-      <select name={name} defaultValue={value} className={inputClass}>
-        {options.map((option) => (
+      <select name={name} disabled defaultValue={value} className={inputClass}>
+        {[...new Set([value, ...options])].map((option) => (
           <option key={option} value={option}>
             {option}
           </option>
@@ -64,6 +69,7 @@ export default function ProfilPage() {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [passwordOpen, setPasswordOpen] = useState(false);
   const [profileFeedback, setProfileFeedback] = useState(false);
+  const [p, setP] = useState<Record<string, string | null>>({});
   const [passwordFeedback, setPasswordFeedback] = useState("");
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
@@ -96,13 +102,24 @@ export default function ProfilPage() {
     localStorage.setItem("rumah-magang-theme", dark ? "dark" : "light");
   }, [dark]);
 
-  function handleProfileSubmit(event: FormEvent<HTMLFormElement>) {
+  useEffect(() => {
+    fetch("/api/profile", { cache: "no-store" })
+      .then((response) => (response.ok ? response.json() : Promise.reject()))
+      .then(setP)
+      .catch(() => window.alert("Gagal memuat profil. Muat ulang halaman."));
+  }, []);
+
+  async function handleProfileSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setProfileFeedback(true);
-    window.setTimeout(() => setProfileFeedback(false), 4000);
+    const body = Object.fromEntries(new FormData(event.currentTarget));
+    const result = await sendProfile("PATCH", body);
+    if (result.ok) {
+      setP((previous) => ({ ...previous, ...(body as Record<string, string>) }));
+      setProfileFeedback(true);
+    } else window.alert(result.message);
   }
 
-  function handlePasswordSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handlePasswordSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setPasswordFeedback("");
 
@@ -116,9 +133,13 @@ export default function ProfilPage() {
       return;
     }
 
-    setPasswordFeedback(
-      "Validasi berhasil. Perubahan password belum terhubung ke API."
-    );
+    const result = await sendProfile("POST", { currentPassword, newPassword });
+    setPasswordFeedback(result.message);
+    if (result.ok) {
+      setCurrentPassword("");
+      setNewPassword("");
+      setConfirmPassword("");
+    }
   }
 
   return (
@@ -241,14 +262,14 @@ export default function ProfilPage() {
               <div className="p-6 rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shadow-sm flex flex-col gap-4">
                 <div className="flex items-center gap-4">
                   <div className="w-14 h-14 rounded-full bg-light-primary text-white dark:bg-dark-primary flex items-center justify-center font-headline text-xl shrink-0">
-                    AZ
+                    {p.nama?.slice(0, 2).toUpperCase()}
                   </div>
                   <div className="min-w-0">
                     <h2 className="font-title font-semibold truncate">
-                      Amara Zoeya Putri
+                      {p.nama}
                     </h2>
                     <p className="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">
-                      #RM-2026-0418
+                      {p.id ? `#RM-${p.id}` : "Belum mendaftar"}
                     </p>
                   </div>
                 </div>
@@ -259,7 +280,7 @@ export default function ProfilPage() {
                       Status Program
                     </span>
                     <span className="px-2.5 py-1 rounded-full bg-light-secondary text-white dark:bg-dark-tertiary dark:text-dark-on-tertiary text-xs font-semibold">
-                      Aktif Magang
+                      {p.status ?? "-"}
                     </span>
                   </div>
 
@@ -267,14 +288,14 @@ export default function ProfilPage() {
                     <p className="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
                       Divisi Penempatan
                     </p>
-                    <p className="text-sm mt-1">UI/UX Design</p>
+                    <p className="text-sm mt-1">{p.programStudi ?? "-"}</p>
                   </div>
 
                   <div>
                     <p className="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
                       Pembimbing Lapangan
                     </p>
-                    <p className="text-sm mt-1">Raka Pratama, S.Ds.</p>
+                    <p className="text-sm mt-1">{p.pembimbing ?? "-"}</p>
                   </div>
 
                   <div>
@@ -282,7 +303,7 @@ export default function ProfilPage() {
                       Durasi Magang
                     </p>
                     <p className="text-sm mt-1">
-                      3 Bulan (14 Des 2026 – 14 Mar 2027)
+                      {p.tanggalMulai ? `${p.tanggalMulai} s.d. ${p.tanggalSelesai}` : "-"}
                     </p>
                   </div>
                 </div>
@@ -337,6 +358,7 @@ export default function ProfilPage() {
             {/* FORM PROFIL */}
             <div className="lg:col-span-8 flex flex-col gap-8">
               <form
+                key={JSON.stringify(p)}
                 onSubmit={handleProfileSubmit}
                 className="p-6 sm:p-8 rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shadow-sm flex flex-col gap-6"
               >
@@ -368,42 +390,42 @@ export default function ProfilPage() {
                   <Field
                     label="Nama Lengkap"
                     name="nama"
-                    value="Amara Zoeya Putri"
+                    value={p.nama ?? ""}
                   />
                   <Field
                     label="No. Identitas / NIK"
                     name="nik"
-                    value="3471085204030001"
+                    value={p.nik ?? ""}
                   />
                   <Field
                     label="Tanggal Lahir"
                     name="tanggalLahir"
                     type="date"
-                    value="2003-04-12"
+                    value={p.tanggalLahir ?? ""}
                   />
                   <Field
                     label="Jurusan"
                     name="jurusan"
-                    value="Desain Komunikasi Visual"
+                    value={p.jurusan ?? ""}
                   />
                   <div className="sm:col-span-2">
                     <Field
                       label="Universitas / Asal Sekolah"
                       name="institusi"
-                      value="Universitas Gadjah Mada"
+                      value={p.institusi ?? ""}
                     />
                   </div>
 
                   <SelectField
                     label="Jenis Kelamin"
                     name="jenisKelamin"
-                    value="Perempuan"
+                    value={p.gender ?? ""}
                     options={["Laki-laki", "Perempuan"]}
                   />
                   <SelectField
                     label="Semester / Kelas"
                     name="semester"
-                    value="Semester 7"
+                    value={p.semester ?? ""}
                     options={[
                       "Semester 5",
                       "Semester 6",
@@ -414,24 +436,24 @@ export default function ProfilPage() {
                   <Field
                     label="Domisili"
                     name="domisili"
-                    value="Sleman, DI Yogyakarta"
+                    value={p.domisili ?? ""}
                   />
                   <Field
                     label="No. Telepon / HP"
                     name="telepon"
                     type="tel"
-                    value="0812-3456-7890"
+                    value={p.telepon ?? ""}
                   />
                   <Field
                     label="Dosen / Guru Pembimbing"
                     name="pembimbing"
-                    value="Dr. Hendra Wijaya, M.Sn."
+                    value={p.pembimbing ?? ""}
                   />
                   <Field
                     label="No. Telepon Dosen / Guru Pembimbing"
                     name="teleponPembimbing"
                     type="tel"
-                    value="0811-2233-4455"
+                    value={p.teleponPembimbing ?? ""}
                   />
 
                   <div className="flex flex-col gap-2">
@@ -441,7 +463,8 @@ export default function ProfilPage() {
                     <input
                       type="date"
                       name="tanggalMulai"
-                      defaultValue="2026-12-14"
+                      defaultValue={p.tanggalMulai ?? ""}
+                      disabled
                       className={inputClass}
                     />
                   </div>
@@ -452,7 +475,8 @@ export default function ProfilPage() {
                     <input
                       type="date"
                       name="tanggalSelesai"
-                      defaultValue="2027-03-14"
+                      defaultValue={p.tanggalSelesai ?? ""}
+                      disabled
                       className={inputClass}
                     />
                   </div>
@@ -460,7 +484,7 @@ export default function ProfilPage() {
                   <SelectField
                     label="Pilihan Program Studi"
                     name="programStudi"
-                    value="Bisnis Digital"
+                    value={p.programStudi ?? ""}
                     options={[
                       "Hubungan Internasional",
                       "Sastra Inggris",

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import type { ResultSetHeader, RowDataPacket } from "mysql2";
 import { mkdir, writeFile, unlink } from "fs/promises";
-import { join } from "path";
+import { basename, join } from "path";
 import { randomUUID } from "crypto";
 import { db } from "@/lib/db";
 import {
@@ -167,11 +167,39 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    const [today] = await db.execute<RowDataPacket[]>(
+      `SELECT attendance_type FROM attendances
+       WHERE user_id = ? AND application_type = ? AND application_id = ?
+         AND DATE(attendance_at) = CURDATE()`,
+      [userId, type, application.id],
+    );
+    const done = today.map((row) => row.attendance_type as string);
+
+    const conflict = done.includes(attendanceType)
+      ? "Kamu sudah mencatat absensi jenis ini hari ini."
+      : attendanceType === "check_out" && !done.includes("check_in")
+        ? "Lakukan absen masuk dulu sebelum absen pulang."
+        : null;
+
+    if (conflict) {
+      return NextResponse.json({ message: conflict }, { status: 409 });
+    }
+
     if (photo instanceof File) {
+      const head = Buffer.from(await photo.slice(0, 4).arrayBuffer()).toString("hex");
+      const valid = photo.type === "image/png" ? head === "89504e47" : head.startsWith("ffd8ff");
+
+      if (!valid) {
+        return NextResponse.json({ message: "File foto rusak atau bukan gambar." }, { status: 400 });
+      }
+    }
+
+    if (photo instanceof File) {
+      const bytes = Buffer.from(await photo.arrayBuffer());
       const uploadDirectory = join(
         process.cwd(),
-        "public",
-        "uploads",
+        "storage",
+        "private",
         "attendances",
       );
 
@@ -181,8 +209,8 @@ export async function POST(request: NextRequest) {
       const filename = `${randomUUID()}.${extension}`;
       const filePath = join(uploadDirectory, filename);
 
-      await writeFile(filePath, Buffer.from(await photo.arrayBuffer()));
-      savedPhotoPath = `/uploads/attendances/${filename}`;
+      await writeFile(filePath, bytes);
+      savedPhotoPath = `storage/private/attendances/${filename}`;
     }
 
     const status = attendanceType === "izin_sakit" ? "izin" : "hadir";
@@ -214,7 +242,7 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     if (savedPhotoPath) {
       try {
-        await unlink(join(process.cwd(), "public", savedPhotoPath));
+        await unlink(join(process.cwd(), "storage", "private", "attendances", basename(savedPhotoPath)));
       } catch {
         // Abaikan jika file sementara tidak ditemukan.
       }

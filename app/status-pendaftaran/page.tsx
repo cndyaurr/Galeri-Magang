@@ -141,7 +141,7 @@ export default function StatusPendaftaranPage() {
               )}
             </div>
 
-            <Link href="/kerja-status-ditolak" className="text-light-primary-hover dark:text-dark-primary">
+            <Link href="/status-pendaftaran" className="text-light-primary-hover dark:text-dark-primary">
               Status Seleksi
             </Link>
             <Link href="/absensi" className="text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary">

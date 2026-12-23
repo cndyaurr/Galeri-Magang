@@ -8,12 +8,14 @@ import {
 const adminRoutes = [
   "/admin/beranda",
   "/admin/verifikasi",
-  "/admin-monitoring",
+  "/admin/monitoring",
   "/interview",
   "/konfirmasi-admin",
 ];
 
 const userRoutes = [
+  "/daftar-magang",
+  "/daftar-kerja",
   "/dashboard-magang",
   "/beranda",
   "/absensi",

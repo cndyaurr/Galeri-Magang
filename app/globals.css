@@ -4260,3 +4260,13 @@
 .program-ambient {
   display: none !important;
 }
+
+/* Palet panel admin */
+.admin-theme {
+  --background: #F6ECE0; --card: #FFFFFF; --surface-low: #F2E8DC; --foreground: #302C28;
+  --muted: #635D59; --border: #E3DAD3; --primary: #A85F46; --secondary: #78845B;
+}
+.dark .admin-theme {
+  --background: #1A1816; --card: #24211E; --surface-low: #2C2824; --foreground: #F5F0EB;
+  --muted: #B1AAA4; --border: #3D3833; --primary: #D97B5E; --secondary: #8B9A6D;
+}

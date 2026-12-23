@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Inter } from "next/font/google";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import "./globals.css";
+import { Suspense } from "react";
+import { ParticipantMobileNav } from "@/components/participant-mobile-nav";
 
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta",
@@ -50,6 +52,9 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
         <TooltipProvider>
           {children}
+          <Suspense fallback={null}>
+            <ParticipantMobileNav />
+          </Suspense>
         </TooltipProvider>
       </body>
     </html>

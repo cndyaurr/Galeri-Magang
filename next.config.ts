@@ -5,6 +5,15 @@ const nextConfig: NextConfig = {
   experimental: {
     agentFeedback: true,
   },
+  // Halaman status lama berisi data contoh; arahkan ke halaman status asli.
+  async redirects() {
+    return [
+      "/magang-status-pendaftaran",
+      "/kerja-status-pendaftaran",
+      "/kerja-status-diterima",
+      "/kerja-status-ditolak",
+    ].map((source) => ({ source, destination: "/status-pendaftaran", permanent: false }));
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

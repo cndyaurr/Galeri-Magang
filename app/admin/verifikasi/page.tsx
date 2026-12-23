@@ -1,7 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import AdminHeader from "@/components/admin/admin-header";
 
 type Status = "pending" | "diterima" | "ditolak";
 type Filter = "semua" | "magang" | "kerja";
@@ -83,7 +84,6 @@ function formatValue(value: unknown) {
 }
 
 export default function AdminVerifikasiPage() {
-  const [dark, setDark] = useState(false);
   const [filter, setFilter] = useState<Filter>("semua");
   const [search, setSearch] = useState("");
   const [applications, setApplications] = useState<Application[]>([]);
@@ -94,13 +94,6 @@ export default function AdminVerifikasiPage() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
-
-  useEffect(() => {
-    const savedTheme = localStorage.getItem("rumah-magang-theme");
-    const isDark = savedTheme === "dark";
-    setDark(isDark);
-    document.documentElement.classList.toggle("dark", isDark);
-  }, []);
 
   const loadApplications = useCallback(async () => {
     setLoading(true);
@@ -120,7 +113,14 @@ export default function AdminVerifikasiPage() {
       setApplications(items);
 
       setSelected((current) => {
-        if (!current) return items[0] || null;
+        if (!current) {
+          const query = new URLSearchParams(window.location.search);
+          return items.find(
+            (item) =>
+              String(item.id) === query.get("id") &&
+              item.application_type === query.get("type"),
+          ) || items[0] || null;
+        }
         return items.find(
           (item) =>
             item.id === current.id &&
@@ -139,6 +139,7 @@ export default function AdminVerifikasiPage() {
   }, [loadApplications]);
 
   const loadDetail = useCallback(async (item: Application) => {
+    loadedKey.current = `${item.application_type}:${item.id}`;
     setSelected(item);
     setDetail(null);
     setDetailLoading(true);
@@ -168,18 +169,14 @@ export default function AdminVerifikasiPage() {
     }
   }, []);
 
+  const selectedKey = selected ? `${selected.application_type}:${selected.id}` : "";
+  const loadedKey = useRef("");
+
   useEffect(() => {
-    if (selected && !detail && !detailLoading) {
+    if (selected && loadedKey.current !== selectedKey) {
       loadDetail(selected);
     }
-  }, [selected, detail, detailLoading, loadDetail]);
-
-  function toggleTheme() {
-    const next = !dark;
-    setDark(next);
-    document.documentElement.classList.toggle("dark", next);
-    localStorage.setItem("rumah-magang-theme", next ? "dark" : "light");
-  }
+  }, [selected, selectedKey, loadDetail]);
 
   async function updateStatus(status: Status) {
     if (!selected || saving) return;
@@ -263,55 +260,9 @@ export default function AdminVerifikasiPage() {
 
   return (
     <main
-      className="min-h-screen bg-[var(--background)] text-[var(--foreground)]"
-      style={{
-        ["--background" as string]: dark ? "#1A1816" : "#F6ECE0",
-        ["--card" as string]: dark ? "#24211E" : "#FFFFFF",
-        ["--surface-low" as string]: dark ? "#2C2824" : "#F2E8DC",
-        ["--foreground" as string]: dark ? "#F5F0EB" : "#302C28",
-        ["--muted" as string]: dark ? "#B1AAA4" : "#635D59",
-        ["--border" as string]: dark ? "#3D3833" : "#E3DAD3",
-        ["--primary" as string]: dark ? "#D97B5E" : "#A85F46",
-        ["--secondary" as string]: dark ? "#8B9A6D" : "#78845B",
-      }}
+      className="admin-theme min-h-screen bg-[var(--background)] text-[var(--foreground)]"
     >
-      <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--background)]/95 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-          <Link href="/admin/beranda" className="flex items-center gap-2.5">
-            <img
-              src="/images/logo-galeri-magang.png"
-              alt="Logo Rumah Magang"
-              className="h-10 w-10 object-contain"
-            />
-            <span className="font-[family-name:var(--font-plus-jakarta)] font-bold">
-              Rumah Magang
-            </span>
-            <span className="rounded-full bg-[var(--secondary)] px-2.5 py-1 text-xs font-semibold text-white">
-              Admin
-            </span>
-          </Link>
-
-          <nav className="hidden items-center gap-6 text-sm font-semibold md:flex">
-            <Link href="/admin/beranda" className="text-[var(--muted)] hover:text-[var(--primary)]">
-              Dashboard
-            </Link>
-            <Link href="/admin/verifikasi" className="text-[var(--primary)]">
-              Verifikasi Berkas
-            </Link>
-            <Link href="/interview" className="text-[var(--muted)] hover:text-[var(--primary)]">
-              Interview
-            </Link>
-          </nav>
-
-          <button
-            type="button"
-            onClick={toggleTheme}
-            className="rounded-full border border-[var(--border)] bg-[var(--card)] px-3 py-2 text-sm"
-          >
-            {dark ? "☀️" : "🌙"}
-          </button>
-        </div>
-      </header>
+      <AdminHeader />
 
       <section className="mx-auto max-w-7xl space-y-7 px-4 py-8 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">

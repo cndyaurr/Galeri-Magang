@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import AdminHeader from "@/components/admin/admin-header";
 
 type Candidate = {
   id: string;
@@ -55,8 +56,6 @@ function statusStyle(status: string) {
 }
 
 export default function AdminInterviewPage() {
-  const [dark, setDark] = useState(true);
-  const [themeReady, setThemeReady] = useState(false);
   const [filter, setFilter] = useState<Filter>("Semua");
   const [candidates, setCandidates] = useState<Candidate[]>([]);
   const [selectedId, setSelectedId] = useState("");
@@ -71,18 +70,6 @@ export default function AdminInterviewPage() {
   const [supervisor, setSupervisor] = useState("");
   const [duration, setDuration] = useState("");
   const [initialDocument, setInitialDocument] = useState("");
-
-  useEffect(() => {
-    const savedTheme = window.localStorage.getItem("rumah-magang-theme");
-    setDark(savedTheme ? savedTheme === "dark" : true);
-    setThemeReady(true);
-  }, []);
-
-  useEffect(() => {
-    if (!themeReady) return;
-    window.document.documentElement.classList.toggle("dark", dark);
-    window.localStorage.setItem("rumah-magang-theme", dark ? "dark" : "light");
-  }, [dark, themeReady]);
 
   const loadCandidates = useCallback(async (showLoading = true) => {
     if (showLoading) setLoading(true);
@@ -167,6 +154,15 @@ export default function AdminInterviewPage() {
       return;
     }
 
+    if (
+      (nextStatus === "lulus" || nextStatus === "ditolak") &&
+      !window.confirm(
+        `${nextStatus === "lulus" ? "Luluskan" : "Tolak"} ${selectedCandidate.name}?`,
+      )
+    ) {
+      return;
+    }
+
     setSaving(true);
     setError("");
     setNotice("");
@@ -206,48 +202,8 @@ export default function AdminInterviewPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F6ECE0] font-[Inter,sans-serif] text-[#302C28] transition-colors dark:bg-[#1A1816] dark:text-[#F5F0EB]">
-      <header className="sticky top-0 z-40 border-b border-[#E3DAD3] bg-[#F6ECE0]/95 backdrop-blur dark:border-[#3D3833] dark:bg-[#1A1816]/95">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-          <Link href="/admin/beranda" className="flex shrink-0 items-center gap-2">
-            <img
-              src="/images/logo-galeri-magang.png"
-              alt="Logo Rumah Magang"
-              className="h-10 w-10 object-contain"
-            />
-            <span className="font-bold tracking-tight">Rumah Magang</span>
-            <span className="hidden rounded-full bg-[#78845B] px-2.5 py-1 text-xs font-semibold text-white sm:inline-flex">
-              Admin
-            </span>
-          </Link>
-
-          <nav className="hidden items-center gap-6 text-sm font-medium md:flex">
-            <Link
-              href="/admin/beranda"
-              className="text-[#635D59] transition hover:text-[#A85F46] dark:text-[#B1AAA4]"
-            >
-              Dashboard
-            </Link>
-            <Link
-              href="/admin/verifikasi"
-              className="text-[#635D59] transition hover:text-[#A85F46] dark:text-[#B1AAA4]"
-            >
-              Verifikasi Berkas
-            </Link>
-            <span className="font-semibold text-[#A85F46] dark:text-[#D97B5E]">
-              Interview & Kelulusan
-            </span>
-          </nav>
-
-          <button
-            onClick={() => setDark((value) => !value)}
-            aria-label={dark ? "Aktifkan mode terang" : "Aktifkan mode gelap"}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E3DAD3] bg-white dark:border-[#3D3833] dark:bg-[#24211E]"
-          >
-            {dark ? "☀" : "☾"}
-          </button>
-        </div>
-      </header>
+    <div className="admin-theme min-h-screen bg-[#F6ECE0] font-[Inter,sans-serif] text-[#302C28] transition-colors dark:bg-[#1A1816] dark:text-[#F5F0EB]">
+      <AdminHeader />
 
       <main className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-10 sm:px-6 lg:px-8">
         <section className="flex flex-col gap-6">

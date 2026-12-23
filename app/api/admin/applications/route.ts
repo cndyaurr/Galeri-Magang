@@ -65,8 +65,7 @@ export async function GET(request: NextRequest) {
          FROM job_applications a
          INNER JOIN users u ON u.id = a.user_id
        ) AS applications
-       ORDER BY created_at DESC, id DESC
-       LIMIT 100`,
+       ORDER BY created_at DESC, id DESC`,
     );
 
     return NextResponse.json({

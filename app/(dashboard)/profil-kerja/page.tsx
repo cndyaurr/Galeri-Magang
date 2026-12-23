@@ -1,6 +1,8 @@
 
 "use client";
 
+import { sendProfile } from "@/lib/profile-client";
+
 import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 
@@ -11,15 +13,8 @@ const labelClass =
   "mb-2 block text-sm font-semibold text-light-on-surface dark:text-dark-on-surface";
 
 const initialProfile = {
-  nama: "Amara Zoeya Putri",
-  nik: "3471085204030001",
-  tanggalLahir: "2003-04-12",
-  lowongan: "UI/UX Designer",
-  pendidikan: "D4 / S1",
-  gender: "Perempuan",
-  usia: "23",
-  domisili: "Sleman, DI Yogyakarta",
-  telepon: "0812-3456-7890",
+  nama: "", nik: "", tanggalLahir: "", lowongan: "", pendidikan: "",
+  gender: "", usia: "", domisili: "", telepon: "",
 };
 
 export default function ProfilKerjaPage() {
@@ -71,25 +66,27 @@ export default function ProfilKerjaPage() {
     setProfileFeedback("");
   }
 
-  function handleProfileSubmit(event: FormEvent<HTMLFormElement>) {
+  useEffect(() => {
+    fetch("/api/profile", { cache: "no-store" })
+      .then((response) => (response.ok ? response.json() : Promise.reject()))
+      .then((data) =>
+        setProfile((previous) => {
+          const next = { ...previous };
+          for (const key of Object.keys(next) as (keyof typeof next)[]) {
+            next[key] = String(data[key] ?? "");
+          }
+          return next;
+        }),
+      )
+      .catch(() => window.alert("Gagal memuat profil. Muat ulang halaman."));
+  }, []);
+
+  async function handleProfileSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-
-    if (!profile.nama.trim()) {
-      setProfileFeedback("Nama lengkap wajib diisi.");
-      return;
-    }
-
-    if (!/^\d{16}$/.test(profile.nik)) {
-      setProfileFeedback("NIK harus terdiri dari 16 angka.");
-      return;
-    }
-
-    setProfileFeedback(
-      "Data berhasil divalidasi. Penyimpanan permanen belum terhubung ke database."
-    );
+    setProfileFeedback((await sendProfile("PATCH", profile)).message);
   }
 
-  function handlePasswordSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handlePasswordSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
     if (!currentPassword || !newPassword || !confirmPassword) {
@@ -107,9 +104,13 @@ export default function ProfilKerjaPage() {
       return;
     }
 
-    setPasswordFeedback(
-      "Validasi berhasil. Perubahan password belum terhubung ke API."
-    );
+    const result = await sendProfile("POST", { currentPassword, newPassword });
+    setPasswordFeedback(result.message);
+    if (result.ok) {
+      setCurrentPassword("");
+      setNewPassword("");
+      setConfirmPassword("");
+    }
   }
 
   return (
@@ -221,14 +222,14 @@ export default function ProfilKerjaPage() {
               <div className="rounded-2xl border border-light-outline-variant bg-light-surface-container p-6 shadow-sm dark:border-dark-outline-variant dark:bg-dark-surface-container">
                 <div className="flex items-center gap-4">
                   <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-light-primary font-display text-xl font-bold text-white dark:bg-dark-primary dark:text-dark-on-primary">
-                    AZ
+                    {profile.nama.slice(0, 2).toUpperCase()}
                   </div>
                   <div className="min-w-0">
                     <h2 className="truncate font-display font-bold">
-                      Amara Zoeya Putri
+                      {profile.nama}
                     </h2>
                     <p className="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                      #RK-2026-0418
+                      Lowongan: {profile.lowongan || "-"}
                     </p>
                   </div>
                 </div>
@@ -239,18 +240,18 @@ export default function ProfilKerjaPage() {
                       Status Kerja
                     </span>
                     <span className="rounded-full bg-light-secondary px-3 py-1 text-xs font-semibold text-white dark:bg-dark-tertiary dark:text-dark-on-tertiary">
-                      Karyawan Aktif
+                      -
                     </span>
                   </div>
 
-                  <ProfileInfo label="Posisi / Divisi" value="UI/UX Designer" />
+                  <ProfileInfo label="Posisi / Divisi" value={profile.lowongan || "-"} />
                   <ProfileInfo
                     label="Atasan / Manager"
-                    value="Raka Pratama, S.Ds."
+                    value="-"
                   />
                   <ProfileInfo
                     label="Masa Kontrak Kerja"
-                    value="12 Bulan (14 Des 2026 – 14 Des 2027)"
+                    value="-"
                   />
                 </div>
               </div>
@@ -314,7 +315,7 @@ export default function ProfilKerjaPage() {
                   <FormField label="Nama Lengkap">
                     <input
                       className={inputClass}
-                      value={profile.nama}
+                      disabled value={profile.nama}
                       onChange={(e) => updateProfile("nama", e.target.value)}
                       required
                     />
@@ -323,7 +324,7 @@ export default function ProfilKerjaPage() {
                   <FormField label="No. Identitas / NIK">
                     <input
                       className={inputClass}
-                      value={profile.nik}
+                      disabled value={profile.nik}
                       maxLength={16}
                       inputMode="numeric"
                       onChange={(e) =>
@@ -340,7 +341,7 @@ export default function ProfilKerjaPage() {
                     <input
                       type="date"
                       className={inputClass}
-                      value={profile.tanggalLahir}
+                      disabled value={profile.tanggalLahir}
                       onChange={(e) =>
                         updateProfile("tanggalLahir", e.target.value)
                       }
@@ -351,11 +352,12 @@ export default function ProfilKerjaPage() {
                   <FormField label="Pilihan Lowongan">
                     <select
                       className={inputClass}
-                      value={profile.lowongan}
+                      disabled value={profile.lowongan}
                       onChange={(e) =>
                         updateProfile("lowongan", e.target.value)
                       }
                     >
+                      <option hidden value={profile.lowongan}>{profile.lowongan}</option>
                       {[
                         "UI/UX Designer",
                         "Frontend Developer",
@@ -374,11 +376,12 @@ export default function ProfilKerjaPage() {
                     <FormField label="Pendidikan Terakhir">
                       <select
                         className={inputClass}
-                        value={profile.pendidikan}
+                        disabled value={profile.pendidikan}
                         onChange={(e) =>
                           updateProfile("pendidikan", e.target.value)
                         }
                       >
+                        <option hidden value={profile.pendidikan}>{profile.pendidikan}</option>
                         {["SMA / SMK", "D3", "D4 / S1", "S2", "S3"].map(
                           (item) => (
                             <option key={item}>{item}</option>
@@ -391,7 +394,7 @@ export default function ProfilKerjaPage() {
                   <FormField label="Jenis Kelamin">
                     <select
                       className={inputClass}
-                      value={profile.gender}
+                      disabled value={profile.gender}
                       onChange={(e) =>
                         updateProfile("gender", e.target.value)
                       }
@@ -407,7 +410,7 @@ export default function ProfilKerjaPage() {
                       min="17"
                       max="65"
                       className={inputClass}
-                      value={profile.usia}
+                      disabled value={profile.usia}
                       onChange={(e) => updateProfile("usia", e.target.value)}
                     />
                   </FormField>

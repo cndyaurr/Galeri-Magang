@@ -7,7 +7,7 @@ type InterviewRow = RowDataPacket & {
   id: number;
   application_id: number;
   application_type: "magang" | "kerja";
-  nama: string;
+  name: string;
   email: string;
   position: string;
   institution: string;
@@ -65,7 +65,7 @@ export async function GET(request: NextRequest) {
          SELECT
            a.id AS application_id,
            'magang' AS application_type,
-           a.nama,
+           a.nama AS name,
            u.email,
            a.jurusan AS position,
            a.asal_instansi AS institution,
@@ -89,7 +89,7 @@ export async function GET(request: NextRequest) {
          SELECT
            a.id AS application_id,
            'kerja' AS application_type,
-           a.nama,
+           a.nama AS name,
            u.email,
            a.posisi_dilamar AS position,
            a.pendidikan AS institution,
